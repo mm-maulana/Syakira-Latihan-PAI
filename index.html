@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan PAI Kelas 2 SD - Kisi-Kisi Ulangan Akhir</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --correct: #16a34a;
+      --correct-bg: #dcfce7;
+      --wrong: #dc2626;
+      --wrong-bg: #fee2e2;
+      --border: #cbd5e1;
+      --wa: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      background: var(--card);
+      width: 100%;
+      max-width: 680px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      padding: 28px;
+      border: 1px solid var(--border);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      background: #e0f2fe;
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1.05rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      border-color: var(--correct);
+      background: var(--correct-bg);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-bg);
+      color: #7f1d1d;
+    }
+
+    .explanation {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #fef9c3;
+      border: 1px solid #fde047;
+      color: #713f12;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+
+    .footer {
+      margin-top: 24px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: white;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+
+    .start-screen, .result-screen {
+      text-align: center;
+    }
+
+    .result-screen {
+      display: none;
+    }
+
+    .input-nama {
+      width: 100%;
+      max-width: 320px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      margin: 18px 0;
+      text-align: center;
+    }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      color: var(--primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin: 20px auto;
+      border: 5px solid var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Layar Awal -->
+  <div class="start-screen" id="start-screen">
+    <h2 style="margin-bottom: 8px;">Latihan Ulangan Akhir PAI</h2>
+    <p style="color: var(--muted);">Kelas 2 SD • Kurikulum Merdeka</p>
+    <p style="color: var(--muted); font-size: 0.9rem; margin-top: 4px;">Bank 100 Soal (20 Soal Acak per Sesi)</p>
+    <input type="text" id="student-name" class="input-nama" value="Syakira" placeholder="Ketik Nama Siswa..." />
+    <br>
+    <button class="btn-primary" onclick="startQuiz()">Mulai Mengerjakan</button>
+  </div>
+
+  <!-- Area Kuis -->
+  <div id="quiz-screen" style="display: none;">
+    <div class="header">
+      <span class="badge" id="question-counter">Soal 1 / 20</span>
+      <span class="badge" id="score-badge">Benar: 0</span>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="question-text" id="question-text">Memuat soal...</div>
+    <div class="options" id="options-container"></div>
+
+    <div class="explanation" id="explanation-box"></div>
+
+    <div class="footer">
+      <button class="btn-primary" id="next-btn" disabled>Selanjutnya</button>
+    </div>
+  </div>
+
+  <!-- Area Hasil Akhir -->
+  <div class="result-screen" id="result-screen">
+    <h2>Latihan Selesai!</h2>
+    <p id="result-student" style="font-weight: 600; margin-top: 6px;"></p>
+    <div class="score-circle" id="final-score">0</div>
+    <p id="result-message" style="color: var(--muted); margin-bottom: 24px;"></p>
+    <div>
+      <button class="btn-wa" onclick="shareWhatsApp()">Kirim Skor ke WA</button>
+      <button class="btn-primary" onclick="startQuiz()">Acak 20 Soal Baru</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ==========================================================
+  // BANK 100 SOAL SESUAI KISI-KISI PAI KELAS 2 SD
+  // ==========================================================
+  const bankSoal = [
+    // --- BAGIAN 1: SURAH AN-NAS (Kisi-kisi 1, 2, 3, 4, 5, 17, 18, 26) ---
+    {
+      question: "Surah An-Nas merupakan surah yang ke-... dalam Al-Qur'an.",
+      options: ["112", "113", "114", "115"],
+      answer: 2,
+      explanation: "Surah An-Nas adalah surah ke-114 sekaligus surah penutup (terakhir) dalam Al-Qur'an."
+    },
+    {
+      question: "Arti dari nama surah 'An-Nas' adalah ...",
+      options: ["Waktu Subuh", "Manusia", "Pertolongan", "Nikmat yang banyak"],
+      answer: 1,
+      explanation: "An-Nas artinya Manusia. Surah ini berisi perintah agar manusia memohon perlindungan hanya kepada Allah Swt."
+    },
+    {
+      question: "Jumlah ayat dalam Surah An-Nas ada ... ayat.",
+      options: ["4", "5", "6", "7"],
+      answer: 2,
+      explanation: "Surah An-Nas terdiri dari 6 ayat pendek."
+    },
+    {
+      question: "Surah An-Nas diturunkan di kota ..., sehingga disebut surah Makkiyah.",
+      options: ["Madinah", "Makkah", "Palestina", "Mesir"],
+      answer: 1,
+      explanation: "Surah An-Nas diturunkan di kota Makkah sebelum Nabi Muhammad saw. hijrah ke Madinah."
+    },
+    {
+      question: "Di dalam susunan mushaf Al-Qur'an, Surah An-Nas terletak setelah surah ...",
+      options: ["Al-Ikhlas", "Al-Falaq", "Al-Fatihah", "Al-Kautsar"],
+      answer: 1,
+      explanation: "Urutan tiga surah terakhir Al-Qur'an adalah Al-Ikhlas (112), Al-Falaq (113), dan An-Nas (114)."
+    },
+    {
+      question: "Bunyi bacaan Surah An-Nas ayat ke-3 adalah ...",
+      options: ["Malikin-naas", "Ilaahin-naas", "Qul a'uudzu birabbin-naas", "Min syarril-waswaasil-khannaas"],
+      answer: 1,
+      explanation: "Ayat 1: Qul a'uudzu birabbin-naas, Ayat 2: Malikin-naas, Ayat 3: Ilaahin-naas."
+    },
+    {
+      question: "Arti dari bunyi ayat ke-3 Surah An-Nas 'Ilaahin-naas' adalah ...",
+      options: ["Raja manusia", "Tuhan (Sembahan) manusia", "Kejahatan bisikan setan", "Dari golongan jin dan manusia"],
+      answer: 1,
+      explanation: "'Ilaahin-naas' memiliki arti Sembahan manusia atau Tuhan manusia."
+    },
+    {
+      question: "Surah An-Nas mengajarkan kita untuk memohon perlindungan hanya kepada ...",
+      options: ["Malaikat", "Allah Swt.", "Jin", "Dukun"],
+      answer: 1,
+      explanation: "Meminta perlindungan selain kepada Allah Swt. termasuk perbuatan syirik yang dilarang agama."
+    },
+    {
+      question: "Dalam Surah An-Nas dijelaskan bahwa tugas setan adalah ...",
+      options: ["Membantu manusia beribadah", "Membisikkan kejahatan ke dalam dada manusia", "Menjaga manusia saat tidur", "Mencatat amal kebaikan"],
+      answer: 1,
+      explanation: "Setan selalu membisikkan rasa was-was dan kejahatan ke dalam hati manusia agar berbuat dosa."
+    },
+    {
+      question: "Golongan makhluk yang suka membisikkan kejahatan menurut ayat terakhir Surah An-Nas berasal dari ...",
+      options: ["Malaikat dan nabi", "Jin dan manusia", "Hewan dan tumbuhan", "Langit dan bumi"],
+      answer: 1,
+      explanation: "Ayat ke-6 'Minal jinnati wan-naas' artinya dari golongan jin dan manusia."
+    },
+    {
+      question: "Lanjutan dari ayat 'Qul a'uudzu birabbin-naas' adalah ...",
+      options: ["Ilaahin-naas", "Malikin-naas", "Minal jinnati wan-naas", "Alladzii yuwaswisu fii shuduurin-naas"],
+      answer: 1,
+      explanation: "Setelah ayat pertama 'Qul a'uudzu birabbin-naas' adalah ayat kedua 'Malikin-naas'."
+    },
+    {
+      question: "Kata 'An-Nas' diulang sebanyak ... kali di dalam Surah An-Nas.",
+      options: ["3", "4", "5", "6"],
+      answer: 2,
+      explanation: "Kata 'An-Nas' terdapat pada akhir ayat 1, 2, 3, 5, dan 6 (sebanyak 5 kali)."
+    },
+    {
+      question: "Ayat keempat Surah An-Nas berbunyi ...",
+      options: ["Min syarril-waswaasil-khannaas", "Alladzii yuwaswisu fii shuduurin-naas", "Minal jinnati wan-naas", "Malikin-naas"],
+      answer: 0,
+      explanation: "Ayat ke-4 berbunyi 'Min syarril-waswaasil-khannaas' (dari kejahatan bisikan setan yang biasa bersembunyi)."
+    },
+    {
+      question: "Surah yang turun di kota Makkah sebelum Nabi Muhammad saw. hijrah disebut surah ...",
+      options: ["Madaniyah", "Makkiyah", "Muqaddimah", "Al-Mu'awwidzatain"],
+      answer: 1,
+      explanation: "Surah yang turun di Makkah disebut Makkiyah, termasuk Surah An-Nas."
+    },
+    {
+      question: "Ketika kita merasa takut di tempat gelap atau sebelum tidur, sebaiknya kita membaca surah ...",
+      options: ["An-Nas", "Al-Lahab", "Al-Fiil", "Al-Ma'un"],
+      answer: 0,
+      explanation: "Membaca Surah An-Nas sebelum tidur dan saat merasa takut memohon penjagaan Allah dari gangguan setan."
+    },
+    {
+      question: "Surah An-Nas disebut juga surah penutup karena berada di urutan paling ...",
+      options: ["Awal", "Tengah", "Akhir", "Atas"],
+      answer: 2,
+      explanation: "Surah An-Nas adalah surah ke-114 yang menutup mushaf Al-Qur'an."
+    },
+    {
+      question: "Bisikan setan yang mengajak malas shalat dan malas belajar masuk ke dalam ... manusia.",
+      options: ["Tangan", "Dada (hati)", "Kaki", "Telinga"],
+      answer: 1,
+      explanation: "Sesuai ayat ke-5 'Alladzii yuwaswisu fii shuduurin-naas' (yang membisikkan kejahatan ke dalam dada manusia)."
+    },
+    {
+      question: "Bagaimana cara kita agar terhindar dari godaan dan bisikan setan?",
+      options: ["Rajin berdoa dan membaca ta'awudz", "Menyendiri di tempat gelap", "Mengikuti ajakan teman yang nakal", "Bermalas-malasan"],
+      answer: 0,
+      explanation: "Membaca ta'awudz (A'uudzu billaahi minasy-syaithaanir-rajiim) dan Surah An-Nas melindungi kita dari godaan setan."
+    },
+    {
+      question: "Arti dari ayat ke-2 Surah An-Nas 'Malikin-naas' adalah ...",
+      options: ["Katakanlah aku berlindung", "Raja manusia", "Sembahan manusia", "Dari golongan jin"],
+      answer: 1,
+      explanation: "'Malikin-naas' artinya Raja manusia, yaitu Allah Swt. yang menguasai seluruh manusia."
+    },
+    {
+      question: "Ayat ke-3 Surah An-Nas diawali dengan bacaan ...",
+      options: ["Qul", "Maliki", "Ilaahi", "Minal"],
+      answer: 2,
+      explanation: "Ayat ke-3 Surah An-Nas berbunyi 'Ilaahin-naas' yang diawali kata 'Ilaahi'."
+    },
+
+    // --- BAGIAN 2: ASMAUL HUSNA (Kisi-kisi 6, 7, 16, 19, 28) ---
+    {
+      question: "Arti dari 'Asmaul Husna' adalah ...",
+      options: ["Nama-nama malaikat Allah", "Nama-nama Allah yang baik dan indah", "Kisah-kisah para nabi", "Kitab-kitab suci Allah"],
+      answer: 1,
+      explanation: "Asma artinya nama-nama, dan Husna artinya baik/indah. Jadi Asmaul Husna adalah nama-nama Allah yang baik."
+    },
+    {
+      question: "Jumlah keseluruhan Asmaul Husna yang wajib kita ketahui ada ... nama.",
+      options: ["25", "99", "100", "114"],
+      answer: 1,
+      explanation: "Allah Swt. memiliki 99 nama yang baik (Asmaul Husna)."
+    },
+    {
+      question: "Asmaul Husna 'Al-Hafiz' memiliki arti Allah Maha ...",
+      options: ["Melindungi", "Memelihara / Menjaga", "Mengetahui", "Melihat"],
+      answer: 1,
+      explanation: "Al-Hafiz artinya Allah Maha Memelihara atau Maha Menjaga seluruh makhluk di alam semesta."
+    },
+    {
+      question: "Asmaul Husna yang artinya Allah Maha Melindungi adalah ...",
+      options: ["Al-Hafiz", "Al-Wali", "Al-'Alim", "Al-Khabir"],
+      answer: 1,
+      explanation: "Al-Wali artinya Allah Maha Melindungi hamba-hamba-Nya yang beriman."
+    },
+    {
+      question: "Contoh dua Asmaul Husna yang dipelajari di kelas 2 SD beserta artinya adalah ...",
+      options: ["Al-Hafiz dan Al-Wali", "Ar-Rahman dan Al-Malik", "Al-Quddus dan As-Salam", "Al-Ahad dan As-Samad"],
+      answer: 0,
+      explanation: "Di kelas 2 semester 1, materi Asmaul Husna fokus pada Al-Hafiz (Maha Memelihara) dan Al-Wali (Maha Melindungi)."
+    },
+    {
+      question: "Allah memelihara langit, bumi, matahari, dan bulan agar tidak saling bertabrakan. Hal ini bukti bahwa Allah bersifat ...",
+      options: ["Al-Hafiz", "Al-Mumit", "Al-Khaliq", "As-Sami'"],
+      answer: 0,
+      explanation: "Allah Swt. adalah Al-Hafiz (Maha Memelihara) sehingga alam semesta berjalan teratur."
+    },
+    {
+      question: "Cara meneladani sifat Allah Al-Hafiz dalam kehidupan sehari-hari adalah ...",
+      options: ["Membuang sampah sembarangan", "Menjaga kebersihan diri dan merawat buku pelajaran", "Merusak tanaman di sekolah", "Mencoret-coret dinding kelas"],
+      answer: 1,
+      explanation: "Meneladani Al-Hafiz dilakukan dengan memelihara kesehatan tubuh, menjaga barang pribadi, dan merawat lingkungan."
+    },
+    {
+      question: "Allah selalu melindungi orang yang beriman dari segala marabahaya karena Allah memiliki sifat ...",
+      options: ["Al-Wali", "Al-Ghafur", "Al-Basir", "Ar-Razzaq"],
+      answer: 0,
+      explanation: "Al-Wali artinya Allah Maha Melindungi. Hanya Allah sebaik-baik pelindung."
+    },
+    {
+      question: "Bagaimana cara meneladani sifat Al-Wali (Maha Melindungi) terhadap adik di rumah?",
+      options: ["Menakut-nakuti adik sampai menangis", "Menjaga dan melindungi adik saat bermain", "Merebut mainan adik", "Membiarkan adik terjatuh"],
+      answer: 1,
+      explanation: "Menjaga adik dan melindungi teman yang lemah merupakan cerminan meneladani sifat Al-Wali."
+    },
+    {
+      question: "Selain Al-Hafiz dan Al-Wali, dua contoh Asmaul Husna lainnya yang sering kita ucapkan saat memulai kegiatan adalah ...",
+      options: ["Ar-Rahman dan Ar-Rahim", "Subhanallah dan Walhamdulillah", "Allahu Akbar dan Astaghfirullah", "Insyaallah dan Masyaallah"],
+      answer: 0,
+      explanation: "Dalam bacaan Basmalah terdapat dua Asmaul Husna, yaitu Ar-Rahman (Maha Pengasih) dan Ar-Rahim (Maha Penyayang)."
+    },
+    {
+      question: "Seseorang yang meyakini Allah bersifat Al-Wali akan selalu berdoa meminta perlindungan hanya kepada ...",
+      options: ["Jimat", "Allah Swt.", "Pohon besar", "Orang pintar"],
+      answer: 1,
+      explanation: "Allah adalah Al-Wali (Maha Melindungi), maka hanya kepada-Nya tempat kita berlindung."
+    },
+    {
+      question: "Menjaga salat lima waktu dan menjaga lisan dari perkataan kotor adalah cara meneladani sifat ...",
+      options: ["Al-Hafiz", "Al-Mutakabbir", "Al-Qahhar", "Al-Jabbar"],
+      answer: 0,
+      explanation: "Memelihara ibadah dan lisan merupakan wujud meneladani Al-Hafiz (Maha Memelihara)."
+    },
+    {
+      question: "Semua nama Allah dalam Asmaul Husna berjumlah 99 dan semuanya bersifat ...",
+      options: ["Biasa saja", "Maha Baik dan Sempurna", "Terbatas", "Lemah"],
+      answer: 1,
+      explanation: "Asmaul Husna berarti nama-nama Allah yang maha baik, indah, dan sempurna."
+    },
+    {
+      question: "Ketika hendak keluar rumah, kita membaca doa agar Allah menjaga dan melindungi kita. Doa tersebut sesuai dengan sifat Allah ...",
+      options: ["Al-Hafiz dan Al-Wali", "Al-Mumit dan Al-Qabidh", "Al-Muntaqim dan Ad-Darr", "Al-Khafidh dan Al-Mudzill"],
+      answer: 0,
+      explanation: "Kita memohon pemeliharaan (Al-Hafiz) dan perlindungan (Al-Wali) Allah saat bepergian."
+    },
+    {
+      question: "Manakah di bawah ini yang BUKAN termasuk nama Asmaul Husna?",
+      options: ["Al-Hafiz", "Al-Wali", "Al-Fatihah", "Ar-Rahman"],
+      answer: 2,
+      explanation: "Al-Fatihah adalah nama surah pertama dalam Al-Qur'an, bukan nama Asmaul Husna."
+    },
+
+    // --- BAGIAN 3: PERILAKU TERPUJI, EMPATI, KASIH SAYANG, JUJUR, BERBAKTI (Kisi-kisi 8, 9, 10, 20, 21, 22, 27) ---
+    {
+      question: "Perasaan ikut merasakan kesedihan atau kesusahan yang dialami orang lain disebut ...",
+      options: ["Iri hati", "Empati", "Sombong", "Marah"],
+      answer: 1,
+      explanation: "Empati adalah kemampuan merasakan apa yang dirasakan orang lain sehingga tergerak untuk menolong."
+    },
+    {
+      question: "Arti dari sifat 'jujur' adalah ...",
+      options: ["Berkata dan berbuat sesuai kenyataan (tidak berbohong)", "Menyembunyikan kesalahan agar tidak dimarahi", "Mengambil barang milik teman", "Berbicara dengan suara keras"],
+      answer: 0,
+      explanation: "Jujur berarti lurus hati, tidak berbohong, dan berkata apa adanya sesuai kenyataan."
+    },
+    {
+      question: "Contoh perilaku jujur saat di sekolah adalah ...",
+      options: ["Menyontek jawaban teman saat ulangan", "Mengembalikan uang kembalian kantin yang berlebih", "Mengaku sudah mengerjakan PR padahal belum", "Menyembunyikan pensil teman"],
+      answer: 1,
+      explanation: "Mengembalikan uang kembalian yang berlebih adalah bukti anak yang jujur dan amanah."
+    },
+    {
+      question: "Berikut ini yang merupakan contoh sikap kasih sayang kepada sesama adalah ...",
+      options: ["Menjenguk teman yang sedang sakit", "Mengejek teman yang terjatuh", "Berebut mainan dengan adik", "Membiarkan nenek berdiri di bus"],
+      answer: 0,
+      explanation: "Menjenguk dan mendoakan teman yang sakit menunjukkan rasa sayang kepada sesama."
+    },
+    {
+      question: "Contoh perilaku berbakti kepada kedua orang tua di rumah adalah ...",
+      options: ["Membentak saat dinasihati ibu", "Membantu ibu merapikan tempat tidur dan mainan", "Pura-pura tidur saat diminta tolong", "Bermain game terus-menerus"],
+      answer: 1,
+      explanation: "Membantu pekerjaan ringan orang tua dengan ikhlas adalah wujud bakti anak kepada orang tua."
+    },
+    {
+      question: "Jika melihat teman lupa membawa pensil saat belajar di kelas, sikap empati yang sebaiknya kita lakukan adalah ...",
+      options: ["Menertawakannya", "Meminjamkan pensil cadangan kepadanya", "Membiarkannya saja", "Melaporkannya agar dimarahi guru"],
+      answer: 1,
+      explanation: "Meminjamkan alat tulis kepada teman yang membutuhkan adalah perbuatan baik dan bentuk empati."
+    },
+    {
+      question: "Ketika berbicara dengan ayah dan ibu, kita harus menggunakan bahasa yang ...",
+      options: ["Kasar dan berteriak", "Sopan, lembut, dan santun", "Ketakutan", "Terburu-buru"],
+      answer: 1,
+      explanation: "Berbicara lembut dan sopan kepada orang tua adalah perintah Allah Swt."
+    },
+    {
+      question: "Saat berangkat ke sekolah, perilaku terpuji yang dilakukan seorang anak kepada orang tuanya adalah ...",
+      options: ["Langsung pergi tanpa pamit", "Berpamitan dan mencium tangan orang tua", "Meminta uang jajan sambil marah", "Membanting pintu rumah"],
+      answer: 1,
+      explanation: "Berpamitan dan mencium tangan orang tua menunjukkan rasa hormat dan kasih sayang."
+    },
+    {
+      question: "Ada bencana banjir di daerah tetangga. Sikap kasih sayang dan empati yang bisa kita lakukan adalah ...",
+      options: ["Menyumbangkan pakaian layak pakai atau makanan", "Merasa senang karena sekolah libur", "Menonton saja tanpa peduli", "Mengejek korban banjir"],
+      answer: 0,
+      explanation: "Berbagi bantuan kepada korban bencana adalah wujud nyata rasa empati dan sayang sesama."
+    },
+    {
+      question: "Manfaat dari berperilaku jujur adalah ...",
+      options: ["Dijauhi teman-teman", "Dipercaya oleh orang tua, guru, dan teman", "Selalu merasa gelisah", "Mendapat dosa"],
+      answer: 1,
+      explanation: "Anak yang jujur akan disayang Allah Swt. dan dipercaya oleh semua orang."
+    },
+    {
+      question: "Perbuatan baik dalam agama Islam disebut juga dengan akhlak ...",
+      options: ["Mazmumah (tercela)", "Mahmudah (terpuji)", "Sayyi'ah (buruk)", "Riya"],
+      answer: 1,
+      explanation: "Akhlak mahmudah adalah perilaku terpuji atau perbuatan baik."
+    },
+    {
+      question: "Tidak sengaja memecahkan gelas di dapur. Sikap jujur yang harus dilakukan adalah ...",
+      options: ["Menyalahkan adik", "Mengakui kesalahan kepada ibu dan meminta maaf", "Menyembunyikan pecahan gelas di bawah meja", "Diam saja dan pergi bermain"],
+      answer: 1,
+      explanation: "Mengakui kesalahan dengan jujur dan meminta maaf adalah sifat anak saleh."
+    },
+    {
+      question: "Kasih sayang tidak hanya kepada manusia, tetapi juga kepada hewan dan tumbuhan. Contohnya adalah ...",
+      options: ["Menyiram tanaman dan memberi makan hewan peliharaan", "Melempar kucing dengan batu", "Memetik bunga di taman sembarangan", "Mengurung hewan tanpa diberi makan"],
+      answer: 0,
+      explanation: "Merawat tanaman dan memberi makan hewan adalah contoh kasih sayang terhadap makhluk hidup."
+    },
+    {
+      question: "Ridha Allah Swt. bergantung pada ridha ...",
+      options: ["Teman sebangku", "Kedua orang tua", "Tetangga", "Penjual mainan"],
+      answer: 1,
+      explanation: "Sesuai hadis Nabi saw., ridha Allah terletak pada ridha kedua orang tua."
+    },
+    {
+      question: "Salah satu cara berbakti kepada orang tua yang sudah meninggal dunia adalah ...",
+      options: ["Menangis setiap hari", "Mendoakan ampunan untuk mereka setiap selesai shalat", "Melupakan jasa-jasanya", "Memarahi saudara"],
+      answer: 1,
+      explanation: "Doa anak yang saleh adalah amal yang terus mengalir bagi orang tua yang telah wafat."
+    },
+    {
+      question: "Jika teman berbeda suku atau berbeda pendapat dengan kita, sikap kasih sayang yang tepat adalah ...",
+      options: ["Tetap rukun dan saling menghargai", "Memusuhinya", "Tidak mau bermain dengannya", "Mengejek logat bicaranya"],
+      answer: 0,
+      explanation: "Menyayangi sesama berarti hidup rukun dan menghargai perbedaan."
+    },
+    {
+      question: "Menemukan uang di halaman sekolah. Perilaku terpuji yang dilakukan adalah ...",
+      options: ["Memakainya untuk membeli jajan", "Menyerahkannya kepada guru agar diumumkan", "Menyimpannya di dalam tas", "Membaginya dengan teman"],
+      answer: 1,
+      explanation: "Menyerahkan barang temuan kepada guru adalah bentuk kejujuran."
+    },
+    {
+      question: "Contoh sikap empati ketika ada teman yang menangis karena kehilangan penghapus adalah ...",
+      options: ["Menghiburnya dan ikut membantu mencarikan", "Menertawakannya", "Menyuruhnya pulang", "Pura-pura tidak melihat"],
+      answer: 0,
+      explanation: "Menghibur teman yang bersedih dan membantu mencari barangnya adalah sikap empati."
+    },
+    {
+      question: "Nabi Muhammad saw. mendapat gelar 'Al-Amin' dari penduduk Makkah karena beliau sangat ...",
+      options: ["Kaya raya", "Jujur dan dapat dipercaya", "Kuat fisiknya", "Pandai berdagang"],
+      answer: 1,
+      explanation: "Al-Amin artinya orang yang dapat dipercaya karena kejujuran Nabi Muhammad saw."
+    },
+    {
+      question: "Mendoakan kedua orang tua: 'Rabbighfir lii wa liwaalidayya warhamhumaa kamaa rabbayaanii ...'",
+      options: ["Kabiiraa", "Shaghiiraa", "Katsiiraa", "Jamiilaa"],
+      answer: 1,
+      explanation: "Lanjutan doanya adalah 'shaghiiraa' (sebagaimana mereka menyayangiku di waktu kecil)."
+    },
+
+    // --- BAGIAN 4: ADZAN DAN SHALAT (Kisi-kisi 11, 12, 13, 23, 24, 25, 29, 30) ---
+    {
+      question: "Panggilan atau seruan untuk memberitahu umat Islam bahwa waktu shalat fardhu telah tiba disebut ...",
+      options: ["Iqamah", "Adzan", "Khutbah", "Takbir"],
+      answer: 1,
+      explanation: "Adzan adalah seruan panggilan bahwa waktu shalat wajib telah masuk."
+    },
+    {
+      question: "Orang yang mengumandangkan adzan disebut ...",
+      options: ["Imam", "Muadzin", "Makmum", "Khatib"],
+      answer: 1,
+      explanation: "Muadzin adalah sebutan bagi orang yang bertugas mengumandangkan adzan."
+    },
+    {
+      question: "Menurut bahasa, arti dari kata 'shalat' adalah ...",
+      options: ["Puasa", "Doa", "Zakat", "Sabar"],
+      answer: 1,
+      explanation: "Secara bahasa, shalat berarti doa, karena seluruh bacaan dalam shalat berisi doa dan pujian kepada Allah."
+    },
+    {
+      question: "Shalat fardhu sehari semalam berjumlah ... waktu.",
+      options: ["3", "4", "5", "6"],
+      answer: 2,
+      explanation: "Shalat fardhu ada 5 waktu: Subuh, Dzuhur, Ashar, Maghrib, dan Isya."
+    },
+    {
+      question: "Jumlah keseluruhan rakaat shalat fardhu lima waktu dalam sehari semalam adalah ... rakaat.",
+      options: ["15", "17", "19", "20"],
+      answer: 1,
+      explanation: "Subuh (2) + Dzuhur (4) + Ashar (4) + Maghrib (3) + Isya (4) = 17 rakaat."
+    },
+    {
+      question: "Bacaan tasbih yang dibaca ketika gerakan rukuk adalah ...",
+      options: ["Subhaana rabbiyal a'laa wa bihamdih", "Subhaana rabbiyal 'azhiimi wa bihamdih", "Sami'allaahu liman hamidah", "Rabbighfir lii warhamnii"],
+      answer: 1,
+      explanation: "Saat rukuk membaca 'Subhaana rabbiyal 'azhiimi wa bihamdih' (Maha Suci Tuhanku Yang Maha Agung dan segala puji bagi-Nya)."
+    },
+    {
+      question: "Bacaan tasbih yang dibaca ketika gerakan sujud adalah ...",
+      options: ["Subhaana rabbiyal 'azhiimi wa bihamdih", "Subhaana rabbiyal a'laa wa bihamdih", "Allaahu akbar kabiiraa", "Attahiyyaatul mubaarakaatush"],
+      answer: 1,
+      explanation: "Saat sujud membaca 'Subhaana rabbiyal a'laa wa bihamdih' (Maha Suci Tuhanku Yang Maha Tinggi dan segala puji bagi-Nya)."
+    },
+    {
+      question: "Gerakan shalat yang dilakukan dengan membungkukkan badan hingga punggung lurus dan kedua tangan memegang lutut disebut ...",
+      options: ["I'tidal", "Rukuk", "Sujud", "Duduk iftirasy"],
+      answer: 1,
+      explanation: "Rukuk adalah gerakan membungkukkan badan 90 derajat dengan kedua telapak tangan memegang lutut."
+    },
+    {
+      question: "Pada saat melakukan gerakan sujud, anggota tubuh yang menempel di lantai berjumlah ... anggota.",
+      options: ["5", "6", "7", "8"],
+      answer: 2,
+      explanation: "7 anggota sujud: dahi (bersama hidung), dua telapak tangan, dua lutut, dan dua ujung jari kaki."
+    },
+    {
+      question: "Gerakan paling akhir sebagai penutup ibadah shalat adalah ...",
+      options: ["Takbiratul ihram", "Salam (menoleh ke kanan dan ke kiri)", "Rukuk", "Duduk di antara dua sujud"],
+      answer: 1,
+      explanation: "Shalat diawali dengan takbiratul ihram dan diakhiri dengan salam."
+    },
+    {
+      question: "Berikut ini yang merupakan urutan tiga gerakan shalat yang benar adalah ...",
+      options: ["Rukuk - I'tidal - Sujud", "Sujud - Rukuk - Takbiratul ihram", "Salam - Rukuk - I'tidal", "I'tidal - Takbiratul ihram - Salam"],
+      answer: 0,
+      explanation: "Setelah berdiri membaca surah, urutannya adalah Rukuk, lalu bangkit I'tidal, kemudian turun Sujud."
+    },
+    {
+      question: "Gerakan bangun dari rukuk sambil mengangkat kedua tangan dan membaca 'Sami'allaahu liman hamidah' disebut ...",
+      options: ["Sujud", "I'tidal", "Tasyahud akhir", "Qunut"],
+      answer: 1,
+      explanation: "I'tidal adalah gerakan bangkit berdiri tegak setelah rukuk."
+    },
+    {
+      question: "Ketika mendengar suara adzan berkumandang, sikap kita sebaiknya ...",
+      options: ["Berbicara keras", "Diam, mendengarkan, dan menjawab seruan adzan", "Menutup telinga", "Terus bermain bola"],
+      answer: 1,
+      explanation: "Sunnah ketika mendengar adzan adalah diam dan menirukan ucapan muadzin."
+    },
+    {
+      question: "Lafal adzan yang artinya 'Marilah kita mendirikan shalat' adalah ...",
+      options: ["Hayya 'alal falaah", "Hayya 'alash shalaah", "Allahu Akbar", "Asyhadu allaa ilaaha illallaah"],
+      answer: 1,
+      explanation: "'Hayya 'alash shalaah' artinya marilah mendirikan shalat. Jika mendengar ini kita menjawab 'Laa haula wa laa quwwata illaa billaah'."
+    },
+    {
+      question: "Tanda bahwa shalat akan segera dimulai berjamaah di masjid ditandai dengan kumandang ...",
+      options: ["Adzan", "Iqamah", "Takbiran", "Shalawat"],
+      answer: 1,
+      explanation: "Adzan tanda masuk waktu shalat, sedangkan Iqamah tanda shalat berjamaah akan segera dimulai."
+    },
+    {
+      question: "Shalat fardhu yang jumlah rakaatnya paling sedikit (2 rakaat) adalah shalat ...",
+      options: ["Subuh", "Dzuhur", "Maghrib", "Isya"],
+      answer: 0,
+      explanation: "Shalat Subuh berjumlah 2 rakaat."
+    },
+    {
+      question: "Shalat fardhu yang dikerjakan pada sore hari berjumlah 4 rakaat adalah shalat ...",
+      options: ["Dzuhur", "Ashar", "Maghrib", "Subuh"],
+      answer: 1,
+      explanation: "Shalat Ashar dikerjakan pada sore hari sebanyak 4 rakaat."
+    },
+    {
+      question: "Shalat merupakan rukun Islam yang ke-...",
+      options: ["1", "2", "3", "4"],
+      answer: 1,
+      explanation: "Rukun Islam ke-1 adalah Syahadat, dan ke-2 adalah mendirikan Shalat."
+    },
+    {
+      question: "Saat gerakan salam di akhir shalat, kepala menoleh ke arah ... terlebih dahulu, baru ke arah ...",
+      options: ["Kiri lalu kanan", "Kanan lalu kiri", "Atas lalu bawah", "Depan lalu belakang"],
+      answer: 1,
+      explanation: "Salam dimulai dengan menoleh ke kanan mengucapkan 'Assalaamu 'alaikum wa rahmatullaah', lalu ke kiri."
+    },
+    {
+      question: "Posisi dahi dan hidung saat melakukan gerakan sujud harus ...",
+      options: ["Diangkat ke atas", "Menempel langsung pada tempat sujud (lantai/sajadah)", "Ditutupi kedua tangan", "Menoleh ke samping"],
+      answer: 1,
+      explanation: "Dalam sujud yang sah, dahi harus terbuka dan menempel langsung di tempat sujud."
+    },
+    {
+      question: "Gerakan pertama saat memulai shalat sambil mengucapkan 'Allahu Akbar' disebut ...",
+      options: ["Takbiratul ihram", "Salam", "Rukuk", "Tasyahud"],
+      answer: 0,
+      explanation: "Takbiratul ihram adalah takbir pembuka dalam shalat."
+    },
+    {
+      question: "Shalat fardhu yang memiliki jumlah 3 rakaat adalah shalat ...",
+      options: ["Subuh", "Ashar", "Maghrib", "Isya"],
+      answer: 2,
+      explanation: "Satu-satunya shalat fardhu yang berjumlah 3 rakaat adalah shalat Maghrib."
+    },
+    {
+      question: "Pada adzan Subuh, setelah 'Hayya 'alal falaah' ditambahkan bacaan 'Ash-shalaatu khairum minan-naum' yang artinya ...",
+      options: ["Shalat itu lebih baik daripada tidur", "Marilah menuju kemenangan", "Allah Maha Besar", "Tiada Tuhan selain Allah"],
+      answer: 0,
+      explanation: "'Ash-shalaatu khairum minan-naum' khusus dibaca pada adzan Subuh, artinya shalat lebih baik daripada tidur."
+    },
+    {
+      question: "Shalat adalah tiang agama. Barang siapa mendirikan shalat berarti ia telah ...",
+      options: ["Meruntuhkan agama", "Menegakkan agama", "Melupakan Allah", "Membuang waktu"],
+      answer: 1,
+      explanation: "Shalat adalah tiang agama; siapa yang mengerjakannya berarti menegakkan agama."
+    },
+    {
+      question: "Duduk di antara dua sujud dilakukan setelah gerakan ...",
+      options: ["Takbiratul ihram", "Sujud pertama", "Salam", "Rukuk"],
+      answer: 1,
+      explanation: "Urutan gerakannya: Sujud pertama -> Duduk di antara dua sujud -> Sujud kedua."
+    },
+
+    // --- BAGIAN 5: KISAH NABI NUH A.S. (Kisi-kisi 14, 15) ---
+    {
+      question: "Sebelum Nabi Nuh a.s. berdakwah, kaumnya tersesat karena menyembah ...",
+      options: ["Allah Swt.", "Patung berhala buatan mereka sendiri", "Matahari dan bulan", "Api"],
+      answer: 1,
+      explanation: "Kaum Nabi Nuh a.s. menyembah patung-patung berhala seperti Wadd, Suwa', Yaghuts, Ya'uq, dan Nasr."
+    },
+    {
+      question: "Perintah Allah Swt. kepada Nabi Nuh a.s. untuk menyelamatkan umatnya yang beriman dari banjir besar adalah membuat ...",
+      options: ["Istana megah", "Kapal (bahtera) yang sangat besar", "Benteng batu", "Terowongan bawah tanah"],
+      answer: 1,
+      explanation: "Allah memerintahkan Nabi Nuh a.s. membuat bahtera (kapal) besar di atas bukit untuk menghadapi banjir besar."
+    },
+    {
+      question: "Nabi Nuh a.s. mengajak kaumnya agar meninggalkan penyembahan berhala dan hanya menyembah ...",
+      options: ["Malaikat", "Allah Swt.", "Raja", "Bintang"],
+      answer: 1,
+      explanation: "Tugas utama Nabi Nuh a.s. adalah mengajak kaumnya beriman dan menyembah Allah Swt. saja."
+    },
+    {
+      question: "Ketika Nabi Nuh a.s. membuat kapal besar di daratan yang jauh dari laut, sikap kaumnya yang kafir adalah ...",
+      options: ["Ikut membantu dengan senang hati", "Mengejek dan menganggap Nabi Nuh gila", "Langsung beriman", "Memberikan kayu terbaik"],
+      answer: 1,
+      explanation: "Kaumnya yang ingkar mengejek Nabi Nuh karena membuat kapal di tempat yang tidak ada air."
+    },
+    {
+      question: "Selain orang-orang yang beriman, Allah Swt. juga memerintahkan Nabi Nuh a.s. membawa ... ke dalam kapalnya.",
+      options: ["Semua patung berhala", "Setiap jenis hewan secara berpasang-pasangan", "Harta benda kaum kafir", "Batu-batuan"],
+      answer: 1,
+      explanation: "Allah memerintahkan Nabi Nuh membawa setiap jenis hewan sepasang (jantan dan betina) agar tidak punah."
+    },
+    {
+      question: "Sifat teladan utama dari Nabi Nuh a.s. saat berdakwah selama ratusan tahun adalah ...",
+      options: ["Mudah marah dan putus asa", "Sabar, tabah, dan tidak pernah putus asa", "Sombong", "Suka membalas ejekan"],
+      answer: 1,
+      explanation: "Nabi Nuh a.s. berdakwah dengan sangat sabar dan tabah meskipun terus diejek kaumnya."
+    },
+    {
+      question: "Nabi Nuh a.s. termasuk dalam golongan rasul pilihan yang memiliki ketabahan luar biasa, yang disebut ...",
+      options: ["Ulul Albab", "Ulul Azmi", "Khulafaur Rasyidin", "Asbabun Nuzul"],
+      answer: 1,
+      explanation: "Nabi Nuh a.s. adalah salah satu dari 5 rasul Ulul Azmi (Nuh, Ibrahim, Musa, Isa, Muhammad)."
+    },
+    {
+      question: "Azab yang diturunkan Allah Swt. kepada kaum Nabi Nuh a.s. yang durhaka dan menyembah berhala berupa ...",
+      options: ["Gempa bumi", "Banjir bandang yang sangat besar", "Hujan batu", "Angin topan dingin"],
+      answer: 1,
+      explanation: "Allah menurunkan hujan lebat dan memancarkan air dari bumi hingga terjadi banjir besar yang menenggelamkan kaum kafir."
+    },
+    {
+      question: "Salah satu putra Nabi Nuh a.s. yang menolak ajakan ayahnya naik ke kapal dan akhirnya ikut tenggelam bernama ...",
+      options: ["Sam", "Kan'an", "Ham", "Yafits"],
+      answer: 1,
+      explanation: "Kan'an (Yam) menolak naik ke kapal dan memilih lari ke puncak gunung, namun ia tetap tenggelam."
+    },
+    {
+      question: "Hikmah yang dapat kita ambil dari kisah Nabi Nuh a.s. adalah kita harus selalu ... perintah Allah Swt.",
+      options: ["Melanggar", "Taat dan patuh terhadap", "Mengabaikan", "Menunda-nunda"],
+      answer: 1,
+      explanation: "Orang yang taat kepada Allah dan rasul-Nya akan selamat, sedangkan yang ingkar akan celaka."
+    },
+
+    // --- SOAL PENGUATAN GABUNGAN KISI-KISI (Nomor 91 - 100) ---
+    {
+      question: "Bacaan 'Allahu Akbar' dalam adzan dikumandangkan di awal sebanyak ... kali.",
+      options: ["2", "4", "6", "1"],
+      answer: 1,
+      explanation: "Takbir pembuka dalam adzan diucapkan sebanyak 4 kali."
+    },
+    {
+      question: "Menjaga titipan teman dan tidak merusaknya merupakan contoh sikap meneladani Asmaul Husna ...",
+      options: ["Al-Hafiz", "Al-Mumit", "Al-Qabidh", "Al-Mudzill"],
+      answer: 0,
+      explanation: "Al-Hafiz artinya Maha Memelihara, diteladani dengan menjaga amanah dan barang titipan dengan baik."
+    },
+    {
+      question: "Jika kita berbuat salah kepada teman, sikap terpuji yang harus segera dilakukan adalah ...",
+      options: ["Meminta maaf dengan tulus", "Mencari-cari alasan", "Menyalahkan orang lain", "Pura-pura lupa"],
+      answer: 0,
+      explanation: "Segera meminta maaf saat berbuat salah adalah ciri anak yang berakhlak terpuji."
+    },
+    {
+      question: "Dalam Surah An-Nas, Allah Swt. disebut sebagai 'Rabb', 'Malik', dan 'Ilah' bagi seluruh ...",
+      options: ["Malaikat", "Manusia", "Pepohonan", "Gunung"],
+      answer: 1,
+      explanation: "Rabbin-naas (Tuhan manusia), Malikin-naas (Raja manusia), dan Ilaahin-naas (Sembahan manusia)."
+    },
+    {
+      question: "Menyembah patung berhala seperti yang dilakukan kaum Nabi Nuh a.s. termasuk perbuatan dosa besar yang disebut ...",
+      options: ["Syirik", "Sedekah", "Zakat", "Tawakal"],
+      answer: 0,
+      explanation: "Syirik adalah menyekutukan Allah Swt. dengan menyembah selain-Nya."
+    },
+    {
+      question: "Saat rukuk, pandangan mata sebaiknya diarahkan ke ...",
+      options: ["Langit-langit", "Tempat sujud", "Samping kanan", "Belakang"],
+      answer: 1,
+      explanation: "Dalam gerakan berdiri, rukuk, dan i'tidal, pandangan mata diarahkan ke tempat sujud agar khusyuk."
+    },
+    {
+      question: "Berbakti kepada kedua orang tua dalam istilah agama Islam disebut ...",
+      options: ["Birrul Walidain", "Silaturahmi", "Husnuzan", "Tawadhu"],
+      answer: 0,
+      explanation: "Birrul Walidain berarti berbuat baik dan berbakti kepada kedua orang tua."
+    },
+    {
+      question: "Ketika kita merasa takut diganggu setan, kita berlindung kepada Allah yang bersifat ...",
+      options: ["Al-Wali (Maha Melindungi)", "Al-Mumit (Maha Mematikan)", "Al-Khaliq (Maha Pencipta)", "Al-Ghani (Maha Kaya)"],
+      answer: 0,
+      explanation: "Allah adalah Al-Wali, Dzat Yang Maha Melindungi hamba-Nya dari gangguan setan dan kejahatan."
+    },
+    {
+      question: "Berikut ini yang merupakan tiga gerakan shalat secara berurutan dari awal adalah ...",
+      options: ["Berdiri tegak - Takbiratul ihram - Rukuk", "Salam - Sujud - Rukuk", "Duduk tasyahud - I'tidal - Takbir", "Sujud - Salam - Rukuk"],
+      answer: 0,
+      explanation: "Shalat dimulai dengan berdiri tegak menghadap kiblat, takbiratul ihram, membaca Al-Fatihah/surah, lalu rukuk."
+    },
+    {
+      question: "Anak yang jujur akan selalu menyelaraskan antara perkataan dan ...",
+      options: ["Perbuatannya", "Keinginannya", "Khayalannya", "Pakaiannya"],
+      answer: 0,
+      explanation: "Jujur berarti sesuai antara hati, ucapan, dan perbuatan."
+    }
+  ];
+
+  // ==========================================================
+  // LOGIKA ACAK & SESI 20 SOAL
+  // ==========================================================
+  const JUMLAH_SOAL_PER_SESI = 20;
+  let sessionQuestions = [];
+  let currentQuestion = 0;
+  let score = 0;
+  let studentName = "Syakira";
+
+  function shuffleArray(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function startQuiz() {
+    const nameInput = document.getElementById("student-name").value.trim();
+    if (nameInput) studentName = nameInput;
+
+    // Acak 100 soal, ambil 20 soal untuk sesi ini
+    const shuffled = shuffleArray(bankSoal);
+    sessionQuestions = shuffled.slice(0, JUMLAH_SOAL_PER_SESI);
+
+    currentQuestion = 0;
+    score = 0;
+    document.getElementById("score-badge").textContent = "Benar: 0";
+    document.getElementById("start-screen").style.display = "none";
+    document.getElementById("result-screen").style.display = "none";
+    document.getElementById("quiz-screen").style.display = "block";
+
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    const current = sessionQuestions[currentQuestion];
+    const total = sessionQuestions.length;
+
+    document.getElementById("question-counter").textContent = `Soal ${currentQuestion + 1} / ${total}`;
+    document.getElementById("progress-fill").style.width = `${(currentQuestion / total) * 100}%`;
+    document.getElementById("question-text").textContent = current.question;
+
+    const optionsContainer = document.getElementById("options-container");
+    const explanationBox = document.getElementById("explanation-box");
+    const nextBtn = document.getElementById("next-btn");
+
+    optionsContainer.innerHTML = "";
+    explanationBox.classList.remove("show");
+    nextBtn.disabled = true;
+    nextBtn.textContent = currentQuestion === total - 1 ? "Lihat Nilai" : "Selanjutnya";
+
+    const letters = ["A", "B", "C", "D"];
+
+    current.options.forEach((option, index) => {
+      const button = document.createElement("button");
+      button.className = "option-btn";
+      button.innerHTML = `<strong>${letters[index]}.</strong> <span>${option}</span>`;
+      button.onclick = () => selectAnswer(index, button);
+      optionsContainer.appendChild(button);
+    });
+  }
+
+  function selectAnswer(selectedIndex, selectedButton) {
+    const current = sessionQuestions[currentQuestion];
+    const allButtons = document.querySelectorAll(".option-btn");
+
+    allButtons.forEach(btn => btn.disabled = true);
+
+    if (selectedIndex === current.answer) {
+      selectedButton.classList.add("correct");
+      score++;
+      document.getElementById("score-badge").textContent = `Benar: ${score}`;
+    } else {
+      selectedButton.classList.add("wrong");
+      allButtons[current.answer].classList.add("correct");
+    }
+
+    const explanationBox = document.getElementById("explanation-box");
+    explanationBox.innerHTML = `<strong>Pembahasan:</strong> ${current.explanation}`;
+    explanationBox.classList.add("show");
+    document.getElementById("next-btn").disabled = false;
+  }
+
+  document.getElementById("next-btn").addEventListener("click", () => {
+    currentQuestion++;
+    if (currentQuestion < sessionQuestions.length) {
+      loadQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult() {
+    document.getElementById("quiz-screen").style.display = "none";
+    document.getElementById("result-screen").style.display = "block";
+
+    const total = sessionQuestions.length;
+    const nilaiAkhir = Math.round((score / total) * 100);
+
+    document.getElementById("result-student").textContent = `Nama: ${studentName} (Kelas 2A)`;
+    document.getElementById("final-score").textContent = nilaiAkhir;
+    document.getElementById("result-message").textContent =
+      `Kamu menjawab benar ${score} dari ${total} soal.`;
+  }
+
+  function shareWhatsApp() {
+    const total = sessionQuestions.length;
+    const nilaiAkhir = Math.round((score / total) * 100);
+    const teks = `Hasil Latihan PAI Kelas 2A:\nNama: ${studentName}\nNilai: ${nilaiAkhir} (Benar ${score}/${total})`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(teks)}`, "_blank");
+  }
+</script>
+
+</body>
+</html>
