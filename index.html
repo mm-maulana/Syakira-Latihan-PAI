@@ -1,1306 +1,747 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Petualangan Kuis PAI Kelas 2 SD</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --sky-top: #38bdf8;
-      --sky-bottom: #bae6fd;
-      --grass: #4ade80;
-      --grass-dark: #16a34a;
-      --card: #ffffff;
-      --primary: #0284c7;
-      --primary-shadow: #0369a1;
-      --accent: #f59e0b;
-      --accent-shadow: #b45309;
-      --correct: #22c55e;
-      --correct-bg: #dcfce7;
-      --correct-shadow: #15803d;
-      --wrong: #ef4444;
-      --wrong-bg: #fee2e2;
-      --wrong-shadow: #b91c1c;
-      --text: #1e293b;
-      --muted: #64748b;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan SAS Bahasa Indonesia Kelas 2 - SDN Jatipadang 01</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --accent: #f59e0b;
+            --bg-gradient: linear-gradient(135deg, #bae6fd 0%, #fef08a 100%);
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --correct-bg: #dcfce7;
+            --correct-border: #22c55e;
+            --correct-text: #15803d;
+            --wrong-bg: #fee2e2;
+            --wrong-border: #ef4444;
+            --wrong-text: #b91c1c;
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Nunito', sans-serif;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+        }
 
-    body {
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 70%, #86efac 100%);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-      position: relative;
-      overflow-x: hidden;
-    }
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            color: var(--text-dark);
+        }
 
-    /* Dekorasi Awan Melayang */
-    .cloud {
-      position: fixed;
-      background: rgba(255, 255, 255, 0.75);
-      border-radius: 50px;
-      z-index: 0;
-      animation: floatCloud linear infinite;
-    }
-    .cloud::after, .cloud::before {
-      content: '';
-      position: absolute;
-      background: inherit;
-      border-radius: 50%;
-    }
-    .cloud-1 { width: 120px; height: 40px; top: 8%; left: -150px; animation-duration: 28s; }
-    .cloud-1::before { width: 55px; height: 55px; top: -28px; left: 18px; }
-    .cloud-1::after { width: 45px; height: 45px; top: -20px; right: 18px; }
+        .container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 680px;
+            border-radius: 28px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            border: 4px solid #ffffff;
+        }
 
-    .cloud-2 { width: 150px; height: 48px; top: 22%; left: -180px; animation-duration: 36s; animation-delay: 6s; }
-    .cloud-2::before { width: 70px; height: 70px; top: -35px; left: 22px; }
-    .cloud-2::after { width: 50px; height: 50px; top: -24px; right: 24px; }
+        .header {
+            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+            color: white;
+            padding: 24px 20px;
+            text-align: center;
+        }
 
-    @keyframes floatCloud {
-      from { transform: translateX(0); }
-      to { transform: translateX(calc(100vw + 250px)); }
-    }
+        .header h1 {
+            font-size: 1.45rem;
+            font-weight: 900;
+            margin-bottom: 4px;
+            letter-spacing: 0.3px;
+        }
 
-    .app-card {
-      position: relative;
-      z-index: 1;
-      background: var(--card);
-      width: 100%;
-      max-width: 680px;
-      border-radius: 28px;
-      padding: 28px 24px;
-      box-shadow: 0 14px 0 rgba(2, 132, 199, 0.2), 0 20px 35px rgba(0, 0, 0, 0.12);
-      border: 4px solid #ffffff;
-    }
+        .header p {
+            font-size: 0.92rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 99px;
+            margin-top: 4px;
+        }
 
-    h1, h2, .badge-font {
-      font-family: 'Fredoka', sans-serif;
-    }
+        .content {
+            padding: 28px 24px;
+        }
 
-    /* Layar Mulai */
-    .start-screen {
-      text-align: center;
-      padding: 12px 0;
-    }
+        /* Start Screen */
+        .start-screen {
+            text-align: center;
+        }
 
-    .hero-illustration {
-      width: 110px;
-      height: 110px;
-      margin: 0 auto 14px;
-      background: #fef3c7;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border: 4px solid #fbbf24;
-      box-shadow: 0 6px 0 #f59e0b;
-      animation: bounceSlow 2.5s infinite ease-in-out;
-    }
+        .badge-info {
+            display: inline-block;
+            background: #fef3c7;
+            color: #b45309;
+            font-weight: 800;
+            font-size: 0.88rem;
+            padding: 6px 16px;
+            border-radius: 99px;
+            margin-bottom: 16px;
+            border: 2px solid #fde68a;
+        }
 
-    @keyframes bounceSlow {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
+        .input-group {
+            margin: 20px auto;
+            max-width: 360px;
+            text-align: left;
+        }
 
-    .start-title {
-      font-size: 1.9rem;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
+        .input-group label {
+            display: block;
+            font-weight: 800;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
 
-    .start-subtitle {
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 1rem;
-      margin-bottom: 20px;
-    }
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            outline: none;
+            transition: border-color 0.2s;
+        }
 
-    .pill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
+        .input-group input:focus {
+            border-color: var(--primary);
+        }
 
-    .pill {
-      background: #e0f2fe;
-      color: #0369a1;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 800;
-    }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 0 #0369a1;
+        }
 
-    .input-nama {
-      width: 100%;
-      max-width: 320px;
-      padding: 14px 18px;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text);
-      border: 3px solid #bae6fd;
-      border-radius: 16px;
-      text-align: center;
-      outline: none;
-      margin-bottom: 20px;
-      transition: border-color 0.2s;
-    }
+        .btn:hover:not(:disabled) {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
 
-    .input-nama:focus {
-      border-color: var(--primary);
-    }
+        .btn:active:not(:disabled) {
+            transform: translateY(1px);
+        }
 
-    /* Tombol 3D Timbul */
-    .btn-3d {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--accent);
-      color: #ffffff;
-      border: none;
-      padding: 15px 30px;
-      border-radius: 18px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 6px 0 var(--accent-shadow);
-      transition: transform 0.1s, box-shadow 0.1s;
-    }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
 
-    .btn-3d:active:not(:disabled) {
-      transform: translateY(4px);
-      box-shadow: 0 2px 0 var(--accent-shadow);
-    }
+        .btn-outline {
+            background: #f8fafc;
+            color: var(--text-dark);
+            border: 2px solid #cbd5e1;
+            box-shadow: 0 4px 0 #cbd5e1;
+        }
 
-    .btn-3d.blue {
-      background: var(--primary);
-      box-shadow: 0 6px 0 var(--primary-shadow);
-    }
-    .btn-3d.blue:active:not(:disabled) {
-      box-shadow: 0 2px 0 var(--primary-shadow);
-    }
+        .btn-outline:hover:not(:disabled) {
+            background: #f1f5f9;
+        }
 
-    .btn-3d.green {
-      background: var(--correct);
-      box-shadow: 0 6px 0 var(--correct-shadow);
-    }
-    .btn-3d.green:active:not(:disabled) {
-      box-shadow: 0 2px 0 var(--correct-shadow);
-    }
+        .btn-whatsapp {
+            background: #16a34a;
+            box-shadow: 0 4px 0 #15803d;
+            width: 100%;
+            margin-top: 14px;
+        }
 
-    .btn-3d:disabled {
-      background: #cbd5e1;
-      box-shadow: 0 6px 0 #94a3b8;
-      cursor: not-allowed;
-    }
+        .btn-whatsapp:hover {
+            background: #15803d;
+        }
 
-    /* Header Kuis */
-    .quiz-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+        /* Quiz Screen */
+        .quiz-screen, .result-screen {
+            display: none;
+        }
 
-    .stat-badge {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: #f1f5f9;
-      padding: 8px 14px;
-      border-radius: 14px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: var(--text);
-      border: 2px solid #e2e8f0;
-    }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
 
-    .stat-badge.star {
-      background: #fef3c7;
-      border-color: #fde68a;
-      color: #b45309;
-    }
+        .topic-tag {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 5px 12px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
 
-    .progress-track {
-      width: 100%;
-      height: 14px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 22px;
-      padding: 2px;
-    }
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 99px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
 
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #38bdf8, #22c55e);
-      border-radius: 999px;
-      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #0284c7, #38bdf8);
+            width: 5%;
+            transition: width 0.3s ease;
+        }
 
-    .question-box {
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 20px;
-      font-size: 1.2rem;
-      font-weight: 800;
-      line-height: 1.55;
-      color: var(--text);
-    }
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 800;
+            line-height: 1.55;
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
 
-    /* Pilihan Jawaban */
-    .options-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
 
-    .option-card {
-      width: 100%;
-      text-align: left;
-      background: #ffffff;
-      border: 2px solid #cbd5e1;
-      box-shadow: 0 4px 0 #cbd5e1;
-      border-radius: 16px;
-      padding: 14px 16px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      transition: all 0.15s ease;
-    }
+        .option-btn {
+            text-align: left;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
-    .option-card:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #f0f9ff;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 0 #7dd3fc;
-    }
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f0f9ff;
+        }
 
-    .option-card:disabled {
-      cursor: default;
-    }
+        .option-letter {
+            background: #e2e8f0;
+            color: var(--text-dark);
+            min-width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.9rem;
+        }
 
-    .letter-bubble {
-      min-width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: #e0f2fe;
-      color: var(--primary);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-    }
+        .option-btn.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: var(--correct-text);
+        }
 
-    /* Instant Feedback States */
-    .option-card.correct {
-      background: var(--correct-bg);
-      border-color: var(--correct);
-      box-shadow: 0 4px 0 var(--correct-shadow);
-      color: #14532d;
-      animation: popIn 0.35s ease;
-    }
-    .option-card.correct .letter-bubble {
-      background: var(--correct);
-      color: white;
-    }
+        .option-btn.correct .option-letter {
+            background: var(--correct-border);
+            color: white;
+        }
 
-    .option-card.wrong {
-      background: var(--wrong-bg);
-      border-color: var(--wrong);
-      box-shadow: 0 4px 0 var(--wrong-shadow);
-      color: #7f1d1d;
-      animation: shake 0.4s ease;
-    }
-    .option-card.wrong .letter-bubble {
-      background: var(--wrong);
-      color: white;
-    }
+        .option-btn.wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-border);
+            color: var(--wrong-text);
+        }
 
-    @keyframes popIn {
-      0% { transform: scale(0.96); }
-      50% { transform: scale(1.02); }
-      100% { transform: scale(1); }
-    }
+        .option-btn.wrong .option-letter {
+            background: var(--wrong-border);
+            color: white;
+        }
 
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      50% { transform: translateX(6px); }
-      75% { transform: translateX(-4px); }
-    }
+        .feedback-box {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 0.98rem;
+            line-height: 1.5;
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
 
-    /* Kotak Instant Feedback & Pembahasan */
-    .feedback-banner {
-      margin-top: 20px;
-      border-radius: 18px;
-      padding: 16px 18px;
-      display: none;
-      animation: slideUp 0.3s ease;
-    }
+        .feedback-box.correct {
+            background: var(--correct-bg);
+            border-left: 6px solid var(--correct-border);
+            color: var(--correct-text);
+            display: block;
+        }
 
-    .feedback-banner.show {
-      display: block;
-    }
+        .feedback-box.wrong {
+            background: var(--wrong-bg);
+            border-left: 6px solid var(--wrong-border);
+            color: var(--wrong-text);
+            display: block;
+        }
 
-    .feedback-banner.is-correct {
-      background: #dcfce7;
-      border: 2px solid #4ade80;
-      color: #14532d;
-    }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 24px;
+        }
 
-    .feedback-banner.is-wrong {
-      background: #fef2f2;
-      border: 2px solid #f87171;
-      color: #7f1d1d;
-    }
+        .nav-buttons .btn {
+            flex: 1;
+        }
 
-    .feedback-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.15rem;
-      margin-bottom: 6px;
-    }
+        /* Result Screen */
+        .result-screen {
+            text-align: center;
+        }
 
-    .feedback-desc {
-      font-size: 0.98rem;
-      line-height: 1.5;
-      font-weight: 600;
-    }
+        .score-circle {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            background: #f0f9ff;
+            border: 8px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+        }
 
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+        .score-number {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1;
+        }
 
-    .quiz-footer {
-      margin-top: 22px;
-      display: flex;
-      justify-content: flex-end;
-    }
+        .score-label {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
 
-    /* Layar Hasil */
-    .result-screen {
-      display: none;
-      text-align: center;
-      padding: 10px 0;
-    }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
 
-    .trophy-wrap {
-      font-size: 4rem;
-      margin-bottom: 8px;
-      animation: bounceSlow 2s infinite;
-    }
+        .stat-card {
+            padding: 14px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 1.05rem;
+        }
 
-    .score-pill {
-      display: inline-block;
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: white;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 3rem;
-      font-weight: 700;
-      padding: 18px 42px;
-      border-radius: 28px;
-      margin: 16px 0;
-      box-shadow: 0 8px 0 #0369a1;
-    }
+        .stat-correct {
+            background: var(--correct-bg);
+            color: var(--correct-text);
+        }
 
-    .result-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 20px;
-    }
-  </style>
+        .stat-wrong {
+            background: var(--wrong-bg);
+            color: var(--wrong-text);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 { font-size: 1.25rem; }
+            .content { padding: 20px 16px; }
+            .question-text { font-size: 1.1rem; }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- Awan Dekorasi -->
-  <div class="cloud cloud-1"></div>
-  <div class="cloud cloud-2"></div>
-
-  <div class="app-card">
-    <!-- 1. LAYAR MULAI -->
-    <div class="start-screen" id="start-screen">
-      <div class="hero-illustration">
-        <!-- Ikon Buku & Bintang SVG -->
-        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-        </svg>
-      </div>
-      <h1 class="start-title">Kuis Ceria PAI Kelas 2</h1>
-      <p class="start-subtitle">Latihan Ulangan Akhir • Kurikulum Merdeka</p>
-
-      <div class="pill-tags">
-        <span class="pill">📖 Surah An-Nas</span>
-        <span class="pill">✨ Asmaul Husna</span>
-        <span class="pill">💖 Akhlak Terpuji</span>
-        <span class="pill">🕌 Adzan & Shalat</span>
-        <span class="pill">⛵ Kisah Nabi Nuh a.s.</span>
-      </div>
-
-      <input type="text" id="student-name" class="input-nama" value="Syakira" placeholder="Tulis namamu di sini..." />
-      <br>
-      <button class="btn-3d" onclick="startQuiz()">🚀 Mulai Petualangan (20 Soal)</button>
+<div class="container">
+    <div class="header">
+        <h1>✏️ Latihan SAS Ganjil Bahasa Indonesia</h1>
+        <p>Kelas 2 • SDN Jatipadang 01 (2026/2027)</p>
     </div>
 
-    <!-- 2. LAYAR KUIS -->
-    <div id="quiz-screen" style="display: none;">
-      <div class="quiz-top">
-        <div class="stat-badge">📝 <span id="question-counter">Soal 1 / 20</span></div>
-        <div class="stat-badge star">⭐ <span id="score-badge">Benar: 0</span></div>
-      </div>
+    <!-- START SCREEN -->
+    <div class="content start-screen" id="startScreen">
+        <span class="badge-info">🌟 Bank 100 Soal • Acak 20 Soal / Sesi</span>
+        <h2 style="margin-bottom: 10px; font-size: 1.35rem; font-weight: 900;">Ayo Belajar Sambil Bermain!</h2>
+        <p style="color: var(--text-muted); font-size: 0.98rem; line-height: 1.5; font-weight: 600;">
+            Latihan sesuai 11 materi kisi-kisi: Perasaan, Huruf Kapital, Kata Tanya, Kalimat S-P-O, Kata Depan "di", Kalimat Aktif/Pasif, Fakta/Opini, Rambu, Keluarga, dan Kesehatan Mata.
+        </p>
 
-      <div class="progress-track">
-        <div class="progress-bar" id="progress-fill"></div>
-      </div>
+        <div class="input-group">
+            <label for="studentName">Nama Siswa:</label>
+            <input type="text" id="studentName" placeholder="Tulis namamu di sini ya..." autocomplete="off">
+        </div>
 
-      <div class="question-box" id="question-text">Memuat soal...</div>
-
-      <div class="options-grid" id="options-container"></div>
-
-      <!-- Instant Feedback Box -->
-      <div class="feedback-banner" id="feedback-box">
-        <div class="feedback-header" id="feedback-title"></div>
-        <div class="feedback-desc" id="feedback-desc"></div>
-      </div>
-
-      <div class="quiz-footer">
-        <button class="btn-3d blue" id="next-btn" disabled>Lanjut ➜</button>
-      </div>
+        <button class="btn" onclick="startQuiz()" style="width: 100%; max-width: 360px;">
+            🚀 Mulai Mengerjakan
+        </button>
     </div>
 
-    <!-- 3. LAYAR HASIL -->
-    <div class="result-screen" id="result-screen">
-      <div class="trophy-wrap" id="result-emoji">🏆</div>
-      <h2 style="font-size: 1.8rem; color: var(--primary);">Hebat! Latihan Selesai</h2>
-      <p id="result-student" style="font-weight: 800; color: var(--text); margin-top: 4px;"></p>
+    <!-- QUIZ SCREEN -->
+    <div class="content quiz-screen" id="quizScreen">
+        <div class="top-bar">
+            <span id="questionCounter">Soal 1 dari 20</span>
+            <span class="topic-tag" id="topicTag">Materi</span>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
 
-      <div class="score-pill" id="final-score">100</div>
-      <p id="result-message" style="color: var(--muted); font-weight: 700; font-size: 1.05rem;"></p>
+        <div class="question-text" id="questionText">Memuat soal...</div>
 
-      <div class="result-actions">
-        <button class="btn-3d green" onclick="shareWhatsApp()">📲 Kirim Nilai ke WA</button>
-        <button class="btn-3d" onclick="startQuiz()">🔄 Main Lagi (Soal Acak Baru)</button>
-      </div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="feedback-box" id="feedbackBox"></div>
+
+        <div class="nav-buttons">
+            <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()">⬅️ Kembali</button>
+            <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>Lanjut ➡️</button>
+        </div>
     </div>
-  </div>
+
+    <!-- RESULT SCREEN -->
+    <div class="content result-screen" id="resultScreen">
+        <h2 style="margin-bottom: 6px; font-weight: 900;">🎉 Hebat! Latihan Selesai!</h2>
+        <p id="resultStudentName" style="color: var(--text-muted); font-weight: 800; margin-bottom: 20px;"></p>
+
+        <div class="score-circle">
+            <div class="score-number" id="finalScore">100</div>
+            <div class="score-label">NILAI KAMU</div>
+        </div>
+
+        <p id="resultMessage" style="font-weight: 800; font-size: 1.1rem; margin-bottom: 8px;"></p>
+
+        <div class="stats-grid">
+            <div class="stat-card stat-correct">
+                ✅ Benar: <span id="correctCount">0</span>
+            </div>
+            <div class="stat-card stat-wrong">
+                ❌ Salah: <span id="wrongCount">0</span>
+            </div>
+        </div>
+
+        <button class="btn" onclick="restartQuiz()" style="width: 100%;">
+            🔄 Kerjakan 20 Soal Acak Lagi
+        </button>
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">
+            📲 Kirim Nilai ke WhatsApp
+        </button>
+    </div>
+</div>
 
 <script>
-  // ==========================================================
-  // EFEK SUARA CERIA (Web Audio API - Tanpa File MP3 Luar)
-  // ==========================================================
-  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+const questionBank = [
+    // 1. PERASAAN (9 Soal)
+    { topic: "1. Perasaan", q: "Rani mendapat juara pertama lomba menggambar di sekolah. Perasaan Rani saat itu adalah ....", opts: ["Sedih", "Bangga", "Takut", "Kaget"], ans: 1, exp: "Mendapat juara atau prestasi membuat hati merasa bangga dan senang." },
+    { topic: "1. Perasaan", q: "Balon milik adik tiba-tiba meletus dengan suara keras. Perasaan adik adalah ....", opts: ["Kaget", "Bangga", "Mengantuk", "Bosan"], ans: 0, exp: "Suara keras yang datang tiba-tiba membuat seseorang merasa kaget." },
+    { topic: "1. Perasaan", q: "Mainan kesayangan Budi rusak dan tidak bisa dimainkan lagi. Budi merasa ....", opts: ["Bangga", "Sedih", "Gembira", "Lucu"], ans: 1, exp: "Kehilangan atau rusaknya barang kesayangan menimbulkan perasaan sedih." },
+    { topic: "1. Perasaan", q: "Saat mati lampu pada malam hari dan ruangan menjadi gelap gulita, Siti merasa ....", opts: ["Bangga", "Takut", "Senang", "Lapar"], ans: 1, exp: "Suasana gelap gulita di malam hari sering membuat anak merasa takut." },
+    { topic: "1. Perasaan", q: "Wajah yang tersenyum lebar dan mata berbinar menunjukkan perasaan ....", opts: ["Marah", "Takut", "Senang", "Sedih"], ans: 2, exp: "Tersenyum lebar adalah tanda perasaan senang atau gembira." },
+    { topic: "1. Perasaan", q: "Air mata menetes di pipi dan bibir melengkung ke bawah adalah ciri wajah orang yang sedang ....", opts: ["Sedih", "Bangga", "Kaget", "Senang"], ans: 0, exp: "Menangis dan murung menunjukkan perasaan sedih." },
+    { topic: "1. Perasaan", q: "Mata terbuka lebar dan mulut menganga karena melihat sesuatu yang tak terduga menunjukkan ekspresi ....", opts: ["Mengantuk", "Kaget", "Bangga", "Malu"], ans: 1, exp: "Mata melotot dan mulut terbuka tiba-tiba adalah ekspresi kaget." },
+    { topic: "1. Perasaan", q: "Ayah memuji hasil lukisan Dodi yang sangat rapi. Dodi merasa sangat ....", opts: ["Takut", "Sedih", "Bangga", "Kecewa"], ans: 2, exp: "Dipuji atas hasil karya yang bagus membuat kita merasa bangga." },
+    { topic: "1. Perasaan", q: "Ketika mendengar suara petir yang sangat keras saat hujan lebat, adik merasa ....", opts: ["Takut", "Bangga", "Gembira", "Bosan"], ans: 0, exp: "Suara petir yang keras bisa membuat adik merasa takut." },
 
-  function playSound(type) {
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
+    // 2. HURUF KAPITAL (9 Soal)
+    { topic: "2. Huruf Kapital", q: "Huruf kapital digunakan pada ....", opts: ["Akhir kalimat saja", "Awal kalimat dan nama orang", "Tengah kata benda", "Semua huruf dalam buku"], ans: 1, exp: "Huruf kapital wajib dipakai di awal kalimat dan huruf pertama nama orang." },
+    { topic: "2. Huruf Kapital", q: "Manakah penulisan kalimat di bawah ini yang BENAR?", opts: ["wiguna suka mengganggu era.", "Wiguna suka mengganggu Era.", "Wiguna Suka Mengganggu era.", "wiguna suka mengganggu Era."], ans: 1, exp: "'Wiguna' (awal kalimat & nama orang) dan 'Era' (nama orang) harus diawali huruf kapital." },
+    { topic: "2. Huruf Kapital", q: "\"... bermain bola bersama teman di lapangan.\"\nPenulisan nama orang yang tepat untuk melengkapi awal kalimat adalah ....", opts: ["budi", "Budi", "BUDI", "bUdi"], ans: 1, exp: "Nama orang di awal kalimat diawali huruf kapital: 'Budi'." },
+    { topic: "2. Huruf Kapital", q: "Penulisan nama orang berikut yang benar adalah ....", opts: ["siti dan rani", "Siti dan rani", "Siti dan Rani", "siti dan Rani"], ans: 2, exp: "Setiap nama orang ('Siti' dan 'Rani') harus diawali dengan huruf kapital." },
+    { topic: "2. Huruf Kapital", q: "Perhatikan kalimat berikut!\n\"ibu membeli buah apel untuk dina.\"\nKata yang seharusnya diawali huruf kapital adalah ....", opts: ["Ibu dan Dina", "Membeli dan Apel", "Buah dan Untuk", "Apel dan Dina"], ans: 0, exp: "'Ibu' berada di awal kalimat, sedangkan 'Dina' adalah nama orang." },
+    { topic: "2. Huruf Kapital", q: "Manakah kalimat berikut yang menggunakan huruf kapital dengan tepat?", opts: ["kucing itu tidur di kursi.", "Ayah mengajak Edo ke taman.", "kakak meminjam buku milik lani.", "ani menyiram bunga setiap pagi."], ans: 1, exp: "'Ayah' (awal kalimat) dan 'Edo' (nama orang) sudah memakai huruf kapital." },
+    { topic: "2. Huruf Kapital", q: "\"kemarin paman dani datang ke rumah.\"\nPerbaikan huruf kapital yang benar pada kalimat tersebut adalah ....", opts: ["Kemarin paman Dani datang ke rumah.", "Kemarin Paman dani datang ke rumah.", "kemarin Paman Dani datang ke rumah.", "Kemarin paman dani datang ke Rumah."], ans: 0, exp: "'Kemarin' di awal kalimat dan 'Dani' adalah nama orang." },
+    { topic: "2. Huruf Kapital", q: "Huruf pertama pada setiap awal kalimat harus ditulis menggunakan ....", opts: ["Huruf kecil", "Huruf kapital", "Huruf miring", "Tanda seru"], ans: 1, exp: "Setiap kalimat baru selalu dimulai dengan huruf kapital." },
+    { topic: "2. Huruf Kapital", q: "Nama teman berikut yang penulisannya tepat sesuai aturan huruf kapital adalah ....", opts: ["ahmad", "putri", "Nadia", "bagas"], ans: 2, exp: "'Nadia' diawali huruf kapital N." },
 
-    const now = audioCtx.currentTime;
-    if (type === 'correct') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(523.25, now); // C5
-      osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
-      osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
-      gain.gain.setValueAtTime(0.25, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
-      osc.start(now);
-      osc.stop(now + 0.45);
-    } else if (type === 'wrong') {
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(220, now);
-      osc.frequency.linearRampToValueAtTime(165, now + 0.3);
-      gain.gain.setValueAtTime(0.18, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
-      osc.start(now);
-      osc.stop(now + 0.35);
-    }
-  }
+    // 3. KATA TANYA (9 Soal)
+    { topic: "3. Kata Tanya", q: "Kata tanya 'kapan' digunakan untuk menanyakan ....", opts: ["Nama orang", "Waktu kejadian", "Tempat kejadian", "Jumlah benda"], ans: 1, exp: "Kata tanya 'kapan' digunakan untuk menanyakan waktu (hari, tanggal, jam)." },
+    { topic: "3. Kata Tanya", q: "\"... kamu berangkat ke sekolah?\"\nKata tanya yang tepat untuk jawaban \"Pukul 06.30 pagi\" adalah ....", opts: ["Siapa", "Di mana", "Kapan", "Apa"], ans: 2, exp: "Karena jawabannya menunjukkan waktu (pukul 06.30 pagi), kata tanyanya adalah 'Kapan'." },
+    { topic: "3. Kata Tanya", q: "Jika ingin menanyakan waktu liburan ke rumah nenek, kalimat tanya yang tepat adalah ....", opts: ["Di mana rumah nenek berada?", "Kapan kita akan berlibur ke rumah nenek?", "Siapa yang ikut ke rumah nenek?", "Bagaimana cara pergi ke rumah nenek?"], ans: 1, exp: "Kata tanya 'Kapan' menanyakan waktu pelaksanaan liburan." },
+    { topic: "3. Kata Tanya", q: "\"... upacara bendera dilaksanakan di sekolah?\"\nJawaban: \"Setiap hari Senin pagi.\"\nKata tanya yang tepat adalah ....", opts: ["Kapan", "Apa", "Mengapa", "Berapa"], ans: 0, exp: "'Setiap hari Senin pagi' adalah keterangan waktu, jadi menggunakan kata tanya 'Kapan'." },
+    { topic: "3. Kata Tanya", q: "Kalimat tanya selalu diakhiri dengan tanda baca ....", opts: ["Tanda titik (.)", "Tanda koma (,)", "Tanda tanya (?)", "Tanda seru (!)"], ans: 2, exp: "Setiap kalimat tanya diakhiri dengan tanda tanya (?)." },
+    { topic: "3. Kata Tanya", q: "Pertanyaan yang tepat untuk jawaban \"Hari Minggu besok\" adalah ....", opts: ["Kapan ayah mencuci sepeda motor?", "Siapa yang mencuci sepeda motor?", "Di mana ayah mencuci motor?", "Apa yang dicuci ayah?"], ans: 0, exp: "Jawaban 'Hari Minggu besok' menunjukkan waktu sehingga cocok dengan pertanyaan 'Kapan'." },
+    { topic: "3. Kata Tanya", q: "Kata tanya yang menanyakan hari, bulan, atau jam adalah ....", opts: ["Siapa", "Kapan", "Di mana", "Mengapa"], ans: 1, exp: "Hari, bulan, dan jam adalah satuan waktu yang ditanyakan dengan kata 'kapan'." },
+    { topic: "3. Kata Tanya", q: "\"Kapan ulang tahunmu dirayakan?\"\nJawaban yang sesuai untuk pertanyaan tersebut adalah ....", opts: ["Di ruang tamu rumahku", "Pada tanggal 10 Oktober", "Bersama teman-teman kelas", "Kue ulang tahun rasa cokelat"], ans: 1, exp: "'Pada tanggal 10 Oktober' adalah jawaban waktu untuk kata tanya 'Kapan'." },
+    { topic: "3. Kata Tanya", q: "Manakah kalimat tanya yang menanyakan waktu dengan tepat?", opts: ["Kapan kereta api itu berangkat?", "Kapan nama adik barumu?", "Kapan letak perpustakaan sekolah?", "Kapan harga buku tulis ini?"], ans: 0, exp: "'Kapan kereta api itu berangkat?' menanyakan jadwal waktu keberangkatan." },
 
-  // ==========================================================
-  // BANK 100 SOAL SESUAI KISI-KISI PAI KELAS 2 SD
-  // ==========================================================
-  const bankSoal = [
-    // --- BAGIAN 1: SURAH AN-NAS ---
-    {
-      question: "Surah An-Nas merupakan surah yang ke-... dalam Al-Qur'an.",
-      options: ["112", "113", "114", "115"],
-      answer: 2,
-      explanation: "Surah An-Nas adalah surah ke-114 sekaligus surah penutup (terakhir) dalam Al-Qur'an."
-    },
-    {
-      question: "Arti dari nama surah 'An-Nas' adalah ...",
-      options: ["Waktu Subuh", "Manusia", "Pertolongan", "Nikmat yang banyak"],
-      answer: 1,
-      explanation: "An-Nas artinya Manusia. Surah ini berisi perintah agar manusia memohon perlindungan hanya kepada Allah Swt."
-    },
-    {
-      question: "Jumlah ayat dalam Surah An-Nas ada ... ayat.",
-      options: ["4", "5", "6", "7"],
-      answer: 2,
-      explanation: "Surah An-Nas terdiri dari 6 ayat pendek."
-    },
-    {
-      question: "Surah An-Nas diturunkan di kota ..., sehingga disebut surah Makkiyah.",
-      options: ["Madinah", "Makkah", "Palestina", "Mesir"],
-      answer: 1,
-      explanation: "Surah An-Nas diturunkan di kota Makkah sebelum Nabi Muhammad saw. hijrah ke Madinah."
-    },
-    {
-      question: "Di dalam susunan mushaf Al-Qur'an, Surah An-Nas terletak setelah surah ...",
-      options: ["Al-Ikhlas", "Al-Falaq", "Al-Fatihah", "Al-Kautsar"],
-      answer: 1,
-      explanation: "Urutan tiga surah terakhir Al-Qur'an adalah Al-Ikhlas (112), Al-Falaq (113), dan An-Nas (114)."
-    },
-    {
-      question: "Bunyi bacaan Surah An-Nas ayat ke-3 adalah ...",
-      options: ["Malikin-naas", "Ilaahin-naas", "Qul a'uudzu birabbin-naas", "Min syarril-waswaasil-khannaas"],
-      answer: 1,
-      explanation: "Ayat 1: Qul a'uudzu birabbin-naas, Ayat 2: Malikin-naas, Ayat 3: Ilaahin-naas."
-    },
-    {
-      question: "Arti dari bunyi ayat ke-3 Surah An-Nas 'Ilaahin-naas' adalah ...",
-      options: ["Raja manusia", "Tuhan (Sembahan) manusia", "Kejahatan bisikan setan", "Dari golongan jin dan manusia"],
-      answer: 1,
-      explanation: "'Ilaahin-naas' memiliki arti Sembahan manusia atau Tuhan manusia."
-    },
-    {
-      question: "Surah An-Nas mengajarkan kita untuk memohon perlindungan hanya kepada ...",
-      options: ["Malaikat", "Allah Swt.", "Jin", "Dukun"],
-      answer: 1,
-      explanation: "Meminta perlindungan selain kepada Allah Swt. termasuk perbuatan syirik yang dilarang agama."
-    },
-    {
-      question: "Dalam Surah An-Nas dijelaskan bahwa tugas setan adalah ...",
-      options: ["Membantu manusia beribadah", "Membisikkan kejahatan ke dalam dada manusia", "Menjaga manusia saat tidur", "Mencatat amal kebaikan"],
-      answer: 1,
-      explanation: "Setan selalu membisikkan rasa was-was dan kejahatan ke dalam hati manusia agar berbuat dosa."
-    },
-    {
-      question: "Golongan makhluk yang suka membisikkan kejahatan menurut ayat terakhir Surah An-Nas berasal dari ...",
-      options: ["Malaikat dan nabi", "Jin dan manusia", "Hewan dan tumbuhan", "Langit dan bumi"],
-      answer: 1,
-      explanation: "Ayat ke-6 'Minal jinnati wan-naas' artinya dari golongan jin dan manusia."
-    },
-    {
-      question: "Lanjutan dari ayat 'Qul a'uudzu birabbin-naas' adalah ...",
-      options: ["Ilaahin-naas", "Malikin-naas", "Minal jinnati wan-naas", "Alladzii yuwaswisu fii shuduurin-naas"],
-      answer: 1,
-      explanation: "Setelah ayat pertama 'Qul a'uudzu birabbin-naas' adalah ayat kedua 'Malikin-naas'."
-    },
-    {
-      question: "Kata 'An-Nas' diulang sebanyak ... kali di dalam Surah An-Nas.",
-      options: ["3", "4", "5", "6"],
-      answer: 2,
-      explanation: "Kata 'An-Nas' terdapat pada akhir ayat 1, 2, 3, 5, dan 6 (sebanyak 5 kali)."
-    },
-    {
-      question: "Ayat keempat Surah An-Nas berbunyi ...",
-      options: ["Min syarril-waswaasil-khannaas", "Alladzii yuwaswisu fii shuduurin-naas", "Minal jinnati wan-naas", "Malikin-naas"],
-      answer: 0,
-      explanation: "Ayat ke-4 berbunyi 'Min syarril-waswaasil-khannaas' (dari kejahatan bisikan setan yang biasa bersembunyi)."
-    },
-    {
-      question: "Surah yang turun di kota Makkah sebelum Nabi Muhammad saw. hijrah disebut surah ...",
-      options: ["Madaniyah", "Makkiyah", "Muqaddimah", "Al-Mu'awwidzatain"],
-      answer: 1,
-      explanation: "Surah yang turun di Makkah disebut Makkiyah, termasuk Surah An-Nas."
-    },
-    {
-      question: "Ketika kita merasa takut di tempat gelap atau sebelum tidur, sebaiknya kita membaca surah ...",
-      options: ["An-Nas", "Al-Lahab", "Al-Fiil", "Al-Ma'un"],
-      answer: 0,
-      explanation: "Membaca Surah An-Nas sebelum tidur dan saat merasa takut memohon penjagaan Allah dari gangguan setan."
-    },
-    {
-      question: "Surah An-Nas disebut juga surah penutup karena berada di urutan paling ...",
-      options: ["Awal", "Tengah", "Akhir", "Atas"],
-      answer: 2,
-      explanation: "Surah An-Nas adalah surah ke-114 yang menutup mushaf Al-Qur'an."
-    },
-    {
-      question: "Bisikan setan yang mengajak malas shalat dan malas belajar masuk ke dalam ... manusia.",
-      options: ["Tangan", "Dada (hati)", "Kaki", "Telinga"],
-      answer: 1,
-      explanation: "Sesuai ayat ke-5 'Alladzii yuwaswisu fii shuduurin-naas' (yang membisikkan kejahatan ke dalam dada manusia)."
-    },
-    {
-      question: "Bagaimana cara kita agar terhindar dari godaan dan bisikan setan?",
-      options: ["Rajin berdoa dan membaca ta'awudz", "Menyendiri di tempat gelap", "Mengikuti ajakan teman yang nakal", "Bermalas-malasan"],
-      answer: 0,
-      explanation: "Membaca ta'awudz (A'uudzu billaahi minasy-syaithaanir-rajiim) dan Surah An-Nas melindungi kita dari godaan setan."
-    },
-    {
-      question: "Arti dari ayat ke-2 Surah An-Nas 'Malikin-naas' adalah ...",
-      options: ["Katakanlah aku berlindung", "Raja manusia", "Sembahan manusia", "Dari golongan jin"],
-      answer: 1,
-      explanation: "'Malikin-naas' artinya Raja manusia, yaitu Allah Swt. yang menguasai seluruh manusia."
-    },
-    {
-      question: "Ayat ke-3 Surah An-Nas diawali dengan bacaan ...",
-      options: ["Qul", "Maliki", "Ilaahi", "Minal"],
-      answer: 2,
-      explanation: "Ayat ke-3 Surah An-Nas berbunyi 'Ilaahin-naas' yang diawali kata 'Ilaahi'."
-    },
+    // 4. TANDA BACA DAN KALIMAT (9 Soal)
+    { topic: "4. Tanda Baca & Kalimat", q: "Tanda seru (!) digunakan pada akhir kalimat ....", opts: ["Tanya", "Berita", "Perintah atau seruan", "Cerita panjang"], ans: 2, exp: "Tanda seru (!) dipakai untuk mengakhiri kalimat perintah, larangan, atau seruan." },
+    { topic: "4. Tanda Baca & Kalimat", q: "Kata yang sering digunakan pada awal kalimat larangan adalah ....", opts: ["Ayo", "Jangan", "Mari", "Silakan"], ans: 1, exp: "Kata 'Jangan' digunakan untuk melarang seseorang melakukan sesuatu." },
+    { topic: "4. Tanda Baca & Kalimat", q: "Manakah di bawah ini yang merupakan kalimat larangan?", opts: ["Buanglah sampah pada tempatnya!", "Jangan membuang sampah sembarangan!", "Siapa yang membuang sampah di sini?", "Siti membuang sampah di tong sampah."], ans: 1, exp: "Kalimat menggunakan kata 'Jangan' dan diakhiri tanda seru (!)." },
+    { topic: "4. Tanda Baca & Kalimat", q: "\"... bermain di dekat jalan raya!\"\nKata yang tepat untuk melengkapi kalimat larangan tersebut adalah ....", opts: ["Ayo", "Jangan", "Mari", "Tolong"], ans: 1, exp: "Bermain di dekat jalan raya berbahaya, sehingga menggunakan kata larangan 'Jangan'." },
+    { topic: "4. Tanda Baca & Kalimat", q: "\"Tutuplah pintu kelas itu...\"\nTanda baca yang tepat untuk melengkapi kalimat perintah tersebut adalah ....", opts: ["Tanda tanya (?)", "Tanda seru (!)", "Tanda koma (,)", "Tanda hubung (-)"], ans: 1, exp: "Kalimat perintah 'Tutuplah pintu kelas itu!' diakhiri tanda seru (!)." },
+    { topic: "4. Tanda Baca & Kalimat", q: "Berikut ini yang merupakan contoh kalimat perintah adalah ....", opts: ["Jangan berlari di dalam kelas!", "Rapikan bukumu setelah belajar!", "Kapan kita pulang sekolah?", "Ibu sedang memasak di dapur."], ans: 1, exp: "'Rapikan bukumu setelah belajar!' meminta seseorang melakukan sesuatu (perintah)." },
+    { topic: "4. Tanda Baca & Kalimat", q: "\"Jangan mencoret-coret dinding sekolah!\"\nKalimat tersebut termasuk jenis kalimat ....", opts: ["Kalimat tanya", "Kalimat larangan", "Kalimat berita", "Kalimat ajakan"], ans: 1, exp: "Terdapat kata 'Jangan' yang melarang perbuatan mencoret dinding." },
+    { topic: "4. Tanda Baca & Kalimat", q: "Tanda baca pada akhir kalimat \"Jangan berisik di perpustakaan!\" adalah ....", opts: ["Tanda titik", "Tanda tanya", "Tanda seru", "Tanda petik"], ans: 2, exp: "Kalimat larangan diakhiri dengan tanda seru (!)." },
+    { topic: "4. Tanda Baca & Kalimat", q: "Manakah kalimat perintah yang penulisan tanda bacanya BENAR?", opts: ["Tolong ambilkan sapu itu?", "Tolong ambilkan sapu itu!", "Tolong ambilkan sapu itu,", "Tolong ambilkan sapu itu-"], ans: 1, exp: "Kalimat perintah yang benar diakhiri dengan tanda seru (!)." },
 
-    // --- BAGIAN 2: ASMAUL HUSNA ---
-    {
-      question: "Arti dari 'Asmaul Husna' adalah ...",
-      options: ["Nama-nama malaikat Allah", "Nama-nama Allah yang baik dan indah", "Kisah-kisah para nabi", "Kitab-kitab suci Allah"],
-      answer: 1,
-      explanation: "Asma artinya nama-nama, dan Husna artinya baik/indah. Jadi Asmaul Husna adalah nama-nama Allah yang baik."
-    },
-    {
-      question: "Jumlah keseluruhan Asmaul Husna yang wajib kita ketahui ada ... nama.",
-      options: ["25", "99", "100", "114"],
-      answer: 1,
-      explanation: "Allah Swt. memiliki 99 nama yang baik (Asmaul Husna)."
-    },
-    {
-      question: "Asmaul Husna 'Al-Hafiz' memiliki arti Allah Maha ...",
-      options: ["Melindungi", "Memelihara / Menjaga", "Mengetahui", "Melihat"],
-      answer: 1,
-      explanation: "Al-Hafiz artinya Allah Maha Memelihara atau Maha Menjaga seluruh makhluk di alam semesta."
-    },
-    {
-      question: "Asmaul Husna yang artinya Allah Maha Melindungi adalah ...",
-      options: ["Al-Hafiz", "Al-Wali", "Al-'Alim", "Al-Khabir"],
-      answer: 1,
-      explanation: "Al-Wali artinya Allah Maha Melindungi hamba-hamba-Nya yang beriman."
-    },
-    {
-      question: "Contoh dua Asmaul Husna yang dipelajari di kelas 2 SD beserta artinya adalah ...",
-      options: ["Al-Hafiz dan Al-Wali", "Ar-Rahman dan Al-Malik", "Al-Quddus dan As-Salam", "Al-Ahad dan As-Samad"],
-      answer: 0,
-      explanation: "Di kelas 2 semester 1, materi Asmaul Husna fokus pada Al-Hafiz (Maha Memelihara) dan Al-Wali (Maha Melindungi)."
-    },
-    {
-      question: "Allah memelihara langit, bumi, matahari, dan bulan agar tidak saling bertabrakan. Hal ini bukti bahwa Allah bersifat ...",
-      options: ["Al-Hafiz", "Al-Mumit", "Al-Khaliq", "As-Sami'"],
-      answer: 0,
-      explanation: "Allah Swt. adalah Al-Hafiz (Maha Memelihara) sehingga alam semesta berjalan teratur."
-    },
-    {
-      question: "Cara meneladani sifat Allah Al-Hafiz dalam kehidupan sehari-hari adalah ...",
-      options: ["Membuang sampah sembarangan", "Menjaga kebersihan diri dan merawat buku pelajaran", "Merusak tanaman di sekolah", "Mencoret-coret dinding kelas"],
-      answer: 1,
-      explanation: "Meneladani Al-Hafiz dilakukan dengan memelihara kesehatan tubuh, menjaga barang pribadi, dan merawat lingkungan."
-    },
-    {
-      question: "Allah selalu melindungi orang yang beriman dari segala marabahaya karena Allah memiliki sifat ...",
-      options: ["Al-Wali", "Al-Ghafur", "Al-Basir", "Ar-Razzaq"],
-      answer: 0,
-      explanation: "Al-Wali artinya Allah Maha Melindungi. Hanya Allah sebaik-baik pelindung."
-    },
-    {
-      question: "Bagaimana cara meneladani sifat Al-Wali (Maha Melindungi) terhadap adik di rumah?",
-      options: ["Menakut-nakuti adik sampai menangis", "Menjaga dan melindungi adik saat bermain", "Merebut mainan adik", "Membiarkan adik terjatuh"],
-      answer: 1,
-      explanation: "Menjaga adik dan melindungi teman yang lemah merupakan cerminan meneladani sifat Al-Wali."
-    },
-    {
-      question: "Selain Al-Hafiz dan Al-Wali, dua contoh Asmaul Husna lainnya yang sering kita ucapkan saat memulai kegiatan adalah ...",
-      options: ["Ar-Rahman dan Ar-Rahim", "Subhanallah dan Walhamdulillah", "Allahu Akbar dan Astaghfirullah", "Insyaallah dan Masyaallah"],
-      answer: 0,
-      explanation: "Dalam bacaan Basmalah terdapat dua Asmaul Husna, yaitu Ar-Rahman (Maha Pengasih) dan Ar-Rahim (Maha Penyayang)."
-    },
-    {
-      question: "Seseorang yang meyakini Allah bersifat Al-Wali akan selalu berdoa meminta perlindungan hanya kepada ...",
-      options: ["Jimat", "Allah Swt.", "Pohon besar", "Orang pintar"],
-      answer: 1,
-      explanation: "Allah adalah Al-Wali (Maha Melindungi), maka hanya kepada-Nya tempat kita berlindung."
-    },
-    {
-      question: "Menjaga salat lima waktu dan menjaga lisan dari perkataan kotor adalah cara meneladani sifat ...",
-      options: ["Al-Hafiz", "Al-Mutakabbir", "Al-Qahhar", "Al-Jabbar"],
-      answer: 0,
-      explanation: "Memelihara ibadah dan lisan merupakan wujud meneladani Al-Hafiz (Maha Memelihara)."
-    },
-    {
-      question: "Semua nama Allah dalam Asmaul Husna berjumlah 99 dan semuanya bersifat ...",
-      options: ["Biasa saja", "Maha Baik dan Sempurna", "Terbatas", "Lemah"],
-      answer: 1,
-      explanation: "Asmaul Husna berarti nama-nama Allah yang maha baik, indah, dan sempurna."
-    },
-    {
-      question: "Ketika hendak keluar rumah, kita membaca doa agar Allah menjaga dan melindungi kita. Doa tersebut sesuai dengan sifat Allah ...",
-      options: ["Al-Hafiz dan Al-Wali", "Al-Mumit dan Al-Qabidh", "Al-Muntaqim dan Ad-Darr", "Al-Khafidh dan Al-Mudzill"],
-      answer: 0,
-      explanation: "Kita memohon pemeliharaan (Al-Hafiz) dan perlindungan (Al-Wali) Allah saat bepergian."
-    },
-    {
-      question: "Manakah di bawah ini yang BUKAN termasuk nama Asmaul Husna?",
-      options: ["Al-Hafiz", "Al-Wali", "Al-Fatihah", "Ar-Rahman"],
-      answer: 2,
-      explanation: "Al-Fatihah adalah nama surah pertama dalam Al-Qur'an, bukan nama Asmaul Husna."
-    },
+    // 5. KALIMAT DAN UNSUR S-P-O (10 Soal)
+    { topic: "5. Unsur Kalimat S-P-O", q: "Dalam pola kalimat S - P - O, huruf 'S' adalah singkatan dari ....", opts: ["Sifat", "Subjek", "Sarana", "Semua"], ans: 1, exp: "S adalah Subjek (pelaku atau orang yang melakukan kegiatan)." },
+    { topic: "5. Unsur Kalimat S-P-O", q: "Perhatikan kalimat berikut!\n\"Ibu memasak nasi.\"\nKata yang berkedudukan sebagai Subjek (S) adalah ....", opts: ["Ibu", "memasak", "nasi", "memasak nasi"], ans: 0, exp: "'Ibu' adalah pelaku yang melakukan pekerjaan, sehingga disebut Subjek (S)." },
+    { topic: "5. Unsur Kalimat S-P-O", q: "\"Adik membaca buku.\"\nKata 'membaca' dalam kalimat tersebut menduduki unsur ....", opts: ["Subjek (S)", "Predikat (P)", "Objek (O)", "Keterangan (K)"], ans: 1, exp: "'membaca' adalah kegiatan/pekerjaan yang dilakukan subjek, disebut Predikat (P)." },
+    { topic: "5. Unsur Kalimat S-P-O", q: "\"Budi menendang bola.\"\nKata yang menjadi Objek (O) dalam kalimat tersebut adalah ....", opts: ["Budi", "menendang", "bola", "Budi menendang"], ans: 2, exp: "'bola' adalah benda yang dikenai pekerjaan oleh subjek, disebut Objek (O)." },
+    { topic: "5. Unsur Kalimat S-P-O", q: "Manakah kalimat di bawah ini yang memiliki pola S - P - O?", opts: ["Ayah tidur.", "Siti menyiram bunga.", "Adik menangis keras.", "Burung terbang tinggi."], ans: 1, exp: "Siti (S) - menyiram (P) - bunga (O)." },
+    { topic: "5. Unsur Kalimat S-P-O", q: "\"Kucing memakan ....\"\nObjek (O) yang tepat untuk melengkapi kalimat berpola S-P-O tersebut adalah ....", opts: ["di dapur", "ikan", "dengan lahap", "pagi hari"], ans: 1, exp: "'ikan' adalah kata benda yang menjadi objek makanan kucing." },
+    { topic: "5. Unsur Kalimat S-P-O", q: "\"Rina menulis surat.\"\nUrutan pola kalimat tersebut adalah ....", opts: ["O - P - S", "S - P - O", "P - S - O", "S - O - P"], ans: 1, exp: "Rina (Subjek) - menulis (Predikat) - surat (Objek)." },
+    { topic: "5. Unsur Kalimat S-P-O", q: "Dalam kalimat \"Kakak mencuci piring\", kata 'piring' berperan sebagai ....", opts: ["Subjek", "Predikat", "Objek", "Kata tanya"], ans: 2, exp: "'piring' adalah objek yang dikenai tindakan mencuci." },
+    { topic: "5. Unsur Kalimat S-P-O", q: "Perhatikan urutan peristiwa berikut!\n1) Siti sarapan pagi.\n2) Siti bangun tidur.\n3) Siti berangkat ke sekolah.\nUrutan peristiwa yang benar adalah ....", opts: ["1 - 2 - 3", "2 - 1 - 3", "3 - 2 - 1", "2 - 3 - 1"], ans: 1, exp: "Urutan kegiatan pagi hari: bangun tidur (2), sarapan pagi (1), lalu berangkat ke sekolah (3)." },
+    { topic: "5. Unsur Kalimat S-P-O", q: "Pelaku atau orang yang melakukan suatu kegiatan dalam kalimat disebut ....", opts: ["Predikat", "Objek", "Subjek", "Tanda baca"], ans: 2, exp: "Subjek adalah pelaku dalam kalimat." },
 
-    // --- BAGIAN 3: PERILAKU TERPUJI ---
-    {
-      question: "Perasaan ikut merasakan kesedihan atau kesusahan yang dialami orang lain disebut ...",
-      options: ["Iri hati", "Empati", "Sombong", "Marah"],
-      answer: 1,
-      explanation: "Empati adalah kemampuan merasakan apa yang dirasakan orang lain sehingga tergerak untuk menolong."
-    },
-    {
-      question: "Arti dari sifat 'jujur' adalah ...",
-      options: ["Berkata dan berbuat sesuai kenyataan (tidak berbohong)", "Menyembunyikan kesalahan agar tidak dimarahi", "Mengambil barang milik teman", "Berbicara dengan suara keras"],
-      answer: 0,
-      explanation: "Jujur berarti lurus hati, tidak berbohong, dan berkata apa adanya sesuai kenyataan."
-    },
-    {
-      question: "Contoh perilaku jujur saat di sekolah adalah ...",
-      options: ["Menyontek jawaban teman saat ulangan", "Mengembalikan uang kembalian kantin yang berlebih", "Mengaku sudah mengerjakan PR padahal belum", "Menyembunyikan pensil teman"],
-      answer: 1,
-      explanation: "Mengembalikan uang kembalian yang berlebih adalah bukti anak yang jujur dan amanah."
-    },
-    {
-      question: "Berikut ini yang merupakan contoh sikap kasih sayang kepada sesama adalah ...",
-      options: ["Menjenguk teman yang sedang sakit", "Mengejek teman yang terjatuh", "Berebut mainan dengan adik", "Membiarkan nenek berdiri di bus"],
-      answer: 0,
-      explanation: "Menjenguk dan mendoakan teman yang sakit menunjukkan rasa sayang kepada sesama."
-    },
-    {
-      question: "Contoh perilaku berbakti kepada kedua orang tua di rumah adalah ...",
-      options: ["Membentak saat dinasihati ibu", "Membantu ibu merapikan tempat tidur dan mainan", "Pura-pura tidur saat diminta tolong", "Bermain game terus-menerus"],
-      answer: 1,
-      explanation: "Membantu pekerjaan ringan orang tua dengan ikhlas adalah wujud bakti anak kepada orang tua."
-    },
-    {
-      question: "Jika melihat teman lupa membawa pensil saat belajar di kelas, sikap empati yang sebaiknya kita lakukan adalah ...",
-      options: ["Menertawakannya", "Meminjamkan pensil cadangan kepadanya", "Membiarkannya saja", "Melaporkannya agar dimarahi guru"],
-      answer: 1,
-      explanation: "Meminjamkan alat tulis kepada teman yang membutuhkan adalah perbuatan baik dan bentuk empati."
-    },
-    {
-      question: "Ketika berbicara dengan ayah dan ibu, kita harus menggunakan bahasa yang ...",
-      options: ["Kasar dan berteriak", "Sopan, lembut, dan santun", "Ketakutan", "Terburu-buru"],
-      answer: 1,
-      explanation: "Berbicara lembut dan sopan kepada orang tua adalah perintah Allah Swt."
-    },
-    {
-      question: "Saat berangkat ke sekolah, perilaku terpuji yang dilakukan seorang anak kepada orang tuanya adalah ...",
-      options: ["Langsung pergi tanpa pamit", "Berpamitan dan mencium tangan orang tua", "Meminta uang jajan sambil marah", "Membanting pintu rumah"],
-      answer: 1,
-      explanation: "Berpamitan dan mencium tangan orang tua menunjukkan rasa hormat dan kasih sayang."
-    },
-    {
-      question: "Ada bencana banjir di daerah tetangga. Sikap kasih sayang dan empati yang bisa kita lakukan adalah ...",
-      options: ["Menyumbangkan pakaian layak pakai atau makanan", "Merasa senang karena sekolah libur", "Menonton saja tanpa peduli", "Mengejek korban banjir"],
-      answer: 0,
-      explanation: "Berbagi bantuan kepada korban bencana adalah wujud nyata rasa empati dan sayang sesama."
-    },
-    {
-      question: "Manfaat dari berperilaku jujur adalah ...",
-      options: ["Dijauhi teman-teman", "Dipercaya oleh orang tua, guru, dan teman", "Selalu merasa gelisah", "Mendapat dosa"],
-      answer: 1,
-      explanation: "Anak yang jujur akan disayang Allah Swt. dan dipercaya oleh semua orang."
-    },
-    {
-      question: "Perbuatan baik dalam agama Islam disebut juga dengan akhlak ...",
-      options: ["Mazmumah (tercela)", "Mahmudah (terpuji)", "Sayyi'ah (buruk)", "Riya"],
-      answer: 1,
-      explanation: "Akhlak mahmudah adalah perilaku terpuji atau perbuatan baik."
-    },
-    {
-      question: "Tidak sengaja memecahkan gelas di dapur. Sikap jujur yang harus dilakukan adalah ...",
-      options: ["Menyalahkan adik", "Mengakui kesalahan kepada ibu dan meminta maaf", "Menyembunyikan pecahan gelas di bawah meja", "Diam saja dan pergi bermain"],
-      answer: 1,
-      explanation: "Mengakui kesalahan dengan jujur dan meminta maaf adalah sifat anak saleh."
-    },
-    {
-      question: "Kasih sayang tidak hanya kepada manusia, tetapi juga kepada hewan dan tumbuhan. Contohnya adalah ...",
-      options: ["Menyiram tanaman dan memberi makan hewan peliharaan", "Melempar kucing dengan batu", "Memetik bunga di taman sembarangan", "Mengurung hewan tanpa diberi makan"],
-      answer: 0,
-      explanation: "Merawat tanaman dan memberi makan hewan adalah contoh kasih sayang terhadap makhluk hidup."
-    },
-    {
-      question: "Ridha Allah Swt. bergantung pada ridha ...",
-      options: ["Teman sebangku", "Kedua orang tua", "Tetangga", "Penjual mainan"],
-      answer: 1,
-      explanation: "Sesuai hadis Nabi saw., ridha Allah terletak pada ridha kedua orang tua."
-    },
-    {
-      question: "Salah satu cara berbakti kepada orang tua yang sudah meninggal dunia adalah ...",
-      options: ["Menangis setiap hari", "Mendoakan ampunan untuk mereka setiap selesai shalat", "Melupakan jasa-jasanya", "Memarahi saudara"],
-      answer: 1,
-      explanation: "Doa anak yang saleh adalah amal yang terus mengalir bagi orang tua yang telah wafat."
-    },
-    {
-      question: "Jika teman berbeda suku atau berbeda pendapat dengan kita, sikap kasih sayang yang tepat adalah ...",
-      options: ["Tetap rukun dan saling menghargai", "Memusuhinya", "Tidak mau bermain dengannya", "Mengejek logat bicaranya"],
-      answer: 0,
-      explanation: "Menyayangi sesama berarti hidup rukun dan menghargai perbedaan."
-    },
-    {
-      question: "Menemukan uang di halaman sekolah. Perilaku terpuji yang dilakukan adalah ...",
-      options: ["Memakainya untuk membeli jajan", "Menyerahkannya kepada guru agar diumumkan", "Menyimpannya di dalam tas", "Membaginya dengan teman"],
-      answer: 1,
-      explanation: "Menyerahkan barang temuan kepada guru adalah bentuk kejujuran."
-    },
-    {
-      question: "Contoh sikap empati ketika ada teman yang menangis karena kehilangan penghapus adalah ...",
-      options: ["Menghiburnya dan ikut membantu mencarikan", "Menertawakannya", "Menyuruhnya pulang", "Pura-pura tidak melihat"],
-      answer: 0,
-      explanation: "Menghibur teman yang bersedih dan membantu mencari barangnya adalah sikap empati."
-    },
-    {
-      question: "Nabi Muhammad saw. mendapat gelar 'Al-Amin' dari penduduk Makkah karena beliau sangat ...",
-      options: ["Kaya raya", "Jujur dan dapat dipercaya", "Kuat fisiknya", "Pandai berdagang"],
-      answer: 1,
-      explanation: "Al-Amin artinya orang yang dapat dipercaya karena kejujuran Nabi Muhammad saw."
-    },
-    {
-      question: "Mendoakan kedua orang tua: 'Rabbighfir lii wa liwaalidayya warhamhumaa kamaa rabbayaanii ...'",
-      options: ["Kabiiraa", "Shaghiiraa", "Katsiiraa", "Jamiilaa"],
-      answer: 1,
-      explanation: "Lanjutan doanya adalah 'shaghiiraa' (sebagaimana mereka menyayangiku di waktu kecil)."
-    },
+    // 6. KATA DEPAN "DI" (9 Soal)
+    { topic: "6. Kata Depan 'di'", q: "Kata depan 'di' yang menunjukkan nama tempat harus ditulis ....", opts: ["Digabung dengan kata berikutnya", "Terpisah dengan spasi dari kata berikutnya", "Menggunakan tanda hubung (-)", "Dengan huruf kapital semua"], ans: 1, exp: "Kata depan 'di' penunjuk tempat ditulis terpisah (contoh: di rumah, di sekolah)." },
+    { topic: "6. Kata Depan 'di'", q: "Manakah penulisan kata depan 'di' di bawah ini yang BENAR?", opts: ["dirumah", "di rumah", "di-rumah", "DiRumah"], ans: 1, exp: "'rumah' adalah nama tempat, sehingga 'di rumah' ditulis terpisah." },
+    { topic: "6. Kata Depan 'di'", q: "\"Siti sedang membaca buku cerita ... perpustakaan.\"\nPenulisan kata depan yang tepat adalah ....", opts: ["diperpustakaan", "di perpustakaan", "di-perpustakaan", "keperpustakaan"], ans: 1, exp: "'perpustakaan' menunjukkan tempat sehingga ditulis terpisah menjadi 'di perpustakaan'." },
+    { topic: "6. Kata Depan 'di'", q: "Penulisan kata depan penunjuk tempat berikut yang SALAH adalah ....", opts: ["di taman", "di sekolah", "dipasar", "di kelas"], ans: 2, exp: "'dipasar' salah karena 'pasar' adalah tempat; seharusnya ditulis terpisah: 'di pasar'." },
+    { topic: "6. Kata Depan 'di'", q: "\"Ayah memarkirkan sepeda motor ... halaman.\"\nPenulisan yang tepat adalah ....", opts: ["dihalaman", "di halaman", "di-halaman", "dihalaman rumah"], ans: 1, exp: "'halaman' adalah keterangan tempat sehingga ditulis terpisah: 'di halaman'." },
+    { topic: "6. Kata Depan 'di'", q: "Kalimat berikut yang penulisan kata depan 'di'-nya BENAR adalah ....", opts: ["Adik bermain bola dilapangan.", "Ibu memasak sayur di dapur.", "Buku itu disimpan dilemari.", "Kucing tidur dibawah meja."], ans: 1, exp: "'di dapur' ditulis terpisah dengan benar. Yang lain seharusnya di lapangan, di lemari, di bawah." },
+    { topic: "6. Kata Depan 'di'", q: "Kata 'di' pada kalimat \"Paman bekerja di kantor\" berfungsi sebagai ....", opts: ["Kata depan penunjuk tempat", "Kata sifat", "Kata tanya", "Kata seru"], ans: 0, exp: "'di kantor' menunjukkan tempat Paman bekerja." },
+    { topic: "6. Kata Depan 'di'", q: "Penulisan yang tepat untuk menunjukkan tempat belajar siswa adalah ....", opts: ["disekolah", "di sekolah", "di-sekolah", "di Sekolah"], ans: 1, exp: "Penulisan yang benar adalah 'di sekolah' (terpisah dan huruf kecil)." },
+    { topic: "6. Kata Depan 'di'", q: "\"Ikan berenang ... kolam.\"\nKata depan yang tepat untuk melengkapi kalimat tersebut adalah ....", opts: ["dikolam", "di kolam", "di-kolam", "ke kolam"], ans: 1, exp: "Kolam adalah tempat ikan berenang, sehingga ditulis terpisah: 'di kolam'." },
 
-    // --- BAGIAN 4: ADZAN DAN SHALAT ---
-    {
-      question: "Panggilan atau seruan untuk memberitahu umat Islam bahwa waktu shalat fardhu telah tiba disebut ...",
-      options: ["Iqamah", "Adzan", "Khutbah", "Takbir"],
-      answer: 1,
-      explanation: "Adzan adalah seruan panggilan bahwa waktu shalat wajib telah masuk."
-    },
-    {
-      question: "Orang yang mengumandangkan adzan disebut ...",
-      options: ["Imam", "Muadzin", "Makmum", "Khatib"],
-      answer: 1,
-      explanation: "Muadzin adalah sebutan bagi orang yang bertugas mengumandangkan adzan."
-    },
-    {
-      question: "Menurut bahasa, arti dari kata 'shalat' adalah ...",
-      options: ["Puasa", "Doa", "Zakat", "Sabar"],
-      answer: 1,
-      explanation: "Secara bahasa, shalat berarti doa, karena seluruh bacaan dalam shalat berisi doa dan pujian kepada Allah."
-    },
-    {
-      question: "Shalat fardhu sehari semalam berjumlah ... waktu.",
-      options: ["3", "4", "5", "6"],
-      answer: 2,
-      explanation: "Shalat fardhu ada 5 waktu: Subuh, Dzuhur, Ashar, Maghrib, dan Isya."
-    },
-    {
-      question: "Jumlah keseluruhan rakaat shalat fardhu lima waktu dalam sehari semalam adalah ... rakaat.",
-      options: ["15", "17", "19", "20"],
-      answer: 1,
-      explanation: "Subuh (2) + Dzuhur (4) + Ashar (4) + Maghrib (3) + Isya (4) = 17 rakaat."
-    },
-    {
-      question: "Bacaan tasbih yang dibaca ketika gerakan rukuk adalah ...",
-      options: ["Subhaana rabbiyal a'laa wa bihamdih", "Subhaana rabbiyal 'azhiimi wa bihamdih", "Sami'allaahu liman hamidah", "Rabbighfir lii warhamnii"],
-      answer: 1,
-      explanation: "Saat rukuk membaca 'Subhaana rabbiyal 'azhiimi wa bihamdih' (Maha Suci Tuhanku Yang Maha Agung dan segala puji bagi-Nya)."
-    },
-    {
-      question: "Bacaan tasbih yang dibaca ketika gerakan sujud adalah ...",
-      options: ["Subhaana rabbiyal 'azhiimi wa bihamdih", "Subhaana rabbiyal a'laa wa bihamdih", "Allaahu akbar kabiiraa", "Attahiyyaatul mubaarakaatush"],
-      answer: 1,
-      explanation: "Saat sujud membaca 'Subhaana rabbiyal a'laa wa bihamdih' (Maha Suci Tuhanku Yang Maha Tinggi dan segala puji bagi-Nya)."
-    },
-    {
-      question: "Gerakan shalat yang dilakukan dengan membungkukkan badan hingga punggung lurus dan kedua tangan memegang lutut disebut ...",
-      options: ["I'tidal", "Rukuk", "Sujud", "Duduk iftirasy"],
-      answer: 1,
-      explanation: "Rukuk adalah gerakan membungkukkan badan 90 derajat dengan kedua telapak tangan memegang lutut."
-    },
-    {
-      question: "Pada saat melakukan gerakan sujud, anggota tubuh yang menempel di lantai berjumlah ... anggota.",
-      options: ["5", "6", "7", "8"],
-      answer: 2,
-      explanation: "7 anggota sujud: dahi (bersama hidung), dua telapak tangan, dua lutut, dan dua ujung jari kaki."
-    },
-    {
-      question: "Gerakan paling akhir sebagai penutup ibadah shalat adalah ...",
-      options: ["Takbiratul ihram", "Salam (menoleh ke kanan dan ke kiri)", "Rukuk", "Duduk di antara dua sujud"],
-      answer: 1,
-      explanation: "Shalat diawali dengan takbiratul ihram dan diakhiri dengan salam."
-    },
-    {
-      question: "Berikut ini yang merupakan urutan tiga gerakan shalat yang benar adalah ...",
-      options: ["Rukuk - I'tidal - Sujud", "Sujud - Rukuk - Takbiratul ihram", "Salam - Rukuk - I'tidal", "I'tidal - Takbiratul ihram - Salam"],
-      answer: 0,
-      explanation: "Setelah berdiri membaca surah, urutannya adalah Rukuk, lalu bangkit I'tidal, kemudian turun Sujud."
-    },
-    {
-      question: "Gerakan bangun dari rukuk sambil mengangkat kedua tangan dan membaca 'Sami'allaahu liman hamidah' disebut ...",
-      options: ["Sujud", "I'tidal", "Tasyahud akhir", "Qunut"],
-      answer: 1,
-      explanation: "I'tidal adalah gerakan bangkit berdiri tegak setelah rukuk."
-    },
-    {
-      question: "Ketika mendengar suara adzan berkumandang, sikap kita sebaiknya ...",
-      options: ["Berbicara keras", "Diam, mendengarkan, dan menjawab seruan adzan", "Menutup telinga", "Terus bermain bola"],
-      answer: 1,
-      explanation: "Sunnah ketika mendengar adzan adalah diam dan menirukan ucapan muadzin."
-    },
-    {
-      question: "Lafal adzan yang artinya 'Marilah kita mendirikan shalat' adalah ...",
-      options: ["Hayya 'alal falaah", "Hayya 'alash shalaah", "Allahu Akbar", "Asyhadu allaa ilaaha illallaah"],
-      answer: 1,
-      explanation: "'Hayya 'alash shalaah' artinya marilah mendirikan shalat. Jika mendengar ini kita menjawab 'Laa haula wa laa quwwata illaa billaah'."
-    },
-    {
-      question: "Tanda bahwa shalat akan segera dimulai berjamaah di masjid ditandai dengan kumandang ...",
-      options: ["Adzan", "Iqamah", "Takbiran", "Shalawat"],
-      answer: 1,
-      explanation: "Adzan tanda masuk waktu shalat, sedangkan Iqamah tanda shalat berjamaah akan segera dimulai."
-    },
-    {
-      question: "Shalat fardhu yang jumlah rakaatnya paling sedikit (2 rakaat) adalah shalat ...",
-      options: ["Subuh", "Dzuhur", "Maghrib", "Isya"],
-      answer: 0,
-      explanation: "Shalat Subuh berjumlah 2 rakaat."
-    },
-    {
-      question: "Shalat fardhu yang dikerjakan pada sore hari berjumlah 4 rakaat adalah shalat ...",
-      options: ["Dzuhur", "Ashar", "Maghrib", "Subuh"],
-      answer: 1,
-      explanation: "Shalat Ashar dikerjakan pada sore hari sebanyak 4 rakaat."
-    },
-    {
-      question: "Shalat merupakan rukun Islam yang ke-...",
-      options: ["1", "2", "3", "4"],
-      answer: 1,
-      explanation: "Rukun Islam ke-1 adalah Syahadat, dan ke-2 adalah mendirikan Shalat."
-    },
-    {
-      question: "Saat gerakan salam di akhir shalat, kepala menoleh ke arah ... terlebih dahulu, baru ke arah ...",
-      options: ["Kiri lalu kanan", "Kanan lalu kiri", "Atas lalu bawah", "Depan lalu belakang"],
-      answer: 1,
-      explanation: "Salam dimulai dengan menoleh ke kanan mengucapkan 'Assalaamu 'alaikum wa rahmatullaah', lalu ke kiri."
-    },
-    {
-      question: "Posisi dahi dan hidung saat melakukan gerakan sujud harus ...",
-      options: ["Diangkat ke atas", "Menempel langsung pada tempat sujud (lantai/sajadah)", "Ditutupi kedua tangan", "Menoleh ke samping"],
-      answer: 1,
-      explanation: "Dalam sujud yang sah, dahi harus terbuka dan menempel langsung di tempat sujud."
-    },
-    {
-      question: "Gerakan pertama saat memulai shalat sambil mengucapkan 'Allahu Akbar' disebut ...",
-      options: ["Takbiratul ihram", "Salam", "Rukuk", "Tasyahud"],
-      answer: 0,
-      explanation: "Takbiratul ihram adalah takbir pembuka dalam shalat."
-    },
-    {
-      question: "Shalat fardhu yang memiliki jumlah 3 rakaat adalah shalat ...",
-      options: ["Subuh", "Ashar", "Maghrib", "Isya"],
-      answer: 2,
-      explanation: "Satu-satunya shalat fardhu yang berjumlah 3 rakaat adalah shalat Maghrib."
-    },
-    {
-      question: "Pada adzan Subuh, setelah 'Hayya 'alal falaah' ditambahkan bacaan 'Ash-shalaatu khairum minan-naum' yang artinya ...",
-      options: ["Shalat itu lebih baik daripada tidur", "Marilah menuju kemenangan", "Allah Maha Besar", "Tiada Tuhan selain Allah"],
-      answer: 0,
-      explanation: "'Ash-shalaatu khairum minan-naum' khusus dibaca pada adzan Subuh, artinya shalat lebih baik daripada tidur."
-    },
-    {
-      question: "Shalat adalah tiang agama. Barang siapa mendirikan shalat berarti ia telah ...",
-      options: ["Meruntuhkan agama", "Menegakkan agama", "Melupakan Allah", "Membuang waktu"],
-      answer: 1,
-      explanation: "Shalat adalah tiang agama; siapa yang mengerjakannya berarti menegakkan agama."
-    },
-    {
-      question: "Duduk di antara dua sujud dilakukan setelah gerakan ...",
-      options: ["Takbiratul ihram", "Sujud pertama", "Salam", "Rukuk"],
-      answer: 1,
-      explanation: "Urutan gerakannya: Sujud pertama -> Duduk di antara dua sujud -> Sujud kedua."
-    },
+    // 7. KALIMAT AKTIF DAN PASIF (9 Soal)
+    { topic: "7. Kalimat Aktif & Pasif", q: "Perhatikan kalimat berikut!\n\"Ayah menutup pintu.\"\nKalimat tersebut termasuk jenis ....", opts: ["Kalimat pasif", "Kalimat aktif", "Kalimat tanya", "Kalimat larangan"], ans: 1, exp: "Subjek ('Ayah') melakukan tindakan aktif ('menutup'), sehingga disebut kalimat aktif." },
+    { topic: "7. Kalimat Aktif & Pasif", q: "\"Tas itu dibuat dari kulit.\"\nKalimat tersebut merupakan contoh dari ....", opts: ["Kalimat aktif", "Kalimat pasif", "Kalimat perintah", "Kalimat tanya"], ans: 1, exp: "Predikatnya berawalan 'di-' ('dibuat') yang menunjukkan kalimat pasif." },
+    { topic: "7. Kalimat Aktif & Pasif", q: "Ciri kata kerja pada kalimat aktif biasanya diawali dengan imbuhan ....", opts: ["di-", "me-", "ter-", "ke-"], ans: 1, exp: "Kalimat aktif umumnya menggunakan kata kerja berawalan 'me-' (menutup, membaca, menyiram)." },
+    { topic: "7. Kalimat Aktif & Pasif", q: "Ciri kata kerja pada kalimat pasif biasanya diawali dengan imbuhan ....", opts: ["me-", "di-", "ber-", "pe-"], ans: 1, exp: "Kalimat pasif umumnya menggunakan kata kerja berawalan 'di-' (dibuat, ditutup, dimakan)." },
+    { topic: "7. Kalimat Aktif & Pasif", q: "Manakah di bawah ini yang merupakan kalimat aktif?", opts: ["Bola ditendang oleh Budi.", "Budi menendang bola.", "Buku dibaca oleh Siti.", "Kue dimakan oleh adik."], ans: 1, exp: "'Budi menendang bola' menggunakan kata kerja berawalan 'me-' (kalimat aktif)." },
+    { topic: "7. Kalimat Aktif & Pasif", q: "Manakah di bawah ini yang merupakan kalimat pasif?", opts: ["Ibu menyiram bunga.", "Bunga disiram oleh ibu.", "Kakak menulis surat.", "Ayah mencuci mobil."], ans: 1, exp: "'Bunga disiram oleh ibu' menggunakan kata kerja berawalan 'di-' (kalimat pasif)." },
+    { topic: "7. Kalimat Aktif & Pasif", q: "Kalimat aktif \"Siti membaca buku\" jika diubah menjadi kalimat pasif menjadi ....", opts: ["Buku dibaca oleh Siti.", "Siti dibaca oleh buku.", "Buku membaca Siti.", "Membaca buku oleh Siti."], ans: 0, exp: "Objek ('buku') menjadi subjek di depan, dan 'membaca' berubah menjadi 'dibaca'." },
+    { topic: "7. Kalimat Aktif & Pasif", q: "Kalimat pasif \"Pintu ditutup oleh ayah\" jika diubah menjadi kalimat aktif adalah ....", opts: ["Ayah ditutup pintu.", "Ayah menutup pintu.", "Pintu menutup ayah.", "Menutup pintu ayah."], ans: 1, exp: "Bentuk aktifnya adalah 'Ayah menutup pintu'." },
+    { topic: "7. Kalimat Aktif & Pasif", q: "\"Sepatu itu ... dari kain kanvas.\"\nKata kerja pasif yang tepat untuk melengkapi kalimat tersebut adalah ....", opts: ["membuat", "dibuat", "pembuat", "buatan"], ans: 1, exp: "'dibuat' adalah kata kerja pasif yang tepat." },
 
-    // --- BAGIAN 5: KISAH NABI NUH A.S. ---
-    {
-      question: "Sebelum Nabi Nuh a.s. berdakwah, kaumnya tersesat karena menyembah ...",
-      options: ["Allah Swt.", "Patung berhala buatan mereka sendiri", "Matahari dan bulan", "Api"],
-      answer: 1,
-      explanation: "Kaum Nabi Nuh a.s. menyembah patung-patung berhala seperti Wadd, Suwa', Yaghuts, Ya'uq, dan Nasr."
-    },
-    {
-      question: "Perintah Allah Swt. kepada Nabi Nuh a.s. untuk menyelamatkan umatnya yang beriman dari banjir besar adalah membuat ...",
-      options: ["Istana megah", "Kapal (bahtera) yang sangat besar", "Benteng batu", "Terowongan bawah tanah"],
-      answer: 1,
-      explanation: "Allah memerintahkan Nabi Nuh a.s. membuat bahtera (kapal) besar di atas bukit untuk menghadapi banjir besar."
-    },
-    {
-      question: "Nabi Nuh a.s. mengajak kaumnya agar meninggalkan penyembahan berhala dan hanya menyembah ...",
-      options: ["Malaikat", "Allah Swt.", "Raja", "Bintang"],
-      answer: 1,
-      explanation: "Tugas utama Nabi Nuh a.s. adalah mengajak kaumnya beriman dan menyembah Allah Swt. saja."
-    },
-    {
-      question: "Ketika Nabi Nuh a.s. membuat kapal besar di daratan yang jauh dari laut, sikap kaumnya yang kafir adalah ...",
-      options: ["Ikut membantu dengan senang hati", "Mengejek dan menganggap Nabi Nuh gila", "Langsung beriman", "Memberikan kayu terbaik"],
-      answer: 1,
-      explanation: "Kaumnya yang ingkar mengejek Nabi Nuh karena membuat kapal di tempat yang tidak ada air."
-    },
-    {
-      question: "Selain orang-orang yang beriman, Allah Swt. juga memerintahkan Nabi Nuh a.s. membawa ... ke dalam kapalnya.",
-      options: ["Semua patung berhala", "Setiap jenis hewan secara berpasang-pasangan", "Harta benda kaum kafir", "Batu-batuan"],
-      answer: 1,
-      explanation: "Allah memerintahkan Nabi Nuh membawa setiap jenis hewan sepasang (jantan dan betina) agar tidak punah."
-    },
-    {
-      question: "Sifat teladan utama dari Nabi Nuh a.s. saat berdakwah selama ratusan tahun adalah ...",
-      options: ["Mudah marah dan putus asa", "Sabar, tabah, dan tidak pernah putus asa", "Sombong", "Suka membalas ejekan"],
-      answer: 1,
-      explanation: "Nabi Nuh a.s. berdakwah dengan sangat sabar dan tabah meskipun terus diejek kaumnya."
-    },
-    {
-      question: "Nabi Nuh a.s. termasuk dalam golongan rasul pilihan yang memiliki ketabahan luar biasa, yang disebut ...",
-      options: ["Ulul Albab", "Ulul Azmi", "Khulafaur Rasyidin", "Asbabun Nuzul"],
-      answer: 1,
-      explanation: "Nabi Nuh a.s. adalah salah satu dari 5 rasul Ulul Azmi (Nuh, Ibrahim, Musa, Isa, Muhammad)."
-    },
-    {
-      question: "Azab yang diturunkan Allah Swt. kepada kaum Nabi Nuh a.s. yang durhaka dan menyembah berhala berupa ...",
-      options: ["Gempa bumi", "Banjir bandang yang sangat besar", "Hujan batu", "Angin topan dingin"],
-      answer: 1,
-      explanation: "Allah menurunkan hujan lebat dan memancarkan air dari bumi hingga terjadi banjir besar yang menenggelamkan kaum kafir."
-    },
-    {
-      question: "Salah satu putra Nabi Nuh a.s. yang menolak ajakan ayahnya naik ke kapal dan akhirnya ikut tenggelam bernama ...",
-      options: ["Sam", "Kan'an", "Ham", "Yafits"],
-      answer: 1,
-      explanation: "Kan'an (Yam) menolak naik ke kapal dan memilih lari ke puncak gunung, namun ia tetap tenggelam."
-    },
-    {
-      question: "Hikmah yang dapat kita ambil dari kisah Nabi Nuh a.s. adalah kita harus selalu ... perintah Allah Swt.",
-      options: ["Melanggar", "Taat dan patuh terhadap", "Mengabaikan", "Menunda-nunda"],
-      answer: 1,
-      explanation: "Orang yang taat kepada Allah dan rasul-Nya akan selamat, sedangkan yang ingkar akan celaka."
-    },
+    // 8. FAKTA DAN OPINI (9 Soal)
+    { topic: "8. Fakta dan Opini", q: "Sesuatu yang benar-benar terjadi dan dapat dibuktikan kebenarannya disebut ....", opts: ["Opini", "Fakta", "Khayalan", "Dongeng"], ans: 1, exp: "Fakta adalah kenyataan yang dapat dibuktikan kebenarannya." },
+    { topic: "8. Fakta dan Opini", q: "Kalimat yang berisi pendapat, pikiran, atau perasaan seseorang disebut ....", opts: ["Fakta", "Opini", "Berita", "Aturan"], ans: 1, exp: "Opini adalah pendapat atau perasaan seseorang yang bisa berbeda pada tiap orang." },
+    { topic: "8. Fakta dan Opini", q: "Manakah kalimat berikut yang merupakan FAKTA?", opts: ["Menurutku, bakso adalah makanan paling enak.", "Matahari terbit dari sebelah timur.", "Baju berwarna merah itu sangat bagus.", "Matematika adalah pelajaran yang mudah."], ans: 1, exp: "Matahari terbit dari timur adalah kenyataan alam yang pasti dan dapat dibuktikan (fakta)." },
+    { topic: "8. Fakta dan Opini", q: "Manakah kalimat berikut yang merupakan OPINI?", opts: ["Indonesia memiliki dua musim, yaitu hujan dan kemarau.", "Satu minggu terdiri atas tujuh hari.", "Menurut saya, pemandangan di pantai sangat indah.", "Kucing memiliki empat kaki."], ans: 2, exp: "Kata 'Menurut saya' dan 'sangat indah' menunjukkan pendapat pribadi (opini)." },
+    { topic: "8. Fakta dan Opini", q: "\"Di dalam ruang kelas terdapat 20 meja dan 20 kursi.\"\nKalimat tersebut termasuk ....", opts: ["Opini", "Fakta", "Larangan", "Ajakan"], ans: 1, exp: "Jumlah meja dan kursi bisa dihitung dan dibuktikan langsung, sehingga merupakan fakta." },
+    { topic: "8. Fakta dan Opini", q: "\"Menurutku, jus jeruk lebih segar daripada jus alpukat.\"\nKalimat tersebut termasuk opini karena ....", opts: ["Sudah pasti benar untuk semua orang", "Merupakan pendapat atau selera pribadi", "Bisa dihitung jumlahnya", "Terjadi di sekolah"], ans: 1, exp: "Rasa enak atau segar adalah pendapat pribadi (opini)." },
+    { topic: "8. Fakta dan Opini", q: "Perhatikan kalimat berikut!\n1) Papan tulis di kelas berwarna putih.\n2) Ruang kelas ini terasa sangat nyaman.\nKalimat fakta ditunjukkan oleh nomor ....", opts: ["1 saja", "2 saja", "1 dan 2", "Tidak ada"], ans: 0, exp: "Nomor 1 adalah fakta (warna papan tulis bisa dilihat langsung), sedangkan nomor 2 adalah opini." },
+    { topic: "8. Fakta dan Opini", q: "Kata yang sering menjadi ciri kalimat opini adalah ....", opts: ["Menurutku", "Tanggal", "Jumlah", "Terjadi pada"], ans: 0, exp: "Kata 'menurutku' atau 'menurut saya' menandai sebuah pendapat (opini)." },
+    { topic: "8. Fakta dan Opini", q: "Contoh kalimat fakta tentang suasana kelas adalah ....", opts: ["Kelas 2 sangat menyenangkan.", "Bu Guru sedang menulis di papan tulis.", "Pelajaran hari ini sangat seru.", "Menurutku kelas kita paling bersih."], ans: 1, exp: "'Bu Guru sedang menulis di papan tulis' adalah kejadian nyata yang terlihat (fakta)." },
 
-    // --- BAGIAN 6: PENGUATAN KISI-KISI ---
-    {
-      question: "Bacaan 'Allahu Akbar' dalam adzan dikumandangkan di awal sebanyak ... kali.",
-      options: ["2", "4", "6", "1"],
-      answer: 1,
-      explanation: "Takbir pembuka dalam adzan diucapkan sebanyak 4 kali."
-    },
-    {
-      question: "Menjaga titipan teman dan tidak merusaknya merupakan contoh sikap meneladani Asmaul Husna ...",
-      options: ["Al-Hafiz", "Al-Mumit", "Al-Qabidh", "Al-Mudzill"],
-      answer: 0,
-      explanation: "Al-Hafiz artinya Maha Memelihara, diteladani dengan menjaga amanah dan barang titipan dengan baik."
-    },
-    {
-      question: "Jika kita berbuat salah kepada teman, sikap terpuji yang harus segera dilakukan adalah ...",
-      options: ["Meminta maaf dengan tulus", "Mencari-cari alasan", "Menyalahkan orang lain", "Pura-pura lupa"],
-      answer: 0,
-      explanation: "Segera meminta maaf saat berbuat salah adalah ciri anak yang berakhlak terpuji."
-    },
-    {
-      question: "Dalam Surah An-Nas, Allah Swt. disebut sebagai 'Rabb', 'Malik', dan 'Ilah' bagi seluruh ...",
-      options: ["Malaikat", "Manusia", "Pepohonan", "Gunung"],
-      answer: 1,
-      explanation: "Rabbin-naas (Tuhan manusia), Malikin-naas (Raja manusia), dan Ilaahin-naas (Sembahan manusia)."
-    },
-    {
-      question: "Menyembah patung berhala seperti yang dilakukan kaum Nabi Nuh a.s. termasuk perbuatan dosa besar yang disebut ...",
-      options: ["Syirik", "Sedekah", "Zakat", "Tawakal"],
-      answer: 0,
-      explanation: "Syirik adalah menyekutukan Allah Swt. dengan menyembah selain-Nya."
-    },
-    {
-      question: "Saat rukuk, pandangan mata sebaiknya diarahkan ke ...",
-      options: ["Langit-langit", "Tempat sujud", "Samping kanan", "Belakang"],
-      answer: 1,
-      explanation: "Dalam gerakan berdiri, rukuk, dan i'tidal, pandangan mata diarahkan ke tempat sujud agar khusyuk."
-    },
-    {
-      question: "Berbakti kepada kedua orang tua dalam istilah agama Islam disebut ...",
-      options: ["Birrul Walidain", "Silaturahmi", "Husnuzan", "Tawadhu"],
-      answer: 0,
-      explanation: "Birrul Walidain berarti berbuat baik dan berbakti kepada kedua orang tua."
-    },
-    {
-      question: "Ketika kita merasa takut diganggu setan, kita berlindung kepada Allah yang bersifat ...",
-      options: ["Al-Wali (Maha Melindungi)", "Al-Mumit (Maha Mematikan)", "Al-Khaliq (Maha Pencipta)", "Al-Ghani (Maha Kaya)"],
-      answer: 0,
-      explanation: "Allah adalah Al-Wali, Dzat Yang Maha Melindungi hamba-Nya dari gangguan setan dan kejahatan."
-    },
-    {
-      question: "Berikut ini yang merupakan tiga gerakan shalat secara berurutan dari awal adalah ...",
-      options: ["Berdiri tegak - Takbiratul ihram - Rukuk", "Salam - Sujud - Rukuk", "Duduk tasyahud - I'tidal - Takbir", "Sujud - Salam - Rukuk"],
-      answer: 0,
-      explanation: "Shalat dimulai dengan berdiri tegak menghadap kiblat, takbiratul ihram, membaca Al-Fatihah/surah, lalu rukuk."
-    },
-    {
-      question: "Anak yang jujur akan selalu menyelaraskan antara perkataan dan ...",
-      options: ["Perbuatannya", "Keinginannya", "Khayalannya", "Pakaiannya"],
-      answer: 0,
-      explanation: "Jujur berarti sesuai antara hati, ucapan, dan perbuatan."
-    }
-  ];
+    // 9. RAMBU DAN TEMPAT UMUM (9 Soal)
+    { topic: "9. Rambu & Tempat Umum", q: "Garis-garis putih melintang di jalan raya yang digunakan pejalan kaki untuk menyeberang jalan disebut ....", opts: ["Trotoar", "Zebra crossing", "Halte", "Jembatan"], ans: 1, exp: "Zebra crossing adalah tempat penyeberangan pejalan kaki di jalan raya." },
+    { topic: "9. Rambu & Tempat Umum", q: "Rambu lalu lintas yang berbentuk segitiga dengan warna dasar kuning adalah tanda ....", opts: ["Larangan", "Perintah", "Peringatan", "Petunjuk arah"], ans: 2, exp: "Rambu segitiga berwarna kuning berfungsi sebagai tanda peringatan agar pengguna jalan berhati-hati." },
+    { topic: "9. Rambu & Tempat Umum", q: "Jika melihat papan tanda peringatan 'Lantai Licin' (gambar orang terpeleset) di pusat perbelanjaan, kita harus ....", opts: ["Berlari dengan cepat", "Berjalan dengan hati-hati agar tidak terpeleset", "Bermain air di lantai", "Melompat-lompat"], ans: 1, exp: "Tanda lantai licin mengingatkan kita agar berjalan pelan dan berhati-hati." },
+    { topic: "9. Rambu & Tempat Umum", q: "Tempat umum untuk naik dan turun penumpang pesawat terbang adalah ....", opts: ["Stasiun", "Terminal", "Bandara", "Pelabuhan"], ans: 2, exp: "Pesawat terbang berangkat dan mendarat di bandara (bandar udara)." },
+    { topic: "9. Rambu & Tempat Umum", q: "Lampu lalu lintas berwarna merah memiliki arti kendaraan harus ....", opts: ["Berjalan terus", "Berhenti", "Bersiap-siap", "Melaju kencang"], ans: 1, exp: "Lampu merah artinya berhenti." },
+    { topic: "9. Rambu & Tempat Umum", q: "Lampu lalu lintas berwarna hijau memiliki arti kendaraan boleh ....", opts: ["Berhenti", "Berjalan", "Parkir", "Putar balik saja"], ans: 1, exp: "Lampu hijau artinya berjalan." },
+    { topic: "9. Rambu & Tempat Umum", q: "Rambu berbentuk lingkaran merah dengan gambar sepeda dicoret artinya ....", opts: ["Tempat parkir sepeda", "Dilarang bersepeda", "Jalur khusus sepeda", "Toko sepeda"], ans: 1, exp: "Rambu lingkaran merah dengan garis miring berarti larangan." },
+    { topic: "9. Rambu & Tempat Umum", q: "Tempat umum pemberhentian kereta api disebut ....", opts: ["Bandara", "Stasiun", "Pelabuhan", "Halte"], ans: 1, exp: "Kereta api berhenti untuk menaikkan/menurunkan penumpang di stasiun." },
+    { topic: "9. Rambu & Tempat Umum", q: "Saat ingin menyeberang jalan raya yang ramai, sebaiknya kita menyeberang melalui ....", opts: ["Tengah jalan sembarangan", "Zebra crossing atau jembatan penyeberangan", "Belakang mobil yang parkir", "Tikungan jalan"], ans: 1, exp: "Menyeberang di zebra crossing lebih aman bagi pejalan kaki." },
 
-  // ==========================================================
-  // LOGIKA ACAK & INSTANT FEEDBACK
-  // ==========================================================
-  const JUMLAH_SOAL_PER_SESI = 20;
-  let sessionQuestions = [];
-  let currentQuestion = 0;
-  let score = 0;
-  let studentName = "Syakira";
+    // 10. KELUARGA (9 Soal)
+    { topic: "10. Keluarga", q: "Anak pertama dalam sebuah keluarga disebut anak ....", opts: ["Bungsu", "Sulung", "Tengah", "Tunggal"], ans: 1, exp: "Anak pertama (paling tua) disebut anak sulung." },
+    { topic: "10. Keluarga", q: "Saudara laki-laki dari ayah atau ibu kita dipanggil dengan sebutan ....", opts: ["Kakek", "Om / Paman", "Tante / Bibi", "Sepupu"], ans: 1, exp: "Adik atau saudara laki-laki dari ayah/ibu dipanggil Om atau Paman." },
+    { topic: "10. Keluarga", q: "Anak paling kecil atau terakhir dalam sebuah keluarga disebut anak ....", opts: ["Sulung", "Bungsu", "Kembar", "Pertama"], ans: 1, exp: "Anak terakhir dalam keluarga disebut anak bungsu." },
+    { topic: "10. Keluarga", q: "Keluarga inti terdiri atas ....", opts: ["Ayah, ibu, dan anak", "Kakek, nenek, dan paman", "Om, tante, dan sepupu", "Tetangga dan teman"], ans: 0, exp: "Keluarga inti terdiri dari ayah, ibu, dan anak." },
+    { topic: "10. Keluarga", q: "Ayah dari ayah atau ibu kita disebut ....", opts: ["Om", "Kakek", "Kakak", "Sepupu"], ans: 1, exp: "Orang tua laki-laki dari ayah atau ibu dipanggil kakek." },
+    { topic: "10. Keluarga", q: "Saudara perempuan dari ayah atau ibu kita dipanggil ....", opts: ["Nenek", "Tante / Bibi", "Kakak", "Adik"], ans: 1, exp: "Saudara perempuan dari orang tua dipanggil tante atau bibi." },
+    { topic: "10. Keluarga", q: "Budi memiliki dua orang adik. Budi adalah anak pertama, sehingga Budi disebut anak ....", opts: ["Bungsu", "Sulung", "Tengah", "Saudara"], ans: 1, exp: "Karena lahir pertama, Budi adalah anak sulung." },
+    { topic: "10. Keluarga", q: "Anak dari Om dan Tante adalah .... kita.", opts: ["Adik kandung", "Sepupu", "Keponakan", "Kakek"], ans: 1, exp: "Anak dari paman/om atau bibi/tante disebut sepupu." },
+    { topic: "10. Keluarga", q: "Terhadap anggota keluarga di rumah, kita harus saling ....", opts: ["Bertengkar", "Menyayangi dan menghormati", "Mengejek", "Bermusuhan"], ans: 1, exp: "Sesama anggota keluarga harus hidup rukun, saling menyayangi, dan menghormati." },
 
-  const pujianBenar = [
-    "🎉 MasyaAllah, Benar Sekali!",
-    "🌟 Hebat! Jawabanmu Tepat!",
-    "👏 Pintar! Teruskan ya!",
-    "✨ Keren! Kamu Paham Materinya!"
-  ];
+    // 11. KESEHATAN MATA (9 Soal)
+    { topic: "11. Kesehatan Mata", q: "Agar mata tetap sehat, kita harus mengistirahatkan mata dari layar gawai (HP/tablet) secara ....", opts: ["Terus-menerus tanpa berhenti", "Berkala / teratur", "Setahun sekali", "Sambil tidur tengkurap"], ans: 1, exp: "Mata perlu diistirahatkan secara berkala saat menatap layar gawai." },
+    { topic: "11. Kesehatan Mata", q: "Membaca buku sebaiknya dilakukan di tempat yang ....", opts: ["Gelap gulita", "Terang dengan pencahayaan cukup", "Sangat redup", "Di bawah selimut"], ans: 1, exp: "Membaca di tempat terang menjaga mata agar tidak cepat lelah atau rusak." },
+    { topic: "11. Kesehatan Mata", q: "Jarak yang baik antara mata dan buku saat membaca adalah sekitar ....", opts: ["5 cm", "30 cm", "1 meter", "Menempel di mata"], ans: 1, exp: "Jarak aman membaca buku adalah sekitar 30 cm." },
+    { topic: "11. Kesehatan Mata", q: "Kebiasaan berikut yang dapat merusak kesehatan mata adalah ....", opts: ["Makan wortel dan sayuran", "Menonton televisi terlalu dekat", "Membaca sambil duduk tegak", "Mengistirahatkan mata setelah belajar"], ans: 1, exp: "Menonton TV terlalu dekat membuat mata cepat lelah dan terganggu." },
+    { topic: "11. Kesehatan Mata", q: "Sayuran berwarna oranye yang mengandung vitamin A dan sangat baik untuk kesehatan mata adalah ....", opts: ["Kangkung", "Wortel", "Kubis", "Terong"], ans: 1, exp: "Wortel kaya akan vitamin A untuk menjaga kesehatan mata." },
+    { topic: "11. Kesehatan Mata", q: "Posisi tubuh yang benar saat membaca buku agar mata tetap sehat adalah ....", opts: ["Sambil tiduran telentang", "Duduk tegak di kursi", "Sambil berjalan kaki", "Sambil tengkurap di kasur"], ans: 1, exp: "Membaca sambil duduk tegak menjaga jarak pandang mata tetap stabil." },
+    { topic: "11. Kesehatan Mata", q: "Jika mata terasa gatal atau kelilipan debu, sebaiknya kita tidak mengucek mata dengan tangan kotor, melainkan ....", opts: ["Menggosoknya keras-keras", "Membasuhnya dengan air bersih atau obat tetes mata", "Menutup mata seharian", "Menatap layar HP lebih dekat"], ans: 1, exp: "Mengucek mata dengan tangan kotor dapat menyebabkan iritasi atau infeksi." },
+    { topic: "11. Kesehatan Mata", q: "Menatap layar gawai terlalu lama tanpa istirahat dapat membuat mata menjadi ....", opts: ["Lebih tajam", "Lelah, perih, dan berair", "Semakin kuat", "Tidak butuh tidur"], ans: 1, exp: "Menatap layar gawai terus-menerus membuat otot mata lelah dan perih." },
+    { topic: "11. Kesehatan Mata", q: "Salah satu cara menjaga kesehatan mata saat belajar di rumah adalah ....", opts: ["Mematikan semua lampu kamar", "Mengatur cahaya lampu belajar agar cukup terang", "Membaca buku dengan huruf sangat kecil di tempat gelap", "Bermain game HP sampai larut malam"], ans: 1, exp: "Pencahayaan yang cukup saat belajar melindungi kesehatan mata." }
+];
 
-  const semangatSalah = [
-    "💡 Kurang Tepat, Yuk Belajar Lagi!",
-    "📘 Hampir Benar! Perhatikan Pembahasannya ya:",
-    "💪 Tetap Semangat! Ini Jawaban yang Benar:"
-  ];
+let currentQuestions = [];
+let currentIndex = 0;
+let userAnswers = [];
+let studentName = "";
 
-  function shuffleArray(array) {
+function shuffleArray(array) {
     const arr = [...array];
     for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
     }
     return arr;
-  }
+}
 
-  function startQuiz() {
-    const nameInput = document.getElementById("student-name").value.trim();
-    if (nameInput) studentName = nameInput;
+function startQuiz() {
+    const nameInput = document.getElementById("studentName").value.trim();
+    if (!nameInput) {
+        alert("Tulis nama kamu terlebih dahulu ya!");
+        document.getElementById("studentName").focus();
+        return;
+    }
+    studentName = nameInput;
+    initSession();
+}
 
-    const shuffled = shuffleArray(bankSoal);
-    sessionQuestions = shuffled.slice(0, JUMLAH_SOAL_PER_SESI);
+function initSession() {
+    currentQuestions = shuffleArray(questionBank).slice(0, 20);
+    currentIndex = 0;
+    userAnswers = new Array(20).fill(null);
 
-    currentQuestion = 0;
-    score = 0;
-    document.getElementById("score-badge").textContent = "Benar: 0";
-    document.getElementById("start-screen").style.display = "none";
-    document.getElementById("result-screen").style.display = "none";
-    document.getElementById("quiz-screen").style.display = "block";
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("resultScreen").style.display = "none";
+    document.getElementById("quizScreen").style.display = "block";
 
-    loadQuestion();
-  }
+    renderQuestion();
+}
 
-  function loadQuestion() {
-    const current = sessionQuestions[currentQuestion];
-    const total = sessionQuestions.length;
+function renderQuestion() {
+    const qData = currentQuestions[currentIndex];
+    const total = currentQuestions.length;
 
-    document.getElementById("question-counter").textContent = `Soal ${currentQuestion + 1} / ${total}`;
-    document.getElementById("progress-fill").style.width = `${(currentQuestion / total) * 100}%`;
-    document.getElementById("question-text").textContent = current.question;
+    document.getElementById("questionCounter").innerText = `Soal ${currentIndex + 1} dari ${total}`;
+    document.getElementById("topicTag").innerText = qData.topic;
+    document.getElementById("progressBar").style.width = `${((currentIndex + 1) / total) * 100}%`;
+    document.getElementById("questionText").innerText = qData.q;
 
-    const optionsContainer = document.getElementById("options-container");
-    const feedbackBox = document.getElementById("feedback-box");
-    const nextBtn = document.getElementById("next-btn");
-
-    optionsContainer.innerHTML = "";
-    feedbackBox.className = "feedback-banner";
-    nextBtn.disabled = true;
-    nextBtn.textContent = currentQuestion === total - 1 ? "Lihat Nilai Akhir 🏆" : "Lanjut ➜";
+    const optionsList = document.getElementById("optionsList");
+    optionsList.innerHTML = "";
 
     const letters = ["A", "B", "C", "D"];
+    const answeredIndex = userAnswers[currentIndex];
 
-    current.options.forEach((option, index) => {
-      const button = document.createElement("button");
-      button.className = "option-card";
-      button.innerHTML = `<span class="letter-bubble">${letters[index]}</span> <span>${option}</span>`;
-      button.onclick = () => selectAnswer(index, button);
-      optionsContainer.appendChild(button);
+    qData.opts.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+
+        if (answeredIndex !== null) {
+            btn.disabled = true;
+            if (idx === qData.ans) {
+                btn.classList.add("correct");
+            } else if (idx === answeredIndex) {
+                btn.classList.add("wrong");
+            }
+        } else {
+            btn.onclick = () => selectAnswer(idx);
+        }
+
+        optionsList.appendChild(btn);
     });
-  }
 
-  function selectAnswer(selectedIndex, selectedButton) {
-    const current = sessionQuestions[currentQuestion];
-    const allButtons = document.querySelectorAll(".option-card");
-    const feedbackBox = document.getElementById("feedback-box");
-    const feedbackTitle = document.getElementById("feedback-title");
-    const feedbackDesc = document.getElementById("feedback-desc");
-
-    allButtons.forEach(btn => btn.disabled = true);
-
-    const isRight = selectedIndex === current.answer;
-
-    if (isRight) {
-      selectedButton.classList.add("correct");
-      score++;
-      document.getElementById("score-badge").textContent = `Benar: ${score}`;
-      playSound('correct');
-
-      feedbackBox.className = "feedback-banner is-correct show";
-      feedbackTitle.textContent = pujianBenar[Math.floor(Math.random() * pujianBenar.length)];
+    const feedbackBox = document.getElementById("feedbackBox");
+    if (answeredIndex !== null) {
+        const isCorrect = answeredIndex === qData.ans;
+        feedbackBox.className = `feedback-box ${isCorrect ? "correct" : "wrong"}`;
+        feedbackBox.innerHTML = `
+            <strong>${isCorrect ? "🌟 Hebat! Jawabanmu Benar!" : `❌ Kurang Tepat! Jawaban benar: ${letters[qData.ans]}. ${qData.opts[qData.ans]}`}</strong><br>
+            <span style="display:inline-block; margin-top:4px;">💡 <em>Penjelasan:</em> ${qData.exp}</span>
+        `;
     } else {
-      selectedButton.classList.add("wrong");
-      allButtons[current.answer].classList.add("correct");
-      playSound('wrong');
-
-      feedbackBox.className = "feedback-banner is-wrong show";
-      feedbackTitle.textContent = semangatSalah[Math.floor(Math.random() * semangatSalah.length)];
+        feedbackBox.className = "feedback-box";
+        feedbackBox.innerHTML = "";
     }
 
-    feedbackDesc.innerHTML = `<strong>Pembahasan:</strong> ${current.explanation}`;
-    document.getElementById("next-btn").disabled = false;
-  }
+    document.getElementById("prevBtn").disabled = currentIndex === 0;
+    const nextBtn = document.getElementById("nextBtn");
+    nextBtn.disabled = answeredIndex === null;
+    nextBtn.innerText = currentIndex === total - 1 ? "Lihat Nilai 🏆" : "Lanjut ➡️";
+}
 
-  document.getElementById("next-btn").addEventListener("click", () => {
-    currentQuestion++;
-    if (currentQuestion < sessionQuestions.length) {
-      loadQuestion();
-    } else {
-      showResult();
+function selectAnswer(selectedIdx) {
+    if (userAnswers[currentIndex] !== null) return;
+    userAnswers[currentIndex] = selectedIdx;
+    renderQuestion();
+}
+
+function prevQuestion() {
+    if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
     }
-  });
+}
 
-  function showResult() {
-    document.getElementById("quiz-screen").style.display = "none";
-    document.getElementById("result-screen").style.display = "block";
+function nextQuestion() {
+    if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+    } else {
+        showResults();
+    }
+}
 
-    const total = sessionQuestions.length;
-    const nilaiAkhir = Math.round((score / total) * 100);
+function showResults() {
+    document.getElementById("quizScreen").style.display = "none";
+    document.getElementById("resultScreen").style.display = "block";
 
-    document.getElementById("result-student").textContent = `Nama: ${studentName} (Kelas 2A)`;
-    document.getElementById("final-score").textContent = nilaiAkhir;
-    document.getElementById("result-emoji").textContent = nilaiAkhir >= 80 ? "🏆" : (nilaiAkhir >= 60 ? "🌟" : "📖");
-    document.getElementById("result-message").textContent =
-      `Kamu menjawab benar ${score} dari ${total} soal. ${nilaiAkhir >= 80 ? 'MasyaAllah, siap ulangan akhir!' : 'Ayo coba acak soal baru biar makin mahir!'}`;
-  }
+    let correct = 0;
+    currentQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.ans) correct++;
+    });
 
-  function shareWhatsApp() {
-    const total = sessionQuestions.length;
-    const nilaiAkhir = Math.round((score / total) * 100);
-    const teks = `Assalamu'alaikum, hasil Latihan PAI Kelas 2A:\nNama: ${studentName}\nNilai: ${nilaiAkhir} (Benar ${score}/${total})`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(teks)}`, "_blank");
-  }
+    const wrong = currentQuestions.length - correct;
+    const score = Math.round((correct / currentQuestions.length) * 100);
+
+    document.getElementById("resultStudentName").innerText = `Nama Siswa: ${studentName}`;
+    document.getElementById("finalScore").innerText = score;
+    document.getElementById("correctCount").innerText = correct;
+    document.getElementById("wrongCount").innerText = wrong;
+
+    let msg = "";
+    if (score >= 90) msg = "Luar biasa! Kamu pintar sekali dan siap SAS!";
+    else if (score >= 75) msg = "Bagus sekali! Terus berlatih agar nilaimu 100!";
+    else msg = "Tetap semangat belajar ya! Yuk coba kerjakan lagi!";
+
+    document.getElementById("resultMessage").innerText = msg;
+}
+
+function restartQuiz() {
+    initSession();
+}
+
+function shareWhatsApp() {
+    let correct = 0;
+    currentQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.ans) correct++;
+    });
+    const score = Math.round((correct / currentQuestions.length) * 100);
+    const text = `Halo! Saya *${studentName}* (Kelas 2) sudah selesai mengerjakan Latihan SAS Bahasa Indonesia (20 Soal Acak).\n\n📊 *Hasil Latihan:*\n• Nilai: *${score}*\n• Benar: ${correct} soal\n• Salah: ${20 - correct} soal`;
+    const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    window.open(url, "_blank");
+}
 </script>
 
 </body>
