@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Latihan SAS Bahasa Indonesia Kelas 2 - SDN Jatipadang 01</title>
+    <title>Latihan SAS Matematika Kelas 2 - SDN Jatipadang 01</title>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #0284c7;
-            --primary-hover: #0369a1;
+            --primary: #e11d48;
+            --primary-hover: #be123c;
             --accent: #f59e0b;
-            --bg-gradient: linear-gradient(135deg, #bae6fd 0%, #fef08a 100%);
+            --bg-gradient: linear-gradient(135deg, #ffe4e6 0%, #fef3c7 100%);
             --card-bg: #ffffff;
             --text-dark: #1e293b;
             --text-muted: #64748b;
@@ -50,7 +50,7 @@
         }
 
         .header {
-            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+            background: linear-gradient(135deg, #e11d48 0%, #f97316 100%);
             color: white;
             padding: 24px 20px;
             text-align: center;
@@ -66,7 +66,7 @@
         .header p {
             font-size: 0.92rem;
             font-weight: 700;
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.22);
             display: inline-block;
             padding: 4px 14px;
             border-radius: 99px;
@@ -84,14 +84,14 @@
 
         .badge-info {
             display: inline-block;
-            background: #fef3c7;
-            color: #b45309;
+            background: #ffe4e6;
+            color: #be123c;
             font-weight: 800;
             font-size: 0.88rem;
             padding: 6px 16px;
             border-radius: 99px;
             margin-bottom: 16px;
-            border: 2px solid #fde68a;
+            border: 2px solid #fecdd3;
         }
 
         .input-group {
@@ -136,7 +136,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            box-shadow: 0 4px 0 #0369a1;
+            box-shadow: 0 4px 0 #9f1239;
         }
 
         .btn:hover:not(:disabled) {
@@ -191,8 +191,8 @@
         }
 
         .topic-tag {
-            background: #e0f2fe;
-            color: #0369a1;
+            background: #fef3c7;
+            color: #b45309;
             padding: 5px 12px;
             border-radius: 10px;
             font-size: 0.85rem;
@@ -210,13 +210,13 @@
 
         .progress-bar {
             height: 100%;
-            background: linear-gradient(90deg, #0284c7, #38bdf8);
-            width: 5%;
+            background: linear-gradient(90deg, #e11d48, #f97316);
+            width: 3.33%;
             transition: width 0.3s ease;
         }
 
         .question-text {
-            font-size: 1.2rem;
+            font-size: 1.18rem;
             font-weight: 800;
             line-height: 1.55;
             margin-bottom: 20px;
@@ -247,7 +247,7 @@
 
         .option-btn:hover:not(:disabled) {
             border-color: var(--primary);
-            background: #f0f9ff;
+            background: #fff1f2;
         }
 
         .option-letter {
@@ -329,7 +329,7 @@
             width: 145px;
             height: 145px;
             border-radius: 50%;
-            background: #f0f9ff;
+            background: #fff1f2;
             border: 8px solid var(--primary);
             display: flex;
             flex-direction: column;
@@ -384,7 +384,7 @@
         @media (max-width: 480px) {
             .header h1 { font-size: 1.25rem; }
             .content { padding: 20px 16px; }
-            .question-text { font-size: 1.1rem; }
+            .question-text { font-size: 1.08rem; }
         }
     </style>
 </head>
@@ -392,16 +392,16 @@
 
 <div class="container">
     <div class="header">
-        <h1>✏️ Latihan SAS Ganjil Bahasa Indonesia</h1>
+        <h1>🔢 Latihan SAS Ganjil Matematika</h1>
         <p>Kelas 2 • SDN Jatipadang 01 (2026/2027)</p>
     </div>
 
     <!-- START SCREEN -->
     <div class="content start-screen" id="startScreen">
-        <span class="badge-info">🌟 Bank 100 Soal • Acak 20 Soal / Sesi</span>
-        <h2 style="margin-bottom: 10px; font-size: 1.35rem; font-weight: 900;">Ayo Belajar Sambil Bermain!</h2>
+        <span class="badge-info">🌟 Bank 100 Soal • Acak 30 Soal / Sesi</span>
+        <h2 style="margin-bottom: 10px; font-size: 1.35rem; font-weight: 900;">Ayo Belajar dan Berlatih!</h2>
         <p style="color: var(--text-muted); font-size: 0.98rem; line-height: 1.5; font-weight: 600;">
-            Latihan sesuai 11 materi kisi-kisi: Perasaan, Huruf Kapital, Kata Tanya, Kalimat S-P-O, Kata Depan "di", Kalimat Aktif/Pasif, Fakta/Opini, Rambu, Keluarga, dan Kesehatan Mata.
+            Latihan sesuai 8 materi kisi-kisi: Bilangan, Garis Bilangan, Operasi Hitung, Bangun Datar, Bangun Ruang, Komposisi Bangun, Pola, dan Posisi Benda.
         </p>
 
         <div class="input-group">
@@ -410,14 +410,14 @@
         </div>
 
         <button class="btn" onclick="startQuiz()" style="width: 100%; max-width: 360px;">
-            🚀 Mulai Mengerjakan
+            🚀 Mulai 30 Soal Latihan
         </button>
     </div>
 
     <!-- QUIZ SCREEN -->
     <div class="content quiz-screen" id="quizScreen">
         <div class="top-bar">
-            <span id="questionCounter">Soal 1 dari 20</span>
+            <span id="questionCounter">Soal 1 dari 30</span>
             <span class="topic-tag" id="topicTag">Materi</span>
         </div>
         <div class="progress-container">
@@ -438,7 +438,7 @@
 
     <!-- RESULT SCREEN -->
     <div class="content result-screen" id="resultScreen">
-        <h2 style="margin-bottom: 6px; font-weight: 900;">🎉 Hebat! Latihan Selesai!</h2>
+        <h2 style="margin-bottom: 6px; font-weight: 900;">🎉 Hebat! 30 Soal Selesai!</h2>
         <p id="resultStudentName" style="color: var(--text-muted); font-weight: 800; margin-bottom: 20px;"></p>
 
         <div class="score-circle">
@@ -458,7 +458,7 @@
         </div>
 
         <button class="btn" onclick="restartQuiz()" style="width: 100%;">
-            🔄 Kerjakan 20 Soal Acak Lagi
+            🔄 Kerjakan 30 Soal Acak Lagi
         </button>
         <button class="btn btn-whatsapp" onclick="shareWhatsApp()">
             📲 Kirim Nilai ke WhatsApp
@@ -468,133 +468,128 @@
 
 <script>
 const questionBank = [
-    // 1. PERASAAN (9 Soal)
-    { topic: "1. Perasaan", q: "Rani mendapat juara pertama lomba menggambar di sekolah. Perasaan Rani saat itu adalah ....", opts: ["Sedih", "Bangga", "Takut", "Kaget"], ans: 1, exp: "Mendapat juara atau prestasi membuat hati merasa bangga dan senang." },
-    { topic: "1. Perasaan", q: "Balon milik adik tiba-tiba meletus dengan suara keras. Perasaan adik adalah ....", opts: ["Kaget", "Bangga", "Mengantuk", "Bosan"], ans: 0, exp: "Suara keras yang datang tiba-tiba membuat seseorang merasa kaget." },
-    { topic: "1. Perasaan", q: "Mainan kesayangan Budi rusak dan tidak bisa dimainkan lagi. Budi merasa ....", opts: ["Bangga", "Sedih", "Gembira", "Lucu"], ans: 1, exp: "Kehilangan atau rusaknya barang kesayangan menimbulkan perasaan sedih." },
-    { topic: "1. Perasaan", q: "Saat mati lampu pada malam hari dan ruangan menjadi gelap gulita, Siti merasa ....", opts: ["Bangga", "Takut", "Senang", "Lapar"], ans: 1, exp: "Suasana gelap gulita di malam hari sering membuat anak merasa takut." },
-    { topic: "1. Perasaan", q: "Wajah yang tersenyum lebar dan mata berbinar menunjukkan perasaan ....", opts: ["Marah", "Takut", "Senang", "Sedih"], ans: 2, exp: "Tersenyum lebar adalah tanda perasaan senang atau gembira." },
-    { topic: "1. Perasaan", q: "Air mata menetes di pipi dan bibir melengkung ke bawah adalah ciri wajah orang yang sedang ....", opts: ["Sedih", "Bangga", "Kaget", "Senang"], ans: 0, exp: "Menangis dan murung menunjukkan perasaan sedih." },
-    { topic: "1. Perasaan", q: "Mata terbuka lebar dan mulut menganga karena melihat sesuatu yang tak terduga menunjukkan ekspresi ....", opts: ["Mengantuk", "Kaget", "Bangga", "Malu"], ans: 1, exp: "Mata melotot dan mulut terbuka tiba-tiba adalah ekspresi kaget." },
-    { topic: "1. Perasaan", q: "Ayah memuji hasil lukisan Dodi yang sangat rapi. Dodi merasa sangat ....", opts: ["Takut", "Sedih", "Bangga", "Kecewa"], ans: 2, exp: "Dipuji atas hasil karya yang bagus membuat kita merasa bangga." },
-    { topic: "1. Perasaan", q: "Ketika mendengar suara petir yang sangat keras saat hujan lebat, adik merasa ....", opts: ["Takut", "Bangga", "Gembira", "Bosan"], ans: 0, exp: "Suara petir yang keras bisa membuat adik merasa takut." },
+    // 1. BILANGAN (15 Soal)
+    { topic: "1. Bilangan", q: "Lambang bilangan dari 'tujuh puluh empat' adalah ....", opts: ["47", "74", "704", "740"], ans: 1, exp: "Tujuh puluh (70) + empat (4) ditulis 74." },
+    { topic: "1. Bilangan", q: "Nama bilangan dari 89 adalah ....", opts: ["Delapan puluh enam", "Delapan puluh sembilan", "Sembilan puluh delapan", "Delapan sembilan"], ans: 1, exp: "8 menempati puluhan (delapan puluh) dan 9 menempati satuan (sembilan)." },
+    { topic: "1. Bilangan", q: "Pada bilangan 65, angka 6 menempati nilai tempat ....", opts: ["Satuan", "Puluhan", "Ratusan", "Ribuan"], ans: 1, exp: "Angka di sebelah kiri pada bilangan dua angka menempati nilai tempat puluhan." },
+    { topic: "1. Bilangan", q: "Pada bilangan 93, angka yang menempati nilai tempat satuan adalah ....", opts: ["9", "3", "90", "30"], ans: 1, exp: "Angka paling kanan pada bilangan 93 adalah 3 (satuan)." },
+    { topic: "1. Bilangan", q: "Bilangan yang terdiri dari 5 puluhan dan 8 satuan adalah ....", opts: ["85", "58", "508", "580"], ans: 1, exp: "5 puluhan = 50, ditambah 8 satuan = 58." },
+    { topic: "1. Bilangan", q: "Di keranjang ada 3 ikat pensil (1 ikat berisi 10 pensil) dan 6 pensil satuan. Banyak pensil seluruhnya adalah ....", opts: ["36", "63", "16", "30"], ans: 0, exp: "3 ikat puluhan (30) + 6 satuan = 36 pensil." },
+    { topic: "1. Bilangan", q: "Urutan bilangan berikut dari yang TERKECIL adalah ....\n45, 32, 51, 29", opts: ["29, 32, 45, 51", "51, 45, 32, 29", "32, 29, 45, 51", "29, 45, 32, 51"], ans: 0, exp: "Lihat puluhannya: 29 paling kecil, diikuti 32, 45, dan 51." },
+    { topic: "1. Bilangan", q: "Urutan bilangan berikut dari yang TERKECIL adalah ....\n78, 72, 79, 75", opts: ["72, 75, 78, 79", "79, 78, 75, 72", "72, 78, 75, 79", "75, 72, 78, 79"], ans: 0, exp: "Karena puluhannya sama (7), urutkan dari satuan terkecil: 2, 5, 8, 9." },
+    { topic: "1. Bilangan", q: "Bilangan yang lebih besar dari 64 tetapi lebih kecil dari 67 adalah ....", opts: ["63", "65", "68", "70"], ans: 1, exp: "Di antara 64 dan 67 terdapat bilangan 65 dan 66." },
+    { topic: "1. Bilangan", q: "Ibu membeli 2 kantong jeruk. Setiap kantong berisi 10 jeruk. Di meja masih ada 4 jeruk. Jumlah seluruh jeruk ibu adalah ....", opts: ["14", "24", "42", "20"], ans: 1, exp: "2 kantong (20) + 4 jeruk = 24 jeruk." },
+    { topic: "1. Bilangan", q: "Nilai angka 4 pada bilangan 47 adalah ....", opts: ["4", "40", "7", "70"], ans: 1, exp: "Angka 4 berada di tempat puluhan sehingga nilainya 40." },
+    { topic: "1. Bilangan", q: "Lambang bilangan 'seratus' adalah ....", opts: ["10", "100", "1000", "010"], ans: 1, exp: "Seratus ditulis dengan angka 1 diikuti dua nol: 100." },
+    { topic: "1. Bilangan", q: "40 + 7 = ....", opts: ["47", "74", "407", "11"], ans: 0, exp: "4 puluhan ditambah 7 satuan sama dengan 47." },
+    { topic: "1. Bilangan", q: "Perhatikan kumpulan apel berikut:\n🍎🍎🍎🍎🍎\n🍎🍎🍎🍎🍎\n🍎🍎🍎\nBanyak apel di atas adalah ....", opts: ["12", "13", "14", "15"], ans: 1, exp: "Baris pertama 5 + baris kedua 5 + baris ketiga 3 = 13 apel." },
+    { topic: "1. Bilangan", q: "Bilangan yang tepat sebelum 50 adalah ....", opts: ["48", "49", "51", "52"], ans: 1, exp: "Satu bilangan sebelum 50 adalah 49." },
 
-    // 2. HURUF KAPITAL (9 Soal)
-    { topic: "2. Huruf Kapital", q: "Huruf kapital digunakan pada ....", opts: ["Akhir kalimat saja", "Awal kalimat dan nama orang", "Tengah kata benda", "Semua huruf dalam buku"], ans: 1, exp: "Huruf kapital wajib dipakai di awal kalimat dan huruf pertama nama orang." },
-    { topic: "2. Huruf Kapital", q: "Manakah penulisan kalimat di bawah ini yang BENAR?", opts: ["wiguna suka mengganggu era.", "Wiguna suka mengganggu Era.", "Wiguna Suka Mengganggu era.", "wiguna suka mengganggu Era."], ans: 1, exp: "'Wiguna' (awal kalimat & nama orang) dan 'Era' (nama orang) harus diawali huruf kapital." },
-    { topic: "2. Huruf Kapital", q: "\"... bermain bola bersama teman di lapangan.\"\nPenulisan nama orang yang tepat untuk melengkapi awal kalimat adalah ....", opts: ["budi", "Budi", "BUDI", "bUdi"], ans: 1, exp: "Nama orang di awal kalimat diawali huruf kapital: 'Budi'." },
-    { topic: "2. Huruf Kapital", q: "Penulisan nama orang berikut yang benar adalah ....", opts: ["siti dan rani", "Siti dan rani", "Siti dan Rani", "siti dan Rani"], ans: 2, exp: "Setiap nama orang ('Siti' dan 'Rani') harus diawali dengan huruf kapital." },
-    { topic: "2. Huruf Kapital", q: "Perhatikan kalimat berikut!\n\"ibu membeli buah apel untuk dina.\"\nKata yang seharusnya diawali huruf kapital adalah ....", opts: ["Ibu dan Dina", "Membeli dan Apel", "Buah dan Untuk", "Apel dan Dina"], ans: 0, exp: "'Ibu' berada di awal kalimat, sedangkan 'Dina' adalah nama orang." },
-    { topic: "2. Huruf Kapital", q: "Manakah kalimat berikut yang menggunakan huruf kapital dengan tepat?", opts: ["kucing itu tidur di kursi.", "Ayah mengajak Edo ke taman.", "kakak meminjam buku milik lani.", "ani menyiram bunga setiap pagi."], ans: 1, exp: "'Ayah' (awal kalimat) dan 'Edo' (nama orang) sudah memakai huruf kapital." },
-    { topic: "2. Huruf Kapital", q: "\"kemarin paman dani datang ke rumah.\"\nPerbaikan huruf kapital yang benar pada kalimat tersebut adalah ....", opts: ["Kemarin paman Dani datang ke rumah.", "Kemarin Paman dani datang ke rumah.", "kemarin Paman Dani datang ke rumah.", "Kemarin paman dani datang ke Rumah."], ans: 0, exp: "'Kemarin' di awal kalimat dan 'Dani' adalah nama orang." },
-    { topic: "2. Huruf Kapital", q: "Huruf pertama pada setiap awal kalimat harus ditulis menggunakan ....", opts: ["Huruf kecil", "Huruf kapital", "Huruf miring", "Tanda seru"], ans: 1, exp: "Setiap kalimat baru selalu dimulai dengan huruf kapital." },
-    { topic: "2. Huruf Kapital", q: "Nama teman berikut yang penulisannya tepat sesuai aturan huruf kapital adalah ....", opts: ["ahmad", "putri", "Nadia", "bagas"], ans: 2, exp: "'Nadia' diawali huruf kapital N." },
+    // 2. GARIS BILANGAN (12 Soal)
+    { topic: "2. Garis Bilangan", q: "Perhatikan garis bilangan berikut!\n0 — 10 — 20 — [ ... ] — 40\nBilangan yang tepat untuk mengisi kotak kosong adalah ....", opts: ["25", "30", "35", "50"], ans: 1, exp: "Garis bilangan melompat maju 10 satuan: 0, 10, 20, 30, 40." },
+    { topic: "2. Garis Bilangan", q: "Pada garis bilangan, bilangan yang berada di sebelah kanan semakin ....", opts: ["Kecil", "Besar", "Sama saja", "Nol"], ans: 1, exp: "Semakin ke kanan pada garis bilangan, nilai bilangannya semakin besar." },
+    { topic: "2. Garis Bilangan", q: "Katak berada di angka 15 pada garis bilangan. Jika katak melompat maju 5 langkah, katak sekarang berada di angka ....", opts: ["10", "20", "25", "16"], ans: 1, exp: "Melompat maju berarti ditambah: 15 + 5 = 20." },
+    { topic: "2. Garis Bilangan", q: "Perhatikan urutan garis bilangan berikut!\n5 — 10 — 15 — 20 — [ ... ]\nBilangan selanjutnya adalah ....", opts: ["21", "25", "30", "35"], ans: 1, exp: "Setiap lompatan bertambah 5, sehingga setelah 20 adalah 25." },
+    { topic: "2. Garis Bilangan", q: "Budi berdiri di titik 12 pada garis bilangan. Ia melompat maju 4 satuan. Di titik berapakah Budi sekarang?", opts: ["8", "14", "16", "18"], ans: 2, exp: "12 melompat maju 4 satuan = 12 + 4 = 16." },
+    { topic: "2. Garis Bilangan", q: "Perhatikan garis bilangan berikut!\n30 — 32 — [ ... ] — 36 — 38\nBilangan yang tepat untuk melengkapi garis bilangan tersebut adalah ....", opts: ["33", "34", "35", "37"], ans: 1, exp: "Garis bilangan melompat maju 2 satuan: 30, 32, 34, 36, 38." },
+    { topic: "2. Garis Bilangan", q: "Melompat maju pada garis bilangan sama artinya dengan operasi hitung ....", opts: ["Pengurangan", "Penjumlahan", "Pembagian", "Perbandingan"], ans: 1, exp: "Melompat maju ke kanan berarti bilangan bertambah (penjumlahan)." },
+    { topic: "2. Garis Bilangan", q: "Pada garis bilangan, bilangan 24 terletak di antara bilangan ....", opts: ["20 dan 22", "23 dan 25", "25 dan 27", "21 dan 22"], ans: 1, exp: "Urutan bilangan adalah 23, 24, 25." },
+    { topic: "2. Garis Bilangan", q: "Kelinci melompat dari angka 0 ke 10, lalu ke 20, lalu ke 30. Setiap lompatan kelinci berjarak .... satuan.", opts: ["5", "10", "15", "20"], ans: 1, exp: "Selisih tiap lompatan adalah 10 (0 ke 10, 10 ke 20, 20 ke 30)." },
+    { topic: "2. Garis Bilangan", q: "Perhatikan garis bilangan:\n40 — 45 — 50 — [ ... ] — 60\nAngka yang hilang adalah ....", opts: ["51", "55", "52", "58"], ans: 1, exp: "Lompatan maju 5 satuan: 40, 45, 50, 55, 60." },
+    { topic: "2. Garis Bilangan", q: "Dari titik 27, Rani melompat maju 6 langkah. Rani berhenti di titik ....", opts: ["31", "32", "33", "34"], ans: 2, exp: "27 + 6 = 33." },
+    { topic: "2. Garis Bilangan", q: "Pada garis bilangan, bilangan 48 berada di sebelah ... bilangan 45.", opts: ["Kiri", "Kanan", "Bawah", "Atas"], ans: 1, exp: "Karena 48 lebih besar dari 45, posisinya berada di sebelah kanan 45." },
 
-    // 3. KATA TANYA (9 Soal)
-    { topic: "3. Kata Tanya", q: "Kata tanya 'kapan' digunakan untuk menanyakan ....", opts: ["Nama orang", "Waktu kejadian", "Tempat kejadian", "Jumlah benda"], ans: 1, exp: "Kata tanya 'kapan' digunakan untuk menanyakan waktu (hari, tanggal, jam)." },
-    { topic: "3. Kata Tanya", q: "\"... kamu berangkat ke sekolah?\"\nKata tanya yang tepat untuk jawaban \"Pukul 06.30 pagi\" adalah ....", opts: ["Siapa", "Di mana", "Kapan", "Apa"], ans: 2, exp: "Karena jawabannya menunjukkan waktu (pukul 06.30 pagi), kata tanyanya adalah 'Kapan'." },
-    { topic: "3. Kata Tanya", q: "Jika ingin menanyakan waktu liburan ke rumah nenek, kalimat tanya yang tepat adalah ....", opts: ["Di mana rumah nenek berada?", "Kapan kita akan berlibur ke rumah nenek?", "Siapa yang ikut ke rumah nenek?", "Bagaimana cara pergi ke rumah nenek?"], ans: 1, exp: "Kata tanya 'Kapan' menanyakan waktu pelaksanaan liburan." },
-    { topic: "3. Kata Tanya", q: "\"... upacara bendera dilaksanakan di sekolah?\"\nJawaban: \"Setiap hari Senin pagi.\"\nKata tanya yang tepat adalah ....", opts: ["Kapan", "Apa", "Mengapa", "Berapa"], ans: 0, exp: "'Setiap hari Senin pagi' adalah keterangan waktu, jadi menggunakan kata tanya 'Kapan'." },
-    { topic: "3. Kata Tanya", q: "Kalimat tanya selalu diakhiri dengan tanda baca ....", opts: ["Tanda titik (.)", "Tanda koma (,)", "Tanda tanya (?)", "Tanda seru (!)"], ans: 2, exp: "Setiap kalimat tanya diakhiri dengan tanda tanya (?)." },
-    { topic: "3. Kata Tanya", q: "Pertanyaan yang tepat untuk jawaban \"Hari Minggu besok\" adalah ....", opts: ["Kapan ayah mencuci sepeda motor?", "Siapa yang mencuci sepeda motor?", "Di mana ayah mencuci motor?", "Apa yang dicuci ayah?"], ans: 0, exp: "Jawaban 'Hari Minggu besok' menunjukkan waktu sehingga cocok dengan pertanyaan 'Kapan'." },
-    { topic: "3. Kata Tanya", q: "Kata tanya yang menanyakan hari, bulan, atau jam adalah ....", opts: ["Siapa", "Kapan", "Di mana", "Mengapa"], ans: 1, exp: "Hari, bulan, dan jam adalah satuan waktu yang ditanyakan dengan kata 'kapan'." },
-    { topic: "3. Kata Tanya", q: "\"Kapan ulang tahunmu dirayakan?\"\nJawaban yang sesuai untuk pertanyaan tersebut adalah ....", opts: ["Di ruang tamu rumahku", "Pada tanggal 10 Oktober", "Bersama teman-teman kelas", "Kue ulang tahun rasa cokelat"], ans: 1, exp: "'Pada tanggal 10 Oktober' adalah jawaban waktu untuk kata tanya 'Kapan'." },
-    { topic: "3. Kata Tanya", q: "Manakah kalimat tanya yang menanyakan waktu dengan tepat?", opts: ["Kapan kereta api itu berangkat?", "Kapan nama adik barumu?", "Kapan letak perpustakaan sekolah?", "Kapan harga buku tulis ini?"], ans: 0, exp: "'Kapan kereta api itu berangkat?' menanyakan jadwal waktu keberangkatan." },
+    // 3. OPERASI HITUNG (16 Soal)
+    { topic: "3. Operasi Hitung", q: "Hasil dari 24 + 15 adalah ....", opts: ["38", "39", "49", "29"], ans: 1, exp: "Satuan: 4 + 5 = 9. Puluhan: 2 + 1 = 3. Jadi 39." },
+    { topic: "3. Operasi Hitung", q: "Hasil dari 48 - 23 adalah ....", opts: ["25", "35", "21", "71"], ans: 0, exp: "Satuan: 8 - 3 = 5. Puluhan: 4 - 2 = 2. Jadi 25." },
+    { topic: "3. Operasi Hitung", q: "Hitunglah penjumlahan bersusun berikut!\n  36\n  27 +\n-----\nHasilnya adalah ....", opts: ["53", "63", "62", "513"], ans: 1, exp: "6 + 7 = 13 (tulis 3, simpan 1). 1 + 3 + 2 = 6. Hasilnya 63." },
+    { topic: "3. Operasi Hitung", q: "Hitunglah pengurangan bersusun berikut!\n  54\n  18 -\n-----\nHasilnya adalah ....", opts: ["44", "36", "46", "34"], ans: 1, exp: "Pinjam 1 puluhan: 14 - 8 = 6. Sisa puluhan: 4 - 1 = 3. Hasilnya 36." },
+    { topic: "3. Operasi Hitung", q: "Siti memiliki 18 kelereng. Budi memiliki 25 kelereng. Jumlah kelereng mereka seluruhnya adalah ....", opts: ["33", "43", "53", "7"], ans: 1, exp: "18 + 25 = 43 kelereng." },
+    { topic: "3. Operasi Hitung", q: "Di dalam kelas ada 32 siswa. Sebanyak 14 siswa adalah laki-laki. Berapa banyak siswa perempuan?", opts: ["18", "28", "46", "22"], ans: 0, exp: "32 - 14 = 18 siswa perempuan." },
+    { topic: "3. Operasi Hitung", q: "Rani mengumpulkan 29 stiker. Dina mengumpulkan 21 stiker. Stiker Rani ... daripada stiker Dina.", opts: ["Lebih sedikit", "Lebih banyak", "Sama banyak", "Kurang"], ans: 1, exp: "29 lebih besar dari 21, sehingga stiker Rani lebih banyak." },
+    { topic: "3. Operasi Hitung", q: "Ayah memetik 42 mangga. Paman memetik 50 mangga. Mangga ayah ... daripada mangga paman.", opts: ["Lebih banyak", "Lebih sedikit", "Sama banyak", "Dua kali lipat"], ans: 1, exp: "42 lebih kecil dari 50, sehingga mangga ayah lebih sedikit." },
+    { topic: "3. Operasi Hitung", q: "Ibu membuat 35 kue donat. Sebanyak 12 kue dimakan adik dan kakak. Sisa kue donat ibu adalah ....", opts: ["23", "47", "27", "13"], ans: 0, exp: "35 - 12 = 23 kue." },
+    { topic: "3. Operasi Hitung", q: "Edo memiliki 26 buku cerita. Ayah membelikan lagi 14 buku cerita untuk Edo. Jumlah buku cerita Edo sekarang adalah ....", opts: ["30", "40", "12", "39"], ans: 1, exp: "26 + 14 = 40 buku." },
+    { topic: "3. Operasi Hitung", q: "Hasil dari 65 - 30 adalah ....", opts: ["25", "35", "45", "95"], ans: 1, exp: "65 dikurangi 30 sama dengan 35." },
+    { topic: "3. Operasi Hitung", q: "Di taman ada 19 kupu-kupu kuning dan 17 kupu-kupu putih. Jumlah seluruh kupu-kupu di taman adalah ....", opts: ["26", "36", "46", "35"], ans: 1, exp: "19 + 17 = 36 kupu-kupu." },
+    { topic: "3. Operasi Hitung", q: "Selisih antara 45 dan 30 adalah ....", opts: ["15", "25", "75", "10"], ans: 0, exp: "Selisih dicari dengan pengurangan: 45 - 30 = 15." },
+    { topic: "3. Operasi Hitung", q: "53 + 24 = ....", opts: ["77", "67", "87", "29"], ans: 0, exp: "50 + 20 = 70, dan 3 + 4 = 7. Jadi 77." },
+    { topic: "3. Operasi Hitung", q: "70 - 25 = ....", opts: ["55", "45", "35", "95"], ans: 1, exp: "70 - 25 = 45." },
+    { topic: "3. Operasi Hitung", q: "Lani membawa 15 permen. Dayu membawa 12 permen. Berapa jumlah permen mereka seluruhnya?", opts: ["27", "3", "28", "17"], ans: 0, exp: "15 + 12 = 27 permen." },
 
-    // 4. TANDA BACA DAN KALIMAT (9 Soal)
-    { topic: "4. Tanda Baca & Kalimat", q: "Tanda seru (!) digunakan pada akhir kalimat ....", opts: ["Tanya", "Berita", "Perintah atau seruan", "Cerita panjang"], ans: 2, exp: "Tanda seru (!) dipakai untuk mengakhiri kalimat perintah, larangan, atau seruan." },
-    { topic: "4. Tanda Baca & Kalimat", q: "Kata yang sering digunakan pada awal kalimat larangan adalah ....", opts: ["Ayo", "Jangan", "Mari", "Silakan"], ans: 1, exp: "Kata 'Jangan' digunakan untuk melarang seseorang melakukan sesuatu." },
-    { topic: "4. Tanda Baca & Kalimat", q: "Manakah di bawah ini yang merupakan kalimat larangan?", opts: ["Buanglah sampah pada tempatnya!", "Jangan membuang sampah sembarangan!", "Siapa yang membuang sampah di sini?", "Siti membuang sampah di tong sampah."], ans: 1, exp: "Kalimat menggunakan kata 'Jangan' dan diakhiri tanda seru (!)." },
-    { topic: "4. Tanda Baca & Kalimat", q: "\"... bermain di dekat jalan raya!\"\nKata yang tepat untuk melengkapi kalimat larangan tersebut adalah ....", opts: ["Ayo", "Jangan", "Mari", "Tolong"], ans: 1, exp: "Bermain di dekat jalan raya berbahaya, sehingga menggunakan kata larangan 'Jangan'." },
-    { topic: "4. Tanda Baca & Kalimat", q: "\"Tutuplah pintu kelas itu...\"\nTanda baca yang tepat untuk melengkapi kalimat perintah tersebut adalah ....", opts: ["Tanda tanya (?)", "Tanda seru (!)", "Tanda koma (,)", "Tanda hubung (-)"], ans: 1, exp: "Kalimat perintah 'Tutuplah pintu kelas itu!' diakhiri tanda seru (!)." },
-    { topic: "4. Tanda Baca & Kalimat", q: "Berikut ini yang merupakan contoh kalimat perintah adalah ....", opts: ["Jangan berlari di dalam kelas!", "Rapikan bukumu setelah belajar!", "Kapan kita pulang sekolah?", "Ibu sedang memasak di dapur."], ans: 1, exp: "'Rapikan bukumu setelah belajar!' meminta seseorang melakukan sesuatu (perintah)." },
-    { topic: "4. Tanda Baca & Kalimat", q: "\"Jangan mencoret-coret dinding sekolah!\"\nKalimat tersebut termasuk jenis kalimat ....", opts: ["Kalimat tanya", "Kalimat larangan", "Kalimat berita", "Kalimat ajakan"], ans: 1, exp: "Terdapat kata 'Jangan' yang melarang perbuatan mencoret dinding." },
-    { topic: "4. Tanda Baca & Kalimat", q: "Tanda baca pada akhir kalimat \"Jangan berisik di perpustakaan!\" adalah ....", opts: ["Tanda titik", "Tanda tanya", "Tanda seru", "Tanda petik"], ans: 2, exp: "Kalimat larangan diakhiri dengan tanda seru (!)." },
-    { topic: "4. Tanda Baca & Kalimat", q: "Manakah kalimat perintah yang penulisan tanda bacanya BENAR?", opts: ["Tolong ambilkan sapu itu?", "Tolong ambilkan sapu itu!", "Tolong ambilkan sapu itu,", "Tolong ambilkan sapu itu-"], ans: 1, exp: "Kalimat perintah yang benar diakhiri dengan tanda seru (!)." },
+    // 4. BANGUN DATAR (13 Soal)
+    { topic: "4. Bangun Datar", q: "Bangun datar yang memiliki 3 sisi dan 3 sudut adalah ....", opts: ["Persegi", "Segitiga", "Lingkaran", "Persegi panjang"], ans: 1, exp: "Segitiga memiliki 3 sisi lurus." },
+    { topic: "4. Bangun Datar", q: "Bangun datar yang memiliki 4 sisi sama panjang adalah ....", opts: ["Segitiga", "Persegi", "Lingkaran", "Segi lima"], ans: 1, exp: "Persegi memiliki 4 sisi yang keempatnya sama panjang." },
+    { topic: "4. Bangun Datar", q: "Manakah bangun datar berikut yang memiliki 4 sisi?", opts: ["Segitiga", "Persegi panjang", "Lingkaran", "Segi enam"], ans: 1, exp: "Persegi panjang adalah bangun segi empat (memiliki 4 sisi)." },
+    { topic: "4. Bangun Datar", q: "Bangun datar yang tidak memiliki sudut dan hanya memiliki 1 sisi lengkung adalah ....", opts: ["Persegi", "Segitiga", "Lingkaran", "Trapesium"], ans: 2, exp: "Lingkaran berbentuk bulat dengan 1 sisi lengkung tanpa titik sudut." },
+    { topic: "4. Bangun Datar", q: "Bangun datar yang dibatasi oleh tiga sisi lurus atau lebih disebut ....", opts: ["Lingkaran", "Segi banyak", "Bola", "Tabung"], ans: 1, exp: "Segi banyak adalah bangun datar tertutup yang sisi-sisinya berupa garis lurus." },
+    { topic: "4. Bangun Datar", q: "Manakah di bawah ini yang BUKAN termasuk bangun segi banyak?", opts: ["Segitiga", "Persegi", "Lingkaran", "Segi lima"], ans: 2, exp: "Lingkaran memiliki sisi lengkung, bukan garis lurus, sehingga bukan segi banyak." },
+    { topic: "4. Bangun Datar", q: "Jumlah sisi pada bangun datar segi lima adalah ....", opts: ["3", "4", "5", "6"], ans: 2, exp: "Sesuai namanya, segi lima memiliki 5 sisi." },
+    { topic: "4. Bangun Datar", q: "Permukaan papan tulis di kelas biasanya berbentuk bangun datar ....", opts: ["Lingkaran", "Persegi panjang", "Segitiga", "Segi lima"], ans: 1, exp: "Papan tulis memiliki 2 sisi panjang dan 2 sisi pendek (persegi panjang)." },
+    { topic: "4. Bangun Datar", q: "Uang koin logam memiliki permukaan berbentuk ....", opts: ["Persegi", "Segitiga", "Lingkaran", "Persegi panjang"], ans: 2, exp: "Uang koin berbentuk bulat seperti lingkaran." },
+    { topic: "4. Bangun Datar", q: "Kelompok bangun datar berikut yang semuanya memiliki 4 sisi adalah ....", opts: ["Segitiga dan lingkaran", "Persegi dan persegi panjang", "Lingkaran dan persegi", "Segitiga dan persegi panjang"], ans: 1, exp: "Persegi dan persegi panjang sama-sama memiliki 4 sisi." },
+    { topic: "4. Bangun Datar", q: "Bangun datar segi enam memiliki jumlah sisi sebanyak ....", opts: ["4", "5", "6", "8"], ans: 2, exp: "Segi enam mempunyai 6 sisi lurus." },
+    { topic: "4. Bangun Datar", q: "Penggaris berbentuk segitiga memiliki ... buah sisi.", opts: ["2", "3", "4", "5"], ans: 1, exp: "Segitiga selalu memiliki 3 sisi." },
+    { topic: "4. Bangun Datar", q: "Belah ketupat dan trapesium adalah contoh bangun datar yang memiliki ... sisi.", opts: ["3", "4", "5", "6"], ans: 1, exp: "Belah ketupat dan trapesium termasuk kelompok bangun segi empat (4 sisi)." },
 
-    // 5. KALIMAT DAN UNSUR S-P-O (10 Soal)
-    { topic: "5. Unsur Kalimat S-P-O", q: "Dalam pola kalimat S - P - O, huruf 'S' adalah singkatan dari ....", opts: ["Sifat", "Subjek", "Sarana", "Semua"], ans: 1, exp: "S adalah Subjek (pelaku atau orang yang melakukan kegiatan)." },
-    { topic: "5. Unsur Kalimat S-P-O", q: "Perhatikan kalimat berikut!\n\"Ibu memasak nasi.\"\nKata yang berkedudukan sebagai Subjek (S) adalah ....", opts: ["Ibu", "memasak", "nasi", "memasak nasi"], ans: 0, exp: "'Ibu' adalah pelaku yang melakukan pekerjaan, sehingga disebut Subjek (S)." },
-    { topic: "5. Unsur Kalimat S-P-O", q: "\"Adik membaca buku.\"\nKata 'membaca' dalam kalimat tersebut menduduki unsur ....", opts: ["Subjek (S)", "Predikat (P)", "Objek (O)", "Keterangan (K)"], ans: 1, exp: "'membaca' adalah kegiatan/pekerjaan yang dilakukan subjek, disebut Predikat (P)." },
-    { topic: "5. Unsur Kalimat S-P-O", q: "\"Budi menendang bola.\"\nKata yang menjadi Objek (O) dalam kalimat tersebut adalah ....", opts: ["Budi", "menendang", "bola", "Budi menendang"], ans: 2, exp: "'bola' adalah benda yang dikenai pekerjaan oleh subjek, disebut Objek (O)." },
-    { topic: "5. Unsur Kalimat S-P-O", q: "Manakah kalimat di bawah ini yang memiliki pola S - P - O?", opts: ["Ayah tidur.", "Siti menyiram bunga.", "Adik menangis keras.", "Burung terbang tinggi."], ans: 1, exp: "Siti (S) - menyiram (P) - bunga (O)." },
-    { topic: "5. Unsur Kalimat S-P-O", q: "\"Kucing memakan ....\"\nObjek (O) yang tepat untuk melengkapi kalimat berpola S-P-O tersebut adalah ....", opts: ["di dapur", "ikan", "dengan lahap", "pagi hari"], ans: 1, exp: "'ikan' adalah kata benda yang menjadi objek makanan kucing." },
-    { topic: "5. Unsur Kalimat S-P-O", q: "\"Rina menulis surat.\"\nUrutan pola kalimat tersebut adalah ....", opts: ["O - P - S", "S - P - O", "P - S - O", "S - O - P"], ans: 1, exp: "Rina (Subjek) - menulis (Predikat) - surat (Objek)." },
-    { topic: "5. Unsur Kalimat S-P-O", q: "Dalam kalimat \"Kakak mencuci piring\", kata 'piring' berperan sebagai ....", opts: ["Subjek", "Predikat", "Objek", "Kata tanya"], ans: 2, exp: "'piring' adalah objek yang dikenai tindakan mencuci." },
-    { topic: "5. Unsur Kalimat S-P-O", q: "Perhatikan urutan peristiwa berikut!\n1) Siti sarapan pagi.\n2) Siti bangun tidur.\n3) Siti berangkat ke sekolah.\nUrutan peristiwa yang benar adalah ....", opts: ["1 - 2 - 3", "2 - 1 - 3", "3 - 2 - 1", "2 - 3 - 1"], ans: 1, exp: "Urutan kegiatan pagi hari: bangun tidur (2), sarapan pagi (1), lalu berangkat ke sekolah (3)." },
-    { topic: "5. Unsur Kalimat S-P-O", q: "Pelaku atau orang yang melakukan suatu kegiatan dalam kalimat disebut ....", opts: ["Predikat", "Objek", "Subjek", "Tanda baca"], ans: 2, exp: "Subjek adalah pelaku dalam kalimat." },
+    // 5. BANGUN RUANG (12 Soal)
+    { topic: "5. Bangun Ruang", q: "Benda di bawah ini yang berbentuk seperti BOLA adalah ....", opts: ["Kotak pensil", "Kelereng", "Topi ulang tahun", "Dadu"], ans: 1, exp: "Kelereng berbentuk bulat penuh seperti bangun ruang bola." },
+    { topic: "5. Bangun Ruang", q: "Topi ulang tahun dan cone es krim adalah contoh benda yang berbentuk bangun ruang ....", opts: ["Kubus", "Balok", "Kerucut", "Bola"], ans: 2, exp: "Topi ulang tahun memiliki alas lingkaran dan ujung lancip (kerucut)." },
+    { topic: "5. Bangun Ruang", q: "Dadu permainan ular tangga berbentuk bangun ruang ....", opts: ["Bola", "Kubus", "Kerucut", "Tabung"], ans: 1, exp: "Dadu memiliki 6 sisi berbentuk persegi yang sama besar (kubus)." },
+    { topic: "5. Bangun Ruang", q: "Kotak pasta gigi dan penghapus papan tulis umumnya berbentuk bangun ruang ....", opts: ["Balok", "Bola", "Kerucut", "Lingkaran"], ans: 0, exp: "Kotak pasta gigi memiliki sisi berbentuk persegi panjang (balok)." },
+    { topic: "5. Bangun Ruang", q: "Bangun ruang yang tidak memiliki titik sudut dan dapat menggelinding ke segala arah adalah ....", opts: ["Kubus", "Balok", "Bola", "Kerucut"], ans: 2, exp: "Bola permukaannya lengkung seluruhnya sehingga mudah menggelinding ke segala arah." },
+    { topic: "5. Bangun Ruang", q: "Nasi tumpeng pada acara syukuran berbentuk menyerupai bangun ruang ....", opts: ["Balok", "Kubus", "Kerucut", "Bola"], ans: 2, exp: "Nasi tumpeng berbentuk kerucut yang meruncing ke atas." },
+    { topic: "5. Bangun Ruang", q: "Manakah benda berikut yang berbentuk BALOK?", opts: ["Bola basket", "Lemari pakaian", "Buah jeruk", "Topi petani"], ans: 1, exp: "Lemari pakaian berbentuk seperti kotak persegi panjang (balok)." },
+    { topic: "5. Bangun Ruang", q: "Bangun ruang kubus memiliki sisi sebanyak .... buah.", opts: ["4", "6", "8", "12"], ans: 1, exp: "Kubus memiliki 6 sisi berbentuk persegi (atas, bawah, depan, belakang, kiri, kanan)." },
+    { topic: "5. Bangun Ruang", q: "Buah semangka dan bola sepak adalah contoh benda berbentuk ....", opts: ["Kubus", "Balok", "Bola", "Kerucut"], ans: 2, exp: "Semangka dan bola sepak berbentuk bangun ruang bola." },
+    { topic: "5. Bangun Ruang", q: "Perbedaan antara kubus dan balok adalah ....", opts: ["Kubus berbentuk bulat, balok berbentuk segitiga", "Semua sisi kubus berbentuk persegi sama besar, sedangkan balok memiliki sisi persegi panjang", "Kubus punya 3 sisi, balok punya 4 sisi", "Kubus tidak punya sudut, balok punya sudut"], ans: 1, exp: "Kubus semua rusuknya sama panjang (sisi persegi), sedangkan balok sisi-sisinya persegi panjang." },
+    { topic: "5. Bangun Ruang", q: "Benda yang berbentuk kerucut memiliki alas berbentuk ....", opts: ["Segitiga", "Persegi", "Lingkaran", "Segi lima"], ans: 2, exp: "Bagian bawah (alas) kerucut berbentuk lingkaran." },
+    { topic: "5. Bangun Ruang", q: "Rubrik (mainan putar warna-warni berbentuk kotak) berbentuk bangun ruang ....", opts: ["Bola", "Kerucut", "Kubus", "Lingkaran"], ans: 2, exp: "Mainan kubus rubik berbentuk kubus." },
 
-    // 6. KATA DEPAN "DI" (9 Soal)
-    { topic: "6. Kata Depan 'di'", q: "Kata depan 'di' yang menunjukkan nama tempat harus ditulis ....", opts: ["Digabung dengan kata berikutnya", "Terpisah dengan spasi dari kata berikutnya", "Menggunakan tanda hubung (-)", "Dengan huruf kapital semua"], ans: 1, exp: "Kata depan 'di' penunjuk tempat ditulis terpisah (contoh: di rumah, di sekolah)." },
-    { topic: "6. Kata Depan 'di'", q: "Manakah penulisan kata depan 'di' di bawah ini yang BENAR?", opts: ["dirumah", "di rumah", "di-rumah", "DiRumah"], ans: 1, exp: "'rumah' adalah nama tempat, sehingga 'di rumah' ditulis terpisah." },
-    { topic: "6. Kata Depan 'di'", q: "\"Siti sedang membaca buku cerita ... perpustakaan.\"\nPenulisan kata depan yang tepat adalah ....", opts: ["diperpustakaan", "di perpustakaan", "di-perpustakaan", "keperpustakaan"], ans: 1, exp: "'perpustakaan' menunjukkan tempat sehingga ditulis terpisah menjadi 'di perpustakaan'." },
-    { topic: "6. Kata Depan 'di'", q: "Penulisan kata depan penunjuk tempat berikut yang SALAH adalah ....", opts: ["di taman", "di sekolah", "dipasar", "di kelas"], ans: 2, exp: "'dipasar' salah karena 'pasar' adalah tempat; seharusnya ditulis terpisah: 'di pasar'." },
-    { topic: "6. Kata Depan 'di'", q: "\"Ayah memarkirkan sepeda motor ... halaman.\"\nPenulisan yang tepat adalah ....", opts: ["dihalaman", "di halaman", "di-halaman", "dihalaman rumah"], ans: 1, exp: "'halaman' adalah keterangan tempat sehingga ditulis terpisah: 'di halaman'." },
-    { topic: "6. Kata Depan 'di'", q: "Kalimat berikut yang penulisan kata depan 'di'-nya BENAR adalah ....", opts: ["Adik bermain bola dilapangan.", "Ibu memasak sayur di dapur.", "Buku itu disimpan dilemari.", "Kucing tidur dibawah meja."], ans: 1, exp: "'di dapur' ditulis terpisah dengan benar. Yang lain seharusnya di lapangan, di lemari, di bawah." },
-    { topic: "6. Kata Depan 'di'", q: "Kata 'di' pada kalimat \"Paman bekerja di kantor\" berfungsi sebagai ....", opts: ["Kata depan penunjuk tempat", "Kata sifat", "Kata tanya", "Kata seru"], ans: 0, exp: "'di kantor' menunjukkan tempat Paman bekerja." },
-    { topic: "6. Kata Depan 'di'", q: "Penulisan yang tepat untuk menunjukkan tempat belajar siswa adalah ....", opts: ["disekolah", "di sekolah", "di-sekolah", "di Sekolah"], ans: 1, exp: "Penulisan yang benar adalah 'di sekolah' (terpisah dan huruf kecil)." },
-    { topic: "6. Kata Depan 'di'", q: "\"Ikan berenang ... kolam.\"\nKata depan yang tepat untuk melengkapi kalimat tersebut adalah ....", opts: ["dikolam", "di kolam", "di-kolam", "ke kolam"], ans: 1, exp: "Kolam adalah tempat ikan berenang, sehingga ditulis terpisah: 'di kolam'." },
+    // 6. KOMPOSISI BANGUN (10 Soal)
+    { topic: "6. Komposisi Bangun", q: "Gambar rumah sederhana pada kertas biasanya disusun dari gabungan bangun datar ....", opts: ["Lingkaran dan segitiga", "Segitiga (atap) dan persegi/persegi panjang (dinding)", "Dua buah lingkaran", "Segi lima dan lingkaran"], ans: 1, exp: "Atap rumah berbentuk segitiga dan bagian badan rumah berbentuk persegi/persegi panjang." },
+    { topic: "6. Komposisi Bangun", q: "Jika dua buah bangun persegi yang sama besar digabungkan berdampingan secara mendatar, akan terbentuk bangun ....", opts: ["Segitiga", "Persegi panjang", "Lingkaran", "Kerucut"], ans: 1, exp: "Dua persegi yang disusun berdampingan membentuk sebuah persegi panjang." },
+    { topic: "6. Komposisi Bangun", q: "Gambar es krim cone pada kertas dapat dibuat dengan menggabungkan bangun datar ....", opts: ["Persegi dan lingkaran", "Segitiga terbalik dan setengah lingkaran/lingkaran", "Dua buah persegi panjang", "Segi enam dan persegi"], ans: 1, exp: "Cone es krim berbentuk segitiga dan es krim di atasnya berbentuk lingkaran." },
+    { topic: "6. Komposisi Bangun", q: "Jika dua buah segitiga siku-siku yang sama besar digabungkan pada sisi miringnya, dapat membentuk bangun ....", opts: ["Lingkaran", "Persegi atau persegi panjang", "Bola", "Tabung"], ans: 1, exp: "Dua segitiga siku-siku yang digabungkan membentuk segi empat (persegi/persegi panjang)." },
+    { topic: "6. Komposisi Bangun", q: "Untuk membuat gambar mobil-mobilan sederhana, bagian roda dibuat menggunakan bangun datar ....", opts: ["Segitiga", "Persegi", "Lingkaran", "Segi lima"], ans: 2, exp: "Roda mobil berbentuk bulat (lingkaran)." },
+    { topic: "6. Komposisi Bangun", q: "Sebuah persegi dipotong menjadi dua bagian sama besar menurut garis diagonalnya (pojok ke pojok). Hasil potongannya berupa dua bangun ....", opts: ["Lingkaran", "Segitiga", "Persegi kecil", "Segi lima"], ans: 1, exp: "Memotong persegi dari pojok ke pojok menghasilkan 2 buah segitiga." },
+    { topic: "6. Komposisi Bangun", q: "Gambar pohon cemara sederhana biasanya disusun dari susunan beberapa bangun .... yang bertumpuk dan persegi panjang sebagai batang.", opts: ["Lingkaran", "Segitiga", "Segi enam", "Trapesium"], ans: 1, exp: "Daun pohon cemara disusun dari segitiga bertumpuk, dan batangnya persegi panjang." },
+    { topic: "6. Komposisi Bangun", q: "Menyusun beberapa bangun datar menjadi bentuk gambar baru yang menarik disebut ....", opts: ["Pengukuran", "Komposisi bangun", "Garis bilangan", "Penjumlahan"], ans: 1, exp: "Komposisi bangun adalah kegiatan menyusun beberapa bangun datar menjadi bentuk baru." },
+    { topic: "6. Komposisi Bangun", q: "Gambar roket mainan dapat disusun dari bangun segitiga di bagian ujung atas, persegi panjang di badan, dan ... di bagian sayap.", opts: ["Lingkaran", "Segitiga kecil", "Bola", "Kubus"], ans: 1, exp: "Sayap kanan dan kiri roket berbentuk segitiga kecil." },
+    { topic: "6. Komposisi Bangun", q: "Sebuah persegi panjang dipotong tepat di tengah menjadi dua bagian yang sama. Bangun yang terbentuk bisa berupa dua buah ....", opts: ["Lingkaran", "Persegi", "Bola", "Kerucut"], ans: 1, exp: "Persegi panjang yang panjangnya 2 kali lebarnya jika dibelah dua akan menjadi 2 persegi." },
 
-    // 7. KALIMAT AKTIF DAN PASIF (9 Soal)
-    { topic: "7. Kalimat Aktif & Pasif", q: "Perhatikan kalimat berikut!\n\"Ayah menutup pintu.\"\nKalimat tersebut termasuk jenis ....", opts: ["Kalimat pasif", "Kalimat aktif", "Kalimat tanya", "Kalimat larangan"], ans: 1, exp: "Subjek ('Ayah') melakukan tindakan aktif ('menutup'), sehingga disebut kalimat aktif." },
-    { topic: "7. Kalimat Aktif & Pasif", q: "\"Tas itu dibuat dari kulit.\"\nKalimat tersebut merupakan contoh dari ....", opts: ["Kalimat aktif", "Kalimat pasif", "Kalimat perintah", "Kalimat tanya"], ans: 1, exp: "Predikatnya berawalan 'di-' ('dibuat') yang menunjukkan kalimat pasif." },
-    { topic: "7. Kalimat Aktif & Pasif", q: "Ciri kata kerja pada kalimat aktif biasanya diawali dengan imbuhan ....", opts: ["di-", "me-", "ter-", "ke-"], ans: 1, exp: "Kalimat aktif umumnya menggunakan kata kerja berawalan 'me-' (menutup, membaca, menyiram)." },
-    { topic: "7. Kalimat Aktif & Pasif", q: "Ciri kata kerja pada kalimat pasif biasanya diawali dengan imbuhan ....", opts: ["me-", "di-", "ber-", "pe-"], ans: 1, exp: "Kalimat pasif umumnya menggunakan kata kerja berawalan 'di-' (dibuat, ditutup, dimakan)." },
-    { topic: "7. Kalimat Aktif & Pasif", q: "Manakah di bawah ini yang merupakan kalimat aktif?", opts: ["Bola ditendang oleh Budi.", "Budi menendang bola.", "Buku dibaca oleh Siti.", "Kue dimakan oleh adik."], ans: 1, exp: "'Budi menendang bola' menggunakan kata kerja berawalan 'me-' (kalimat aktif)." },
-    { topic: "7. Kalimat Aktif & Pasif", q: "Manakah di bawah ini yang merupakan kalimat pasif?", opts: ["Ibu menyiram bunga.", "Bunga disiram oleh ibu.", "Kakak menulis surat.", "Ayah mencuci mobil."], ans: 1, exp: "'Bunga disiram oleh ibu' menggunakan kata kerja berawalan 'di-' (kalimat pasif)." },
-    { topic: "7. Kalimat Aktif & Pasif", q: "Kalimat aktif \"Siti membaca buku\" jika diubah menjadi kalimat pasif menjadi ....", opts: ["Buku dibaca oleh Siti.", "Siti dibaca oleh buku.", "Buku membaca Siti.", "Membaca buku oleh Siti."], ans: 0, exp: "Objek ('buku') menjadi subjek di depan, dan 'membaca' berubah menjadi 'dibaca'." },
-    { topic: "7. Kalimat Aktif & Pasif", q: "Kalimat pasif \"Pintu ditutup oleh ayah\" jika diubah menjadi kalimat aktif adalah ....", opts: ["Ayah ditutup pintu.", "Ayah menutup pintu.", "Pintu menutup ayah.", "Menutup pintu ayah."], ans: 1, exp: "Bentuk aktifnya adalah 'Ayah menutup pintu'." },
-    { topic: "7. Kalimat Aktif & Pasif", q: "\"Sepatu itu ... dari kain kanvas.\"\nKata kerja pasif yang tepat untuk melengkapi kalimat tersebut adalah ....", opts: ["membuat", "dibuat", "pembuat", "buatan"], ans: 1, exp: "'dibuat' adalah kata kerja pasif yang tepat." },
+    // 7. POLA (11 Soal)
+    { topic: "7. Pola", q: "Perhatikan pola bentuk berikut!\n🔵 — 🔺 — 🔵 — 🔺 — 🔵 — [ ... ]\nBentuk selanjutnya untuk melanjutkan pola tersebut adalah ....", opts: ["🔵 (Lingkaran)", "🔺 (Segitiga)", "🟩 (Persegi)", "⭐ (Bintang)"], ans: 1, exp: "Polanya bergantian: Lingkaran, Segitiga, Lingkaran, Segitiga, Lingkaran, maka selanjutnya Segitiga (🔺)." },
+    { topic: "7. Pola", q: "Perhatikan pola gambar berikut!\n🍎 — 🍌 — 🍌 — 🍎 — 🍌 — 🍌 — 🍎 — [ ... ]\nGambar selanjutnya adalah ....", opts: ["🍎 (Apel)", "🍌 (Pisang)", "🍇 (Anggur)", "🍊 (Jeruk)"], ans: 1, exp: "Polanya adalah 1 Apel, 2 Pisang. Setelah 1 Apel muncul 🍌 (Pisang)." },
+    { topic: "7. Pola", q: "Perhatikan pola warna berikut!\nMerah — Kuning — Hijau — Merah — Kuning — [ ... ]\nWarna berikutnya adalah ....", opts: ["Merah", "Kuning", "Hijau", "Biru"], ans: 2, exp: "Polanya berulang setiap 3 warna: Merah, Kuning, Hijau." },
+    { topic: "7. Pola", q: "Perhatikan pola bilangan berikut!\n2 — 4 — 6 — 8 — [ ... ]\nBilangan selanjutnya adalah ....", opts: ["9", "10", "11", "12"], ans: 1, exp: "Pola bilangan loncat 2 (+2): 2, 4, 6, 8, 10." },
+    { topic: "7. Pola", q: "Perhatikan pola bentuk berikut!\n🟩 — 🟩 — 🔺 — 🟩 — 🟩 — [ ... ]\nBentuk yang tepat untuk mengisi titik-titik adalah ....", opts: ["🟩 (Persegi)", "🔺 (Segitiga)", "🔵 (Lingkaran)", "⭐ (Bintang)"], ans: 1, exp: "Polanya: 2 Persegi lalu 1 Segitiga. Jadi setelah 2 Persegi adalah Segitiga (🔺)." },
+    { topic: "7. Pola", q: "Perhatikan pola ukuran berikut!\nBesar — Kecil — Besar — Kecil — [ ... ]\nKata selanjutnya adalah ....", opts: ["Kecil", "Besar", "Sedang", "Panjang"], ans: 1, exp: "Polanya selang-seling: Besar, Kecil, Besar, Kecil, Besar." },
+    { topic: "7. Pola", q: "Perhatikan pola gambar berikut!\n⭐ — 🌙 — ⭐ — 🌙 — [ ... ] — 🌙\nGambar yang hilang di tengah adalah ....", opts: ["🌙 (Bulan)", "⭐ (Bintang)", "☀️ (Matahari)", "☁️ (Awan)"], ans: 1, exp: "Polanya selang-seling Bintang dan Bulan, sehingga yang hilang adalah ⭐ (Bintang)." },
+    { topic: "7. Pola", q: "Perhatikan pola bilangan berikut!\n10 — 20 — 30 — [ ... ] — 50\nBilangan yang tepat adalah ....", opts: ["35", "40", "45", "60"], ans: 1, exp: "Pola loncat 10: 10, 20, 30, 40, 50." },
+    { topic: "7. Pola", q: "Perhatikan pola bentuk:\n🔺 — 🔵 — 🟩 — 🔺 — 🔵 — [ ... ]\nBentuk ke-6 adalah ....", opts: ["🔺 (Segitiga)", "🔵 (Lingkaran)", "🟩 (Persegi)", "⭐ (Bintang)"], ans: 2, exp: "Urutan polanya: Segitiga, Lingkaran, Persegi. Maka setelah Lingkaran adalah Persegi (🟩)." },
+    { topic: "7. Pola", q: "Perhatikan pola arah panah berikut!\n⬆️ — ➡️ — ⬇️ — ⬅️ — ⬆️ — [ ... ]\nArah panah berikutnya adalah ....", opts: ["⬆️", "➡️", "⬇️", "⬅️"], ans: 1, exp: "Polanya berputar searah jarum jam: Atas, Kanan, Bawah, Kiri, Atas, lalu Kanan (➡️)." },
+    { topic: "7. Pola", q: "Susunan gambar atau bentuk yang berulang secara teratur disebut ....", opts: ["Pola", "Satuan", "Puluhan", "Selisih"], ans: 0, exp: "Pola adalah susunan bentuk, warna, atau bilangan yang teratur." },
 
-    // 8. FAKTA DAN OPINI (9 Soal)
-    { topic: "8. Fakta dan Opini", q: "Sesuatu yang benar-benar terjadi dan dapat dibuktikan kebenarannya disebut ....", opts: ["Opini", "Fakta", "Khayalan", "Dongeng"], ans: 1, exp: "Fakta adalah kenyataan yang dapat dibuktikan kebenarannya." },
-    { topic: "8. Fakta dan Opini", q: "Kalimat yang berisi pendapat, pikiran, atau perasaan seseorang disebut ....", opts: ["Fakta", "Opini", "Berita", "Aturan"], ans: 1, exp: "Opini adalah pendapat atau perasaan seseorang yang bisa berbeda pada tiap orang." },
-    { topic: "8. Fakta dan Opini", q: "Manakah kalimat berikut yang merupakan FAKTA?", opts: ["Menurutku, bakso adalah makanan paling enak.", "Matahari terbit dari sebelah timur.", "Baju berwarna merah itu sangat bagus.", "Matematika adalah pelajaran yang mudah."], ans: 1, exp: "Matahari terbit dari timur adalah kenyataan alam yang pasti dan dapat dibuktikan (fakta)." },
-    { topic: "8. Fakta dan Opini", q: "Manakah kalimat berikut yang merupakan OPINI?", opts: ["Indonesia memiliki dua musim, yaitu hujan dan kemarau.", "Satu minggu terdiri atas tujuh hari.", "Menurut saya, pemandangan di pantai sangat indah.", "Kucing memiliki empat kaki."], ans: 2, exp: "Kata 'Menurut saya' dan 'sangat indah' menunjukkan pendapat pribadi (opini)." },
-    { topic: "8. Fakta dan Opini", q: "\"Di dalam ruang kelas terdapat 20 meja dan 20 kursi.\"\nKalimat tersebut termasuk ....", opts: ["Opini", "Fakta", "Larangan", "Ajakan"], ans: 1, exp: "Jumlah meja dan kursi bisa dihitung dan dibuktikan langsung, sehingga merupakan fakta." },
-    { topic: "8. Fakta dan Opini", q: "\"Menurutku, jus jeruk lebih segar daripada jus alpukat.\"\nKalimat tersebut termasuk opini karena ....", opts: ["Sudah pasti benar untuk semua orang", "Merupakan pendapat atau selera pribadi", "Bisa dihitung jumlahnya", "Terjadi di sekolah"], ans: 1, exp: "Rasa enak atau segar adalah pendapat pribadi (opini)." },
-    { topic: "8. Fakta dan Opini", q: "Perhatikan kalimat berikut!\n1) Papan tulis di kelas berwarna putih.\n2) Ruang kelas ini terasa sangat nyaman.\nKalimat fakta ditunjukkan oleh nomor ....", opts: ["1 saja", "2 saja", "1 dan 2", "Tidak ada"], ans: 0, exp: "Nomor 1 adalah fakta (warna papan tulis bisa dilihat langsung), sedangkan nomor 2 adalah opini." },
-    { topic: "8. Fakta dan Opini", q: "Kata yang sering menjadi ciri kalimat opini adalah ....", opts: ["Menurutku", "Tanggal", "Jumlah", "Terjadi pada"], ans: 0, exp: "Kata 'menurutku' atau 'menurut saya' menandai sebuah pendapat (opini)." },
-    { topic: "8. Fakta dan Opini", q: "Contoh kalimat fakta tentang suasana kelas adalah ....", opts: ["Kelas 2 sangat menyenangkan.", "Bu Guru sedang menulis di papan tulis.", "Pelajaran hari ini sangat seru.", "Menurutku kelas kita paling bersih."], ans: 1, exp: "'Bu Guru sedang menulis di papan tulis' adalah kejadian nyata yang terlihat (fakta)." },
-
-    // 9. RAMBU DAN TEMPAT UMUM (9 Soal)
-    { topic: "9. Rambu & Tempat Umum", q: "Garis-garis putih melintang di jalan raya yang digunakan pejalan kaki untuk menyeberang jalan disebut ....", opts: ["Trotoar", "Zebra crossing", "Halte", "Jembatan"], ans: 1, exp: "Zebra crossing adalah tempat penyeberangan pejalan kaki di jalan raya." },
-    { topic: "9. Rambu & Tempat Umum", q: "Rambu lalu lintas yang berbentuk segitiga dengan warna dasar kuning adalah tanda ....", opts: ["Larangan", "Perintah", "Peringatan", "Petunjuk arah"], ans: 2, exp: "Rambu segitiga berwarna kuning berfungsi sebagai tanda peringatan agar pengguna jalan berhati-hati." },
-    { topic: "9. Rambu & Tempat Umum", q: "Jika melihat papan tanda peringatan 'Lantai Licin' (gambar orang terpeleset) di pusat perbelanjaan, kita harus ....", opts: ["Berlari dengan cepat", "Berjalan dengan hati-hati agar tidak terpeleset", "Bermain air di lantai", "Melompat-lompat"], ans: 1, exp: "Tanda lantai licin mengingatkan kita agar berjalan pelan dan berhati-hati." },
-    { topic: "9. Rambu & Tempat Umum", q: "Tempat umum untuk naik dan turun penumpang pesawat terbang adalah ....", opts: ["Stasiun", "Terminal", "Bandara", "Pelabuhan"], ans: 2, exp: "Pesawat terbang berangkat dan mendarat di bandara (bandar udara)." },
-    { topic: "9. Rambu & Tempat Umum", q: "Lampu lalu lintas berwarna merah memiliki arti kendaraan harus ....", opts: ["Berjalan terus", "Berhenti", "Bersiap-siap", "Melaju kencang"], ans: 1, exp: "Lampu merah artinya berhenti." },
-    { topic: "9. Rambu & Tempat Umum", q: "Lampu lalu lintas berwarna hijau memiliki arti kendaraan boleh ....", opts: ["Berhenti", "Berjalan", "Parkir", "Putar balik saja"], ans: 1, exp: "Lampu hijau artinya berjalan." },
-    { topic: "9. Rambu & Tempat Umum", q: "Rambu berbentuk lingkaran merah dengan gambar sepeda dicoret artinya ....", opts: ["Tempat parkir sepeda", "Dilarang bersepeda", "Jalur khusus sepeda", "Toko sepeda"], ans: 1, exp: "Rambu lingkaran merah dengan garis miring berarti larangan." },
-    { topic: "9. Rambu & Tempat Umum", q: "Tempat umum pemberhentian kereta api disebut ....", opts: ["Bandara", "Stasiun", "Pelabuhan", "Halte"], ans: 1, exp: "Kereta api berhenti untuk menaikkan/menurunkan penumpang di stasiun." },
-    { topic: "9. Rambu & Tempat Umum", q: "Saat ingin menyeberang jalan raya yang ramai, sebaiknya kita menyeberang melalui ....", opts: ["Tengah jalan sembarangan", "Zebra crossing atau jembatan penyeberangan", "Belakang mobil yang parkir", "Tikungan jalan"], ans: 1, exp: "Menyeberang di zebra crossing lebih aman bagi pejalan kaki." },
-
-    // 10. KELUARGA (9 Soal)
-    { topic: "10. Keluarga", q: "Anak pertama dalam sebuah keluarga disebut anak ....", opts: ["Bungsu", "Sulung", "Tengah", "Tunggal"], ans: 1, exp: "Anak pertama (paling tua) disebut anak sulung." },
-    { topic: "10. Keluarga", q: "Saudara laki-laki dari ayah atau ibu kita dipanggil dengan sebutan ....", opts: ["Kakek", "Om / Paman", "Tante / Bibi", "Sepupu"], ans: 1, exp: "Adik atau saudara laki-laki dari ayah/ibu dipanggil Om atau Paman." },
-    { topic: "10. Keluarga", q: "Anak paling kecil atau terakhir dalam sebuah keluarga disebut anak ....", opts: ["Sulung", "Bungsu", "Kembar", "Pertama"], ans: 1, exp: "Anak terakhir dalam keluarga disebut anak bungsu." },
-    { topic: "10. Keluarga", q: "Keluarga inti terdiri atas ....", opts: ["Ayah, ibu, dan anak", "Kakek, nenek, dan paman", "Om, tante, dan sepupu", "Tetangga dan teman"], ans: 0, exp: "Keluarga inti terdiri dari ayah, ibu, dan anak." },
-    { topic: "10. Keluarga", q: "Ayah dari ayah atau ibu kita disebut ....", opts: ["Om", "Kakek", "Kakak", "Sepupu"], ans: 1, exp: "Orang tua laki-laki dari ayah atau ibu dipanggil kakek." },
-    { topic: "10. Keluarga", q: "Saudara perempuan dari ayah atau ibu kita dipanggil ....", opts: ["Nenek", "Tante / Bibi", "Kakak", "Adik"], ans: 1, exp: "Saudara perempuan dari orang tua dipanggil tante atau bibi." },
-    { topic: "10. Keluarga", q: "Budi memiliki dua orang adik. Budi adalah anak pertama, sehingga Budi disebut anak ....", opts: ["Bungsu", "Sulung", "Tengah", "Saudara"], ans: 1, exp: "Karena lahir pertama, Budi adalah anak sulung." },
-    { topic: "10. Keluarga", q: "Anak dari Om dan Tante adalah .... kita.", opts: ["Adik kandung", "Sepupu", "Keponakan", "Kakek"], ans: 1, exp: "Anak dari paman/om atau bibi/tante disebut sepupu." },
-    { topic: "10. Keluarga", q: "Terhadap anggota keluarga di rumah, kita harus saling ....", opts: ["Bertengkar", "Menyayangi dan menghormati", "Mengejek", "Bermusuhan"], ans: 1, exp: "Sesama anggota keluarga harus hidup rukun, saling menyayangi, dan menghormati." },
-
-    // 11. KESEHATAN MATA (9 Soal)
-    { topic: "11. Kesehatan Mata", q: "Agar mata tetap sehat, kita harus mengistirahatkan mata dari layar gawai (HP/tablet) secara ....", opts: ["Terus-menerus tanpa berhenti", "Berkala / teratur", "Setahun sekali", "Sambil tidur tengkurap"], ans: 1, exp: "Mata perlu diistirahatkan secara berkala saat menatap layar gawai." },
-    { topic: "11. Kesehatan Mata", q: "Membaca buku sebaiknya dilakukan di tempat yang ....", opts: ["Gelap gulita", "Terang dengan pencahayaan cukup", "Sangat redup", "Di bawah selimut"], ans: 1, exp: "Membaca di tempat terang menjaga mata agar tidak cepat lelah atau rusak." },
-    { topic: "11. Kesehatan Mata", q: "Jarak yang baik antara mata dan buku saat membaca adalah sekitar ....", opts: ["5 cm", "30 cm", "1 meter", "Menempel di mata"], ans: 1, exp: "Jarak aman membaca buku adalah sekitar 30 cm." },
-    { topic: "11. Kesehatan Mata", q: "Kebiasaan berikut yang dapat merusak kesehatan mata adalah ....", opts: ["Makan wortel dan sayuran", "Menonton televisi terlalu dekat", "Membaca sambil duduk tegak", "Mengistirahatkan mata setelah belajar"], ans: 1, exp: "Menonton TV terlalu dekat membuat mata cepat lelah dan terganggu." },
-    { topic: "11. Kesehatan Mata", q: "Sayuran berwarna oranye yang mengandung vitamin A dan sangat baik untuk kesehatan mata adalah ....", opts: ["Kangkung", "Wortel", "Kubis", "Terong"], ans: 1, exp: "Wortel kaya akan vitamin A untuk menjaga kesehatan mata." },
-    { topic: "11. Kesehatan Mata", q: "Posisi tubuh yang benar saat membaca buku agar mata tetap sehat adalah ....", opts: ["Sambil tiduran telentang", "Duduk tegak di kursi", "Sambil berjalan kaki", "Sambil tengkurap di kasur"], ans: 1, exp: "Membaca sambil duduk tegak menjaga jarak pandang mata tetap stabil." },
-    { topic: "11. Kesehatan Mata", q: "Jika mata terasa gatal atau kelilipan debu, sebaiknya kita tidak mengucek mata dengan tangan kotor, melainkan ....", opts: ["Menggosoknya keras-keras", "Membasuhnya dengan air bersih atau obat tetes mata", "Menutup mata seharian", "Menatap layar HP lebih dekat"], ans: 1, exp: "Mengucek mata dengan tangan kotor dapat menyebabkan iritasi atau infeksi." },
-    { topic: "11. Kesehatan Mata", q: "Menatap layar gawai terlalu lama tanpa istirahat dapat membuat mata menjadi ....", opts: ["Lebih tajam", "Lelah, perih, dan berair", "Semakin kuat", "Tidak butuh tidur"], ans: 1, exp: "Menatap layar gawai terus-menerus membuat otot mata lelah dan perih." },
-    { topic: "11. Kesehatan Mata", q: "Salah satu cara menjaga kesehatan mata saat belajar di rumah adalah ....", opts: ["Mematikan semua lampu kamar", "Mengatur cahaya lampu belajar agar cukup terang", "Membaca buku dengan huruf sangat kecil di tempat gelap", "Bermain game HP sampai larut malam"], ans: 1, exp: "Pencahayaan yang cukup saat belajar melindungi kesehatan mata." }
+    // 8. POSISI BENDA (11 Soal)
+    { topic: "8. Posisi Benda", q: "Kucing bersembunyi di bawah meja, sedangkan buku diletakkan di ... meja.", opts: ["Bawah", "Atas", "Dalam", "Belakang"], ans: 1, exp: "Lawan posisi dari di bawah meja adalah di atas meja." },
+    { topic: "8. Posisi Benda", q: "Saat kita berdiri menghadap ke papan tulis, posisi papan tulis berada di ... kita.", opts: ["Belakang", "Depan", "Bawah", "Samping"], ans: 1, exp: "Benda yang kita hadapi berada di depan kita." },
+    { topic: "8. Posisi Benda", q: "Tangan yang biasa digunakan untuk menulis dan bersalaman adalah tangan ....", opts: ["Kiri", "Kanan", "Atas", "Bawah"], ans: 1, exp: "Tangan kanan adalah tangan yang umum digunakan untuk bersalaman dan menulis." },
+    { topic: "8. Posisi Benda", q: "Siti duduk di sebelah kanan Budi. Artinya, Budi duduk di sebelah ... Siti.", opts: ["Depan", "Kiri", "Belakang", "Atas"], ans: 1, exp: "Jika Siti di kanan Budi, maka posisi Budi berada di sebelah kiri Siti." },
+    { topic: "8. Posisi Benda", q: "Bola menggelinding masuk ke kolong kursi. Posisi bola berada di ... kursi.", opts: ["Atas", "Bawah", "Depan", "Samping"], ans: 1, exp: "Kolong kursi adalah bagian bawah kursi." },
+    { topic: "8. Posisi Benda", q: "Lampu gantung terpasang di ... ruang kelas.", opts: ["Bawah", "Atas", "Samping", "Belakang"], ans: 1, exp: "Lampu gantung berada di langit-langit (bagian atas ruangan)." },
+    { topic: "8. Posisi Benda", q: "Edo berbaris tepat di belakang Rani. Artinya, Rani berdiri di ... Edo.", opts: ["Belakang", "Depan", "Samping kiri", "Bawah"], ans: 1, exp: "Karena Edo di belakang Rani, maka Rani berada di depan Edo." },
+    { topic: "8. Posisi Benda", q: "Sepatu dan kaus kaki dipakai di bagian ... tubuh kita.", opts: ["Atas", "Bawah", "Belakang", "Tengah"], ans: 1, exp: "Kaki terletak di bagian bawah tubuh manusia." },
+    { topic: "8. Posisi Benda", q: "Perhatikan susunan benda di meja dari kiri ke kanan:\n[ Pensil ] — [ Buku ] — [ Penghapus ]\nBenda yang berada di sebelah KANAN buku adalah ....", opts: ["Pensil", "Penghapus", "Meja", "Buku"], ans: 1, exp: "Dari kiri ke kanan: Pensil (kiri), Buku (tengah), Penghapus (kanan)." },
+    { topic: "8. Posisi Benda", q: "Berdasarkan susunan [ Pensil ] — [ Buku ] — [ Penghapus ], benda yang berada di sebelah KIRI buku adalah ....", opts: ["Penghapus", "Pensil", "Tas", "Penggaris"], ans: 1, exp: "Di sebelah kiri buku adalah pensil." },
+    { topic: "8. Posisi Benda", q: "Tas sekolah diletakkan di dalam lemari. Kata yang menunjukkan posisi tas adalah ....", opts: ["Di luar", "Di dalam", "Di atas", "Di depan"], ans: 1, exp: "Posisi tas berada di dalam lemari." }
 ];
 
 let currentQuestions = [];
 let currentIndex = 0;
 let userAnswers = [];
 let studentName = "";
+const TOTAL_PER_SESSION = 30;
 
 function shuffleArray(array) {
     const arr = [...array];
@@ -617,9 +612,9 @@ function startQuiz() {
 }
 
 function initSession() {
-    currentQuestions = shuffleArray(questionBank).slice(0, 20);
+    currentQuestions = shuffleArray(questionBank).slice(0, TOTAL_PER_SESSION);
     currentIndex = 0;
-    userAnswers = new Array(20).fill(null);
+    userAnswers = new Array(TOTAL_PER_SESSION).fill(null);
 
     document.getElementById("startScreen").style.display = "none";
     document.getElementById("resultScreen").style.display = "none";
@@ -668,7 +663,7 @@ function renderQuestion() {
         feedbackBox.className = `feedback-box ${isCorrect ? "correct" : "wrong"}`;
         feedbackBox.innerHTML = `
             <strong>${isCorrect ? "🌟 Hebat! Jawabanmu Benar!" : `❌ Kurang Tepat! Jawaban benar: ${letters[qData.ans]}. ${qData.opts[qData.ans]}`}</strong><br>
-            <span style="display:inline-block; margin-top:4px;">💡 <em>Penjelasan:</em> ${qData.exp}</span>
+            <span style="display:inline-block; margin-top:4px;">💡 <em>Cara/Penjelasan:</em> ${qData.exp}</span>
         `;
     } else {
         feedbackBox.className = "feedback-box";
@@ -721,7 +716,7 @@ function showResults() {
     document.getElementById("wrongCount").innerText = wrong;
 
     let msg = "";
-    if (score >= 90) msg = "Luar biasa! Kamu pintar sekali dan siap SAS!";
+    if (score >= 90) msg = "Luar biasa! Kamu pintar sekali berhitung dan siap SAS!";
     else if (score >= 75) msg = "Bagus sekali! Terus berlatih agar nilaimu 100!";
     else msg = "Tetap semangat belajar ya! Yuk coba kerjakan lagi!";
 
@@ -738,7 +733,7 @@ function shareWhatsApp() {
         if (userAnswers[idx] === q.ans) correct++;
     });
     const score = Math.round((correct / currentQuestions.length) * 100);
-    const text = `Halo! Saya *${studentName}* (Kelas 2) sudah selesai mengerjakan Latihan SAS Bahasa Indonesia (20 Soal Acak).\n\n📊 *Hasil Latihan:*\n• Nilai: *${score}*\n• Benar: ${correct} soal\n• Salah: ${20 - correct} soal`;
+    const text = `Halo! Saya *${studentName}* (Kelas 2) sudah selesai mengerjakan Latihan SAS Matematika (${TOTAL_PER_SESSION} Soal Acak).\n\n📊 *Hasil Latihan:*\n• Nilai: *${score}*\n• Benar: ${correct} soal\n• Salah: ${TOTAL_PER_SESSION - correct} soal`;
     const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
     window.open(url, "_blank");
 }
