@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Latihan SAS Matematika Kelas 2 - SDN Jatipadang 01</title>
+    <title>Latihan SAS Seni Musik Kelas 2 - SDN Jatipadang 01</title>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #e11d48;
-            --primary-hover: #be123c;
-            --accent: #f59e0b;
-            --bg-gradient: linear-gradient(135deg, #ffe4e6 0%, #fef3c7 100%);
+            --primary: #7c3aed;
+            --primary-hover: #6d28d9;
+            --accent: #ec4899;
+            --bg-gradient: linear-gradient(135deg, #ede9fe 0%, #fce7f3 100%);
             --card-bg: #ffffff;
             --text-dark: #1e293b;
             --text-muted: #64748b;
@@ -50,7 +50,7 @@
         }
 
         .header {
-            background: linear-gradient(135deg, #e11d48 0%, #f97316 100%);
+            background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
             color: white;
             padding: 24px 20px;
             text-align: center;
@@ -84,14 +84,14 @@
 
         .badge-info {
             display: inline-block;
-            background: #ffe4e6;
-            color: #be123c;
+            background: #f3e8ff;
+            color: #6b21a8;
             font-weight: 800;
             font-size: 0.88rem;
             padding: 6px 16px;
             border-radius: 99px;
             margin-bottom: 16px;
-            border: 2px solid #fecdd3;
+            border: 2px solid #e9d5ff;
         }
 
         .input-group {
@@ -136,7 +136,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            box-shadow: 0 4px 0 #9f1239;
+            box-shadow: 0 4px 0 #5b21b6;
         }
 
         .btn:hover:not(:disabled) {
@@ -191,8 +191,8 @@
         }
 
         .topic-tag {
-            background: #fef3c7;
-            color: #b45309;
+            background: #fce7f3;
+            color: #be185d;
             padding: 5px 12px;
             border-radius: 10px;
             font-size: 0.85rem;
@@ -210,7 +210,7 @@
 
         .progress-bar {
             height: 100%;
-            background: linear-gradient(90deg, #e11d48, #f97316);
+            background: linear-gradient(90deg, #7c3aed, #ec4899);
             width: 3.33%;
             transition: width 0.3s ease;
         }
@@ -247,7 +247,7 @@
 
         .option-btn:hover:not(:disabled) {
             border-color: var(--primary);
-            background: #fff1f2;
+            background: #f5f3ff;
         }
 
         .option-letter {
@@ -329,7 +329,7 @@
             width: 145px;
             height: 145px;
             border-radius: 50%;
-            background: #fff1f2;
+            background: #f5f3ff;
             border: 8px solid var(--primary);
             display: flex;
             flex-direction: column;
@@ -392,16 +392,16 @@
 
 <div class="container">
     <div class="header">
-        <h1>🔢 Latihan SAS Ganjil Matematika</h1>
+        <h1>🎵 Latihan SAS Ganjil Seni Musik</h1>
         <p>Kelas 2 • SDN Jatipadang 01 (2026/2027)</p>
     </div>
 
     <!-- START SCREEN -->
     <div class="content start-screen" id="startScreen">
-        <span class="badge-info">🌟 Bank 100 Soal • Acak 30 Soal / Sesi</span>
-        <h2 style="margin-bottom: 10px; font-size: 1.35rem; font-weight: 900;">Ayo Belajar dan Berlatih!</h2>
+        <span class="badge-info">🎶 Bank 100 Soal • Acak 30 Soal / Sesi</span>
+        <h2 style="margin-bottom: 10px; font-size: 1.35rem; font-weight: 900;">Siap Bermain Musik & Belajar?</h2>
         <p style="color: var(--text-muted); font-size: 0.98rem; line-height: 1.5; font-weight: 600;">
-            Latihan sesuai 8 materi kisi-kisi: Bilangan, Garis Bilangan, Operasi Hitung, Bangun Datar, Bangun Ruang, Komposisi Bangun, Pola, dan Posisi Benda.
+            Latihan sesuai 6 materi kisi-kisi: Jenis Alat Musik, Mengenal Nada, Sumber Bunyi, Irama & Simbol, Cara Memainkan Alat Musik, serta Asal Daerah/Negara & Lagu.
         </p>
 
         <div class="input-group">
@@ -468,121 +468,117 @@
 
 <script>
 const questionBank = [
-    // 1. BILANGAN (15 Soal)
-    { topic: "1. Bilangan", q: "Lambang bilangan dari 'tujuh puluh empat' adalah ....", opts: ["47", "74", "704", "740"], ans: 1, exp: "Tujuh puluh (70) + empat (4) ditulis 74." },
-    { topic: "1. Bilangan", q: "Nama bilangan dari 89 adalah ....", opts: ["Delapan puluh enam", "Delapan puluh sembilan", "Sembilan puluh delapan", "Delapan sembilan"], ans: 1, exp: "8 menempati puluhan (delapan puluh) dan 9 menempati satuan (sembilan)." },
-    { topic: "1. Bilangan", q: "Pada bilangan 65, angka 6 menempati nilai tempat ....", opts: ["Satuan", "Puluhan", "Ratusan", "Ribuan"], ans: 1, exp: "Angka di sebelah kiri pada bilangan dua angka menempati nilai tempat puluhan." },
-    { topic: "1. Bilangan", q: "Pada bilangan 93, angka yang menempati nilai tempat satuan adalah ....", opts: ["9", "3", "90", "30"], ans: 1, exp: "Angka paling kanan pada bilangan 93 adalah 3 (satuan)." },
-    { topic: "1. Bilangan", q: "Bilangan yang terdiri dari 5 puluhan dan 8 satuan adalah ....", opts: ["85", "58", "508", "580"], ans: 1, exp: "5 puluhan = 50, ditambah 8 satuan = 58." },
-    { topic: "1. Bilangan", q: "Di keranjang ada 3 ikat pensil (1 ikat berisi 10 pensil) dan 6 pensil satuan. Banyak pensil seluruhnya adalah ....", opts: ["36", "63", "16", "30"], ans: 0, exp: "3 ikat puluhan (30) + 6 satuan = 36 pensil." },
-    { topic: "1. Bilangan", q: "Urutan bilangan berikut dari yang TERKECIL adalah ....\n45, 32, 51, 29", opts: ["29, 32, 45, 51", "51, 45, 32, 29", "32, 29, 45, 51", "29, 45, 32, 51"], ans: 0, exp: "Lihat puluhannya: 29 paling kecil, diikuti 32, 45, dan 51." },
-    { topic: "1. Bilangan", q: "Urutan bilangan berikut dari yang TERKECIL adalah ....\n78, 72, 79, 75", opts: ["72, 75, 78, 79", "79, 78, 75, 72", "72, 78, 75, 79", "75, 72, 78, 79"], ans: 0, exp: "Karena puluhannya sama (7), urutkan dari satuan terkecil: 2, 5, 8, 9." },
-    { topic: "1. Bilangan", q: "Bilangan yang lebih besar dari 64 tetapi lebih kecil dari 67 adalah ....", opts: ["63", "65", "68", "70"], ans: 1, exp: "Di antara 64 dan 67 terdapat bilangan 65 dan 66." },
-    { topic: "1. Bilangan", q: "Ibu membeli 2 kantong jeruk. Setiap kantong berisi 10 jeruk. Di meja masih ada 4 jeruk. Jumlah seluruh jeruk ibu adalah ....", opts: ["14", "24", "42", "20"], ans: 1, exp: "2 kantong (20) + 4 jeruk = 24 jeruk." },
-    { topic: "1. Bilangan", q: "Nilai angka 4 pada bilangan 47 adalah ....", opts: ["4", "40", "7", "70"], ans: 1, exp: "Angka 4 berada di tempat puluhan sehingga nilainya 40." },
-    { topic: "1. Bilangan", q: "Lambang bilangan 'seratus' adalah ....", opts: ["10", "100", "1000", "010"], ans: 1, exp: "Seratus ditulis dengan angka 1 diikuti dua nol: 100." },
-    { topic: "1. Bilangan", q: "40 + 7 = ....", opts: ["47", "74", "407", "11"], ans: 0, exp: "4 puluhan ditambah 7 satuan sama dengan 47." },
-    { topic: "1. Bilangan", q: "Perhatikan kumpulan apel berikut:\n🍎🍎🍎🍎🍎\n🍎🍎🍎🍎🍎\n🍎🍎🍎\nBanyak apel di atas adalah ....", opts: ["12", "13", "14", "15"], ans: 1, exp: "Baris pertama 5 + baris kedua 5 + baris ketiga 3 = 13 apel." },
-    { topic: "1. Bilangan", q: "Bilangan yang tepat sebelum 50 adalah ....", opts: ["48", "49", "51", "52"], ans: 1, exp: "Satu bilangan sebelum 50 adalah 49." },
+    // 1. JENIS ALAT MUSIK (MELODIS & RITMIS) - 18 Soal
+    { topic: "1. Jenis Alat Musik", q: "Alat musik yang dapat menghasilkan nada (do, re, mi, fa, sol, la, si) disebut alat musik ....", opts: ["Ritmis", "Melodis", "Alam", "Tradisional"], ans: 1, exp: "Alat musik melodis adalah alat musik yang memiliki nada atau melodi." },
+    { topic: "1. Jenis Alat Musik", q: "Alat musik yang tidak menghasilkan nada dan berfungsi mengatur irama lagu disebut alat musik ....", opts: ["Melodis", "Ritmis", "Tiup", "Gesek"], ans: 1, exp: "Alat musik ritmis tidak memiliki nada, fungsinya mengatur tempo/irama." },
+    { topic: "1. Jenis Alat Musik", q: "Manakah di bawah ini yang merupakan contoh alat musik MELODIS?", opts: ["Gendang", "Pianika", "Rebana", "Triangel"], ans: 1, exp: "Pianika memiliki tuts nada (do-re-mi) sehingga termasuk alat musik melodis." },
+    { topic: "1. Jenis Alat Musik", q: "Manakah di bawah ini yang merupakan contoh alat musik RITMIS?", opts: ["Gitar", "Piano", "Gendang", "Biola"], ans: 2, exp: "Gendang tidak memiliki nada (do-re-mi), sehingga termasuk alat musik ritmis." },
+    { topic: "1. Jenis Alat Musik", q: "Kelompok alat musik berikut yang semuanya merupakan alat musik MELODIS adalah ....", opts: ["Pianika, gitar, recorder", "Gendang, marakas, tamborin", "Triangel, tifa, kastanyet", "Drum, rebana, gong"], ans: 0, exp: "Pianika, gitar, dan recorder semuanya dapat memainkan nada lagu." },
+    { topic: "1. Jenis Alat Musik", q: "Kelompok alat musik berikut yang semuanya merupakan alat musik RITMIS adalah ....", opts: ["Biola, angklung, piano", "Marakas, rebana, tamborin", "Sasando, gitar, pianika", "Seruling, biola, harpa"], ans: 1, exp: "Marakas, rebana, dan tamborin adalah alat musik ritmis (tak bernada)." },
+    { topic: "1. Jenis Alat Musik", q: "Piano dan pianika memiliki tuts berwarna putih dan hitam untuk membunyikan nada. Keduanya termasuk alat musik ....", opts: ["Ritmis", "Melodis", "Alam", "Buatan"], ans: 1, exp: "Karena menghasilkan tangga nada, piano dan pianika adalah alat musik melodis." },
+    { topic: "1. Jenis Alat Musik", q: "Alat musik angklung dan sasando dapat menghasilkan nada yang indah sehingga termasuk alat musik ....", opts: ["Ritmis", "Melodis", "Ketukan", "Tepukan"], ans: 1, exp: "Angklung dan sasando menghasilkan nada (melodis)." },
+    { topic: "1. Jenis Alat Musik", q: "Kastanyet, triangel, dan tifa termasuk jenis alat musik ....", opts: ["Melodis", "Ritmis", "Tiup", "Petik"], ans: 1, exp: "Kastanyet, triangel, dan tifa tidak memiliki tangga nada (ritmis)." },
+    { topic: "1. Jenis Alat Musik", q: "Perbedaan utama antara alat musik melodis dan alat musik ritmis adalah ....", opts: ["Alat musik melodis menghasilkan nada, sedangkan ritmis tidak menghasilkan nada", "Alat musik melodis dipukul, sedangkan ritmis ditiup", "Alat musik melodis dari kayu, sedangkan ritmis dari besi", "Alat musik melodis berukuran besar, sedangkan ritmis kecil"], ans: 0, exp: "Melodis = bernada; Ritmis = tidak bernada." },
+    { topic: "1. Jenis Alat Musik", q: "Recorder (seruling rekorder) dapat memainkan lagu dengan nada do-re-mi sehingga termasuk alat musik ....", opts: ["Ritmis", "Melodis", "Pukul", "Goyang"], ans: 1, exp: "Recorder adalah alat musik tiup melodis." },
+    { topic: "1. Jenis Alat Musik", q: "Drum dan simbal yang dimainkan dalam band termasuk alat musik ....", opts: ["Melodis", "Ritmis", "Gesek", "Petik"], ans: 1, exp: "Drum dan simbal menghasilkan bunyi ketukan irama (ritmis)." },
+    { topic: "1. Jenis Alat Musik", q: "Alat musik biola termasuk alat musik .... karena dapat memainkan melodi lagu.", opts: ["Ritmis", "Melodis", "Tepuk", "Alam"], ans: 1, exp: "Biola dapat membunyikan berbagai nada sehingga termasuk melodis." },
+    { topic: "1. Jenis Alat Musik", q: "Rebana yang dimainkan dengan cara dipukul termasuk alat musik ....", opts: ["Melodis", "Ritmis", "Tiup", "Gesek"], ans: 1, exp: "Rebana menghasilkan irama ketukan tanpa nada (ritmis)." },
+    { topic: "1. Jenis Alat Musik", q: "Alat musik berikut yang BUKAN termasuk alat musik ritmis adalah ....", opts: ["Tamborin", "Marakas", "Gitar", "Gendang"], ans: 2, exp: "Gitar memiliki senar bernada sehingga termasuk alat musik melodis." },
+    { topic: "1. Jenis Alat Musik", q: "Alat musik berikut yang BUKAN termasuk alat musik melodis adalah ....", opts: ["Pianika", "Biola", "Triangel", "Recorder"], ans: 2, exp: "Triangel adalah alat musik ritmis berbentuk segitiga." },
+    { topic: "1. Jenis Alat Musik", q: "Fungsi alat musik ritmis dalam sebuah pertunjukan musik adalah ....", opts: ["Mengatur irama dan tempo lagu", "Menyanyikan syair lagu", "Menggantikan suara penyanyi", "Membuat gambar panggung"], ans: 0, exp: "Alat musik ritmis menjaga ketukan dan irama musik tetap teratur." },
+    { topic: "1. Jenis Alat Musik", q: "Gamelan saron dan bonang memiliki bilah nada sehingga termasuk alat musik ....", opts: ["Melodis", "Ritmis", "Tiup", "Goyang"], ans: 0, exp: "Saron dan bonang memiliki nada-nada sehingga bersifat melodis." },
 
-    // 2. GARIS BILANGAN (12 Soal)
-    { topic: "2. Garis Bilangan", q: "Perhatikan garis bilangan berikut!\n0 — 10 — 20 — [ ... ] — 40\nBilangan yang tepat untuk mengisi kotak kosong adalah ....", opts: ["25", "30", "35", "50"], ans: 1, exp: "Garis bilangan melompat maju 10 satuan: 0, 10, 20, 30, 40." },
-    { topic: "2. Garis Bilangan", q: "Pada garis bilangan, bilangan yang berada di sebelah kanan semakin ....", opts: ["Kecil", "Besar", "Sama saja", "Nol"], ans: 1, exp: "Semakin ke kanan pada garis bilangan, nilai bilangannya semakin besar." },
-    { topic: "2. Garis Bilangan", q: "Katak berada di angka 15 pada garis bilangan. Jika katak melompat maju 5 langkah, katak sekarang berada di angka ....", opts: ["10", "20", "25", "16"], ans: 1, exp: "Melompat maju berarti ditambah: 15 + 5 = 20." },
-    { topic: "2. Garis Bilangan", q: "Perhatikan urutan garis bilangan berikut!\n5 — 10 — 15 — 20 — [ ... ]\nBilangan selanjutnya adalah ....", opts: ["21", "25", "30", "35"], ans: 1, exp: "Setiap lompatan bertambah 5, sehingga setelah 20 adalah 25." },
-    { topic: "2. Garis Bilangan", q: "Budi berdiri di titik 12 pada garis bilangan. Ia melompat maju 4 satuan. Di titik berapakah Budi sekarang?", opts: ["8", "14", "16", "18"], ans: 2, exp: "12 melompat maju 4 satuan = 12 + 4 = 16." },
-    { topic: "2. Garis Bilangan", q: "Perhatikan garis bilangan berikut!\n30 — 32 — [ ... ] — 36 — 38\nBilangan yang tepat untuk melengkapi garis bilangan tersebut adalah ....", opts: ["33", "34", "35", "37"], ans: 1, exp: "Garis bilangan melompat maju 2 satuan: 30, 32, 34, 36, 38." },
-    { topic: "2. Garis Bilangan", q: "Melompat maju pada garis bilangan sama artinya dengan operasi hitung ....", opts: ["Pengurangan", "Penjumlahan", "Pembagian", "Perbandingan"], ans: 1, exp: "Melompat maju ke kanan berarti bilangan bertambah (penjumlahan)." },
-    { topic: "2. Garis Bilangan", q: "Pada garis bilangan, bilangan 24 terletak di antara bilangan ....", opts: ["20 dan 22", "23 dan 25", "25 dan 27", "21 dan 22"], ans: 1, exp: "Urutan bilangan adalah 23, 24, 25." },
-    { topic: "2. Garis Bilangan", q: "Kelinci melompat dari angka 0 ke 10, lalu ke 20, lalu ke 30. Setiap lompatan kelinci berjarak .... satuan.", opts: ["5", "10", "15", "20"], ans: 1, exp: "Selisih tiap lompatan adalah 10 (0 ke 10, 10 ke 20, 20 ke 30)." },
-    { topic: "2. Garis Bilangan", q: "Perhatikan garis bilangan:\n40 — 45 — 50 — [ ... ] — 60\nAngka yang hilang adalah ....", opts: ["51", "55", "52", "58"], ans: 1, exp: "Lompatan maju 5 satuan: 40, 45, 50, 55, 60." },
-    { topic: "2. Garis Bilangan", q: "Dari titik 27, Rani melompat maju 6 langkah. Rani berhenti di titik ....", opts: ["31", "32", "33", "34"], ans: 2, exp: "27 + 6 = 33." },
-    { topic: "2. Garis Bilangan", q: "Pada garis bilangan, bilangan 48 berada di sebelah ... bilangan 45.", opts: ["Kiri", "Kanan", "Bawah", "Atas"], ans: 1, exp: "Karena 48 lebih besar dari 45, posisinya berada di sebelah kanan 45." },
+    // 2. MENGENAL NADA - 17 Soal
+    { topic: "2. Mengenal Nada", q: "Dalam notasi angka musik, angka 1 dibaca ....", opts: ["Re", "Do", "Mi", "Sol"], ans: 1, exp: "Urutan notasi angka: 1 = Do, 2 = Re, 3 = Mi, 4 = Fa, 5 = Sol, 6 = La, 7 = Si." },
+    { topic: "2. Mengenal Nada", q: "Nada 'Mi' dalam notasi angka dilambangkan dengan angka ....", opts: ["1", "2", "3", "4"], ans: 2, exp: "1 = Do, 2 = Re, 3 = Mi." },
+    { topic: "2. Mengenal Nada", q: "Dalam notasi angka, angka 6 dibaca ....", opts: ["Sol", "La", "Si", "Fa"], ans: 1, exp: "Angka 5 = Sol, 6 = La, 7 = Si." },
+    { topic: "2. Mengenal Nada", q: "Dalam notasi angka, angka 7 dibaca ....", opts: ["La", "Si", "Do", "Re"], ans: 1, exp: "Angka 7 dibaca Si." },
+    { topic: "2. Mengenal Nada", q: "Urutan tujuh nada dasar yang benar adalah ....", opts: ["Do - Re - Mi - Fa - Sol - La - Si", "Do - Mi - Re - Fa - Sol - Si - La", "Re - Do - Mi - Sol - Fa - La - Si", "Do - Re - Fa - Mi - Sol - La - Si"], ans: 0, exp: "Urutan tangga nada yang benar adalah Do, Re, Mi, Fa, Sol, La, Si." },
+    { topic: "2. Mengenal Nada", q: "Angka 5 dalam notasi angka dibaca ....", opts: ["Fa", "Sol", "La", "Mi"], ans: 1, exp: "1=Do, 2=Re, 3=Mi, 4=Fa, 5=Sol." },
+    { topic: "2. Mengenal Nada", q: "Notasi angka 2 dibaca ....", opts: ["Do", "Re", "Mi", "Fa"], ans: 1, exp: "Angka 2 melambangkan nada Re." },
+    { topic: "2. Mengenal Nada", q: "Nada 'Fa' dilambangkan dengan notasi angka ....", opts: ["3", "4", "5", "6"], ans: 1, exp: "Angka 4 dibaca Fa." },
+    { topic: "2. Mengenal Nada", q: "Perhatikan urutan notasi angka berikut!\n1 — 2 — 3 — [ ... ] — 5\nAngka yang hilang adalah ....", opts: ["4 (Fa)", "6 (La)", "7 (Si)", "1 (Do)"], ans: 0, exp: "Setelah 3 (Mi) adalah 4 (Fa), lalu 5 (Sol)." },
+    { topic: "2. Mengenal Nada", q: "Perhatikan urutan nada berikut!\nSol — La — [ ... ]\nNada selanjutnya setelah 'La' adalah ....", opts: ["Fa", "Si", "Re", "Mi"], ans: 1, exp: "Urutannya adalah Sol (5), La (6), Si (7)." },
+    { topic: "2. Mengenal Nada", q: "Notasi angka '1 - 3 - 5' jika dibaca menjadi ....", opts: ["Do - Re - Mi", "Do - Mi - Sol", "Re - Fa - La", "Mi - Sol - Si"], ans: 1, exp: "1 = Do, 3 = Mi, 5 = Sol." },
+    { topic: "2. Mengenal Nada", q: "Nada yang dilambangkan dengan angka 6 dan 7 secara berurutan adalah ....", opts: ["Fa dan Sol", "Sol dan La", "La dan Si", "Mi dan Fa"], ans: 2, exp: "6 = La dan 7 = Si." },
+    { topic: "2. Mengenal Nada", q: "Dalam tangga nada, nada setelah 'Re' adalah ....", opts: ["Do", "Mi", "Fa", "Sol"], ans: 1, exp: "Do (1), Re (2), Mi (3)." },
+    { topic: "2. Mengenal Nada", q: "Notasi angka '5 - 6 - 7' dibaca ....", opts: ["Mi - Fa - Sol", "Sol - La - Si", "Fa - Sol - La", "Do - Re - Mi"], ans: 1, exp: "5 = Sol, 6 = La, 7 = Si." },
+    { topic: "2. Mengenal Nada", q: "Lambang angka untuk nada 'Sol' adalah ....", opts: ["3", "4", "5", "6"], ans: 2, exp: "Nada Sol dilambangkan angka 5." },
+    { topic: "2. Mengenal Nada", q: "Lambang angka untuk nada 'La' adalah ....", opts: ["5", "6", "7", "2"], ans: 1, exp: "Nada La dilambangkan angka 6." },
+    { topic: "2. Mengenal Nada", q: "Bunyi yang teratur dan memiliki tinggi rendah tertentu dalam musik disebut ....", opts: ["Nada", "Bising", "Gema", "Bisikan"], ans: 0, exp: "Nada adalah bunyi yang beraturan frekuensi tinggi rendahnya." },
 
-    // 3. OPERASI HITUNG (16 Soal)
-    { topic: "3. Operasi Hitung", q: "Hasil dari 24 + 15 adalah ....", opts: ["38", "39", "49", "29"], ans: 1, exp: "Satuan: 4 + 5 = 9. Puluhan: 2 + 1 = 3. Jadi 39." },
-    { topic: "3. Operasi Hitung", q: "Hasil dari 48 - 23 adalah ....", opts: ["25", "35", "21", "71"], ans: 0, exp: "Satuan: 8 - 3 = 5. Puluhan: 4 - 2 = 2. Jadi 25." },
-    { topic: "3. Operasi Hitung", q: "Hitunglah penjumlahan bersusun berikut!\n  36\n  27 +\n-----\nHasilnya adalah ....", opts: ["53", "63", "62", "513"], ans: 1, exp: "6 + 7 = 13 (tulis 3, simpan 1). 1 + 3 + 2 = 6. Hasilnya 63." },
-    { topic: "3. Operasi Hitung", q: "Hitunglah pengurangan bersusun berikut!\n  54\n  18 -\n-----\nHasilnya adalah ....", opts: ["44", "36", "46", "34"], ans: 1, exp: "Pinjam 1 puluhan: 14 - 8 = 6. Sisa puluhan: 4 - 1 = 3. Hasilnya 36." },
-    { topic: "3. Operasi Hitung", q: "Siti memiliki 18 kelereng. Budi memiliki 25 kelereng. Jumlah kelereng mereka seluruhnya adalah ....", opts: ["33", "43", "53", "7"], ans: 1, exp: "18 + 25 = 43 kelereng." },
-    { topic: "3. Operasi Hitung", q: "Di dalam kelas ada 32 siswa. Sebanyak 14 siswa adalah laki-laki. Berapa banyak siswa perempuan?", opts: ["18", "28", "46", "22"], ans: 0, exp: "32 - 14 = 18 siswa perempuan." },
-    { topic: "3. Operasi Hitung", q: "Rani mengumpulkan 29 stiker. Dina mengumpulkan 21 stiker. Stiker Rani ... daripada stiker Dina.", opts: ["Lebih sedikit", "Lebih banyak", "Sama banyak", "Kurang"], ans: 1, exp: "29 lebih besar dari 21, sehingga stiker Rani lebih banyak." },
-    { topic: "3. Operasi Hitung", q: "Ayah memetik 42 mangga. Paman memetik 50 mangga. Mangga ayah ... daripada mangga paman.", opts: ["Lebih banyak", "Lebih sedikit", "Sama banyak", "Dua kali lipat"], ans: 1, exp: "42 lebih kecil dari 50, sehingga mangga ayah lebih sedikit." },
-    { topic: "3. Operasi Hitung", q: "Ibu membuat 35 kue donat. Sebanyak 12 kue dimakan adik dan kakak. Sisa kue donat ibu adalah ....", opts: ["23", "47", "27", "13"], ans: 0, exp: "35 - 12 = 23 kue." },
-    { topic: "3. Operasi Hitung", q: "Edo memiliki 26 buku cerita. Ayah membelikan lagi 14 buku cerita untuk Edo. Jumlah buku cerita Edo sekarang adalah ....", opts: ["30", "40", "12", "39"], ans: 1, exp: "26 + 14 = 40 buku." },
-    { topic: "3. Operasi Hitung", q: "Hasil dari 65 - 30 adalah ....", opts: ["25", "35", "45", "95"], ans: 1, exp: "65 dikurangi 30 sama dengan 35." },
-    { topic: "3. Operasi Hitung", q: "Di taman ada 19 kupu-kupu kuning dan 17 kupu-kupu putih. Jumlah seluruh kupu-kupu di taman adalah ....", opts: ["26", "36", "46", "35"], ans: 1, exp: "19 + 17 = 36 kupu-kupu." },
-    { topic: "3. Operasi Hitung", q: "Selisih antara 45 dan 30 adalah ....", opts: ["15", "25", "75", "10"], ans: 0, exp: "Selisih dicari dengan pengurangan: 45 - 30 = 15." },
-    { topic: "3. Operasi Hitung", q: "53 + 24 = ....", opts: ["77", "67", "87", "29"], ans: 0, exp: "50 + 20 = 70, dan 3 + 4 = 7. Jadi 77." },
-    { topic: "3. Operasi Hitung", q: "70 - 25 = ....", opts: ["55", "45", "35", "95"], ans: 1, exp: "70 - 25 = 45." },
-    { topic: "3. Operasi Hitung", q: "Lani membawa 15 permen. Dayu membawa 12 permen. Berapa jumlah permen mereka seluruhnya?", opts: ["27", "3", "28", "17"], ans: 0, exp: "15 + 12 = 27 permen." },
+    // 3. SUMBER BUNYI - 17 Soal
+    { topic: "3. Sumber Bunyi", q: "Indra pada tubuh manusia yang digunakan untuk mendengarkan bunyi adalah ....", opts: ["Mata", "Hidung", "Telinga", "Kulit"], ans: 2, exp: "Telinga adalah indra pendengaran untuk menangkap bunyi." },
+    { topic: "3. Sumber Bunyi", q: "Manakah di bawah ini yang merupakan sumber bunyi dari ALAM?", opts: ["Suara gitar", "Suara hujan, angin, dan ombak", "Suara klakson mobil", "Suara bel sekolah"], ans: 1, exp: "Hujan, angin, dan ombak laut adalah peristiwa alam yang menghasilkan bunyi." },
+    { topic: "3. Sumber Bunyi", q: "Contoh bunyi yang dihasilkan oleh MAKHLUK HIDUP adalah ....", opts: ["Burung berkicau", "Ombak bergulung", "Petir menyambar", "Angin bertiup"], ans: 0, exp: "Burung adalah makhluk hidup yang menghasilkan bunyi kicauan." },
+    { topic: "3. Sumber Bunyi", q: "Bunyi angin yang bertiup kencang biasanya terdengar seperti ....", opts: ["\"Kring-kring\"", "\"Wush-wush\"", "\"Tik-tik\"", "\"Dug-dug\""], ans: 1, exp: "Tiupan angin berbunyi 'wush-wush'." },
+    { topic: "3. Sumber Bunyi", q: "Air hujan yang jatuh menimpa genteng rumah menghasilkan bunyi alam berupa ....", opts: ["\"Tik-tik-tik\"", "\"Meong-meong\"", "\"Brem-brem\"", "\"Prit-prit\""], ans: 0, exp: "Tetesan air hujan berbunyi 'tik-tik-tik'." },
+    { topic: "3. Sumber Bunyi", q: "Berikut ini yang merupakan kelompok sumber bunyi dari MAKHLUK HIDUP adalah ....", opts: ["Kucing mengeong, ayam berkokok, manusia berbicara", "Air terjun, angin, ombak pantai", "Gendang, seruling, piano", "Kereta api, motor, pesawat"], ans: 0, exp: "Kucing, ayam, dan manusia adalah makhluk hidup yang dapat bersuara." },
+    { topic: "3. Sumber Bunyi", q: "Segala benda atau makhluk yang dapat menghasilkan bunyi disebut ....", opts: ["Sumber cahaya", "Sumber bunyi", "Sumber air", "Sumber tenaga"], ans: 1, exp: "Sumber bunyi adalah segala sesuatu yang bergetar dan menghasilkan bunyi." },
+    { topic: "3. Sumber Bunyi", q: "Ombak di pantai yang menghantam batu karang termasuk sumber bunyi yang berasal dari ....", opts: ["Buatan manusia", "Alam", "Alat musik tiup", "Mesin pabrik"], ans: 1, exp: "Ombak laut adalah sumber bunyi alami." },
+    { topic: "3. Sumber Bunyi", q: "Suara kucing mengeong 'meong-meong' dan anjing menggonggong 'guk-guk' adalah sumber bunyi dari ....", opts: ["Benda mati", "Makhluk hidup (hewan)", "Alam", "Alat elektronik"], ans: 1, exp: "Hewan termasuk makhluk hidup yang menghasilkan bunyi." },
+    { topic: "3. Sumber Bunyi", q: "Manakah yang termasuk sumber bunyi BUATAN manusia?", opts: ["Suara burung berkicau", "Suara peluit dan bel sepeda", "Suara angin berembus", "Suara gemericik sungai"], ans: 1, exp: "Peluit dan bel sepeda adalah benda buatan manusia." },
+    { topic: "3. Sumber Bunyi", q: "Saat kita bertepuk tangan, bunyi yang dihasilkan berasal dari ....", opts: ["Tubuh makhluk hidup (manusia)", "Alam", "Alat tiup", "Hewan"], ans: 0, exp: "Tepuk tangan dihasilkan oleh anggota tubuh manusia." },
+    { topic: "3. Sumber Bunyi", q: "Bunyi petir menggelegar saat hujan turun berasal dari ....", opts: ["Alam", "Alat musik", "Kendaraan", "Hewan"], ans: 0, exp: "Petir atau guntur adalah fenomena alam." },
+    { topic: "3. Sumber Bunyi", q: "Ayam jantan yang berkokok di pagi hari 'kukuruyuk' adalah contoh sumber bunyi dari ....", opts: ["Makhluk hidup", "Benda mati", "Air", "Udara"], ans: 0, exp: "Ayam adalah makhluk hidup." },
+    { topic: "3. Sumber Bunyi", q: "Suara ombak laut yang bergulung-gulung terdengar seperti ....", opts: ["\"Byur-byur\"", "\"Cuit-cuit\"", "\"Kring-kring\"", "\"Ting-ting\""], ans: 0, exp: "Deburan ombak laut berbunyi 'byur-byur'." },
+    { topic: "3. Sumber Bunyi", q: "Kita dapat membedakan suara ibu dan suara ayah karena setiap sumber bunyi memiliki .... bunyi yang berbeda.", opts: ["Warna", "Bentuk", "Rasa", "Bau"], ans: 0, exp: "Perbedaan karakter suara disebut warna bunyi (timbre)." },
+    { topic: "3. Sumber Bunyi", q: "Bunyi dapat terdengar oleh telinga kita karena adanya benda yang ....", opts: ["Diam saja", "Bergetar", "Membeku", "Hilang"], ans: 1, exp: "Semua bunyi berasal dari benda yang bergetar." },
+    { topic: "3. Sumber Bunyi", q: "Manakah yang BUKAN sumber bunyi alam?", opts: ["Angin", "Hujan", "Ombak", "Piano"], ans: 3, exp: "Piano adalah alat musik buatan manusia, bukan sumber bunyi alam." },
 
-    // 4. BANGUN DATAR (13 Soal)
-    { topic: "4. Bangun Datar", q: "Bangun datar yang memiliki 3 sisi dan 3 sudut adalah ....", opts: ["Persegi", "Segitiga", "Lingkaran", "Persegi panjang"], ans: 1, exp: "Segitiga memiliki 3 sisi lurus." },
-    { topic: "4. Bangun Datar", q: "Bangun datar yang memiliki 4 sisi sama panjang adalah ....", opts: ["Segitiga", "Persegi", "Lingkaran", "Segi lima"], ans: 1, exp: "Persegi memiliki 4 sisi yang keempatnya sama panjang." },
-    { topic: "4. Bangun Datar", q: "Manakah bangun datar berikut yang memiliki 4 sisi?", opts: ["Segitiga", "Persegi panjang", "Lingkaran", "Segi enam"], ans: 1, exp: "Persegi panjang adalah bangun segi empat (memiliki 4 sisi)." },
-    { topic: "4. Bangun Datar", q: "Bangun datar yang tidak memiliki sudut dan hanya memiliki 1 sisi lengkung adalah ....", opts: ["Persegi", "Segitiga", "Lingkaran", "Trapesium"], ans: 2, exp: "Lingkaran berbentuk bulat dengan 1 sisi lengkung tanpa titik sudut." },
-    { topic: "4. Bangun Datar", q: "Bangun datar yang dibatasi oleh tiga sisi lurus atau lebih disebut ....", opts: ["Lingkaran", "Segi banyak", "Bola", "Tabung"], ans: 1, exp: "Segi banyak adalah bangun datar tertutup yang sisi-sisinya berupa garis lurus." },
-    { topic: "4. Bangun Datar", q: "Manakah di bawah ini yang BUKAN termasuk bangun segi banyak?", opts: ["Segitiga", "Persegi", "Lingkaran", "Segi lima"], ans: 2, exp: "Lingkaran memiliki sisi lengkung, bukan garis lurus, sehingga bukan segi banyak." },
-    { topic: "4. Bangun Datar", q: "Jumlah sisi pada bangun datar segi lima adalah ....", opts: ["3", "4", "5", "6"], ans: 2, exp: "Sesuai namanya, segi lima memiliki 5 sisi." },
-    { topic: "4. Bangun Datar", q: "Permukaan papan tulis di kelas biasanya berbentuk bangun datar ....", opts: ["Lingkaran", "Persegi panjang", "Segitiga", "Segi lima"], ans: 1, exp: "Papan tulis memiliki 2 sisi panjang dan 2 sisi pendek (persegi panjang)." },
-    { topic: "4. Bangun Datar", q: "Uang koin logam memiliki permukaan berbentuk ....", opts: ["Persegi", "Segitiga", "Lingkaran", "Persegi panjang"], ans: 2, exp: "Uang koin berbentuk bulat seperti lingkaran." },
-    { topic: "4. Bangun Datar", q: "Kelompok bangun datar berikut yang semuanya memiliki 4 sisi adalah ....", opts: ["Segitiga dan lingkaran", "Persegi dan persegi panjang", "Lingkaran dan persegi", "Segitiga dan persegi panjang"], ans: 1, exp: "Persegi dan persegi panjang sama-sama memiliki 4 sisi." },
-    { topic: "4. Bangun Datar", q: "Bangun datar segi enam memiliki jumlah sisi sebanyak ....", opts: ["4", "5", "6", "8"], ans: 2, exp: "Segi enam mempunyai 6 sisi lurus." },
-    { topic: "4. Bangun Datar", q: "Penggaris berbentuk segitiga memiliki ... buah sisi.", opts: ["2", "3", "4", "5"], ans: 1, exp: "Segitiga selalu memiliki 3 sisi." },
-    { topic: "4. Bangun Datar", q: "Belah ketupat dan trapesium adalah contoh bangun datar yang memiliki ... sisi.", opts: ["3", "4", "5", "6"], ans: 1, exp: "Belah ketupat dan trapesium termasuk kelompok bangun segi empat (4 sisi)." },
+    // 4. IRAMA DAN SIMBOL - 15 Soal
+    { topic: "4. Irama dan Simbol", q: "Dalam notasi angka musik, tanda diam selama 1 ketukan dilambangkan dengan angka ....", opts: ["1", "0", "7", "5"], ans: 1, exp: "Angka 0 (nol) dalam notasi angka berarti tanda diam atau istirahat 1 ketukan." },
+    { topic: "4. Irama dan Simbol", q: "Arti dari angka '0' saat membaca notasi angka sebuah lagu adalah ....", opts: ["Menyanyi dengan suara paling keras", "Diam / berhenti sejenak selama 1 ketukan", "Menyanyikan nada Do tinggi", "Mengulang lagu dari awal"], ans: 1, exp: "Tanda 0 artinya penyanyi diam sejenak selama 1 ketukan." },
+    { topic: "4. Irama dan Simbol", q: "Alat musik triangel berbentuk segitiga dan terbuat dari logam. Bunyi yang dihasilkan alat musik triangel adalah ....", opts: ["\"Dug-dug-dug\"", "\"Ting-ting-ting\"", "\"Wush-wush\"", "\"Brem-brem\""], ans: 1, exp: "Triangel yang dipukul dengan stik logam berbunyi nyaring 'ting-ting-ting'." },
+    { topic: "4. Irama dan Simbol", q: "Cara memainkan alat musik triangel agar berbunyi 'ting' adalah dengan cara ....", opts: ["Ditiup", "Dipukul dengan batang logam kecil", "Digesek", "Dipetik"], ans: 1, exp: "Triangel dimainkan dengan dipukul menggunakan pemukul logamnya." },
+    { topic: "4. Irama dan Simbol", q: "Bentuk dari alat musik ritmis triangel adalah ....", opts: ["Bulat seperti bola", "Segitiga", "Kotak persegi", "Panjang seperti pipa"], ans: 1, exp: "Sesuai namanya (triangle = segitiga), bentuknya segitiga." },
+    { topic: "4. Irama dan Simbol", q: "Ketukan yang teratur dalam sebuah lagu disebut ....", opts: ["Irama", "Lirik", "Judul", "Pencipta"], ans: 0, exp: "Irama adalah rangkaian bunyi dengan ketukan yang teratur." },
+    { topic: "4. Irama dan Simbol", q: "Perhatikan pola ketukan berikut:\n1 — 2 — 0 — 4\nPada ketukan ke-3 (angka 0), kita harus ....", opts: ["Membunyikan nada Mi", "Diam selama 1 ketukan", "Bertepuk tangan keras", "Menyanyi lebih cepat"], ans: 1, exp: "Simbol angka 0 menandakan diam 1 ketukan." },
+    { topic: "4. Irama dan Simbol", q: "Alat musik ritmis yang menghasilkan bunyi nyaring 'ting' saat dipukul adalah ....", opts: ["Gendang", "Triangel", "Marakas", "Rebana"], ans: 1, exp: "Triangel terbuat dari logam sehingga berbunyi 'ting'." },
+    { topic: "4. Irama dan Simbol", q: "Saat bermain musik, kita dapat membuat irama sederhana menggunakan anggota tubuh, yaitu dengan cara ....", opts: ["Bertepuk tangan dan menghentakkan kaki", "Menutup mata", "Menggelengkan kepala pelan", "Duduk diam saja"], ans: 0, exp: "Tepuk tangan dan hentakan kaki menghasilkan bunyi ritmis/irama." },
+    { topic: "4. Irama dan Simbol", q: "Tanda '0' dalam lagu disebut tanda ....", opts: ["Nada tinggi", "Diam / istirahat", "Nada rendah", "Ulang"], ans: 1, exp: "Angka 0 melambangkan tanda diam atau istirahat." },
+    { topic: "4. Irama dan Simbol", q: "Bunyi 'prok-prok-prok' dihasilkan dari gerakan ....", opts: ["Menjentikkan jari", "Bertepuk tangan", "Menghentakkan kaki", "Bersiul"], ans: 1, exp: "Tepuk tangan berbunyi 'prok-prok-prok'." },
+    { topic: "4. Irama dan Simbol", q: "Bunyi 'duk-duk-duk' pada alat musik ritmis biasanya dihasilkan oleh ....", opts: ["Triangel", "Gendang / Tifa", "Marakas", "Kastanyet"], ans: 1, exp: "Gendang atau tifa yang dipukul menghasilkan bunyi 'duk-duk-duk'." },
+    { topic: "4. Irama dan Simbol", q: "Alat musik marakas menghasilkan bunyi 'cek-cek-cek' karena di dalamnya berisi ....", opts: ["Air", "Biji-bijian atau butiran kecil", "Kapas", "Kertas"], ans: 1, exp: "Marakas digoyangkan sehingga biji-bijian di dalamnya berbunyi 'cek-cek-cek'." },
+    { topic: "4. Irama dan Simbol", q: "Cepat atau lambatnya ketukan dalam sebuah lagu disebut ....", opts: ["Tempo", "Nada", "Syair", "Judul"], ans: 0, exp: "Tempo adalah ukuran kecepatan ketukan dalam lagu." },
+    { topic: "4. Irama dan Simbol", q: "Jika ada dua angka nol berturut-turut '0 0', maka kita harus diam selama .... ketukan.", opts: ["1", "2", "3", "4"], ans: 1, exp: "Satu angka 0 bernilai 1 ketukan, jadi dua angka 0 bernilai 2 ketukan diam." },
 
-    // 5. BANGUN RUANG (12 Soal)
-    { topic: "5. Bangun Ruang", q: "Benda di bawah ini yang berbentuk seperti BOLA adalah ....", opts: ["Kotak pensil", "Kelereng", "Topi ulang tahun", "Dadu"], ans: 1, exp: "Kelereng berbentuk bulat penuh seperti bangun ruang bola." },
-    { topic: "5. Bangun Ruang", q: "Topi ulang tahun dan cone es krim adalah contoh benda yang berbentuk bangun ruang ....", opts: ["Kubus", "Balok", "Kerucut", "Bola"], ans: 2, exp: "Topi ulang tahun memiliki alas lingkaran dan ujung lancip (kerucut)." },
-    { topic: "5. Bangun Ruang", q: "Dadu permainan ular tangga berbentuk bangun ruang ....", opts: ["Bola", "Kubus", "Kerucut", "Tabung"], ans: 1, exp: "Dadu memiliki 6 sisi berbentuk persegi yang sama besar (kubus)." },
-    { topic: "5. Bangun Ruang", q: "Kotak pasta gigi dan penghapus papan tulis umumnya berbentuk bangun ruang ....", opts: ["Balok", "Bola", "Kerucut", "Lingkaran"], ans: 0, exp: "Kotak pasta gigi memiliki sisi berbentuk persegi panjang (balok)." },
-    { topic: "5. Bangun Ruang", q: "Bangun ruang yang tidak memiliki titik sudut dan dapat menggelinding ke segala arah adalah ....", opts: ["Kubus", "Balok", "Bola", "Kerucut"], ans: 2, exp: "Bola permukaannya lengkung seluruhnya sehingga mudah menggelinding ke segala arah." },
-    { topic: "5. Bangun Ruang", q: "Nasi tumpeng pada acara syukuran berbentuk menyerupai bangun ruang ....", opts: ["Balok", "Kubus", "Kerucut", "Bola"], ans: 2, exp: "Nasi tumpeng berbentuk kerucut yang meruncing ke atas." },
-    { topic: "5. Bangun Ruang", q: "Manakah benda berikut yang berbentuk BALOK?", opts: ["Bola basket", "Lemari pakaian", "Buah jeruk", "Topi petani"], ans: 1, exp: "Lemari pakaian berbentuk seperti kotak persegi panjang (balok)." },
-    { topic: "5. Bangun Ruang", q: "Bangun ruang kubus memiliki sisi sebanyak .... buah.", opts: ["4", "6", "8", "12"], ans: 1, exp: "Kubus memiliki 6 sisi berbentuk persegi (atas, bawah, depan, belakang, kiri, kanan)." },
-    { topic: "5. Bangun Ruang", q: "Buah semangka dan bola sepak adalah contoh benda berbentuk ....", opts: ["Kubus", "Balok", "Bola", "Kerucut"], ans: 2, exp: "Semangka dan bola sepak berbentuk bangun ruang bola." },
-    { topic: "5. Bangun Ruang", q: "Perbedaan antara kubus dan balok adalah ....", opts: ["Kubus berbentuk bulat, balok berbentuk segitiga", "Semua sisi kubus berbentuk persegi sama besar, sedangkan balok memiliki sisi persegi panjang", "Kubus punya 3 sisi, balok punya 4 sisi", "Kubus tidak punya sudut, balok punya sudut"], ans: 1, exp: "Kubus semua rusuknya sama panjang (sisi persegi), sedangkan balok sisi-sisinya persegi panjang." },
-    { topic: "5. Bangun Ruang", q: "Benda yang berbentuk kerucut memiliki alas berbentuk ....", opts: ["Segitiga", "Persegi", "Lingkaran", "Segi lima"], ans: 2, exp: "Bagian bawah (alas) kerucut berbentuk lingkaran." },
-    { topic: "5. Bangun Ruang", q: "Rubrik (mainan putar warna-warni berbentuk kotak) berbentuk bangun ruang ....", opts: ["Bola", "Kerucut", "Kubus", "Lingkaran"], ans: 2, exp: "Mainan kubus rubik berbentuk kubus." },
+    // 5. ALAT MUSIK DAN CARA MEMAINKANNYA - 18 Soal
+    { topic: "5. Cara Memainkan Alat Musik", q: "Cara memainkan alat musik recorder (seruling) adalah dengan cara ....", opts: ["Dipetik", "Ditiup", "Digesek", "Digoyangkan"], ans: 1, exp: "Recorder dimainkan dengan cara ditiup dan jari menutup lubang nadanya." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Cara memainkan alat musik gitar dan sasando adalah dengan cara ....", opts: ["Ditiup", "Dipetik", "Digesek", "Dipukul"], ans: 1, exp: "Gitar dan sasando memiliki senar/dawai yang dimainkan dengan cara dipetik." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Cara memainkan alat musik biola adalah dengan cara ....", opts: ["Dipetik", "Digesek", "Ditiup", "Digoyangkan"], ans: 1, exp: "Biola dimainkan dengan cara digesek menggunakan alat penggeseknya (bow)." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Cara memainkan alat musik angklung agar menghasilkan nada adalah dengan cara ....", opts: ["Dipukul", "Digoyangkan", "Ditiup", "Dipetik"], ans: 1, exp: "Angklung terbuat dari bambu dan berbunyi saat digoyangkan." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Alat musik pianika dimainkan dengan cara ....", opts: ["Dipetik senarnya", "Ditiup selangnya dan ditekan tutsnya", "Digesek badannya", "Digoyangkan"], ans: 1, exp: "Pianika ditiup melalui selang peniup sambil menekan tuts nadanya." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Manakah pasangan alat musik dan cara memainkannya yang BENAR?", opts: ["Biola - dipetik", "Angklung - digoyangkan", "Gitar - ditiup", "Recorder - digesek"], ans: 1, exp: "Angklung dimainkan dengan cara digoyangkan." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Gendang, tifa, dan rebana adalah alat musik ritmis yang dimainkan dengan cara ....", opts: ["Ditiup", "Dipukul", "Digesek", "Dipetik"], ans: 1, exp: "Gendang, tifa, dan rebana dipukul menggunakan telapak tangan atau stik." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Alat musik ritmis marakas dimainkan dengan cara ....", opts: ["Ditiup", "Digoyangkan", "Digesek", "Dipetik"], ans: 1, exp: "Marakas dimainkan dengan digoyang-goyangkan." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Kastanyet adalah alat musik ritmis yang dimainkan dengan cara ....", opts: ["Ditiup", "Ditepukkan / dijepitkan dengan jari tangan", "Digesek", "Dipetik"], ans: 1, exp: "Kastanyet berbunyi 'klik-klak' saat kedua kepingnya ditepukkan di telapak/jari tangan." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Kelompok alat musik berikut yang dimainkan dengan cara DIPETIK adalah ....", opts: ["Gitar dan sasando", "Biola dan rebab", "Recorder dan pianika", "Angklung dan marakas"], ans: 0, exp: "Gitar dan sasando sama-sama alat musik petik." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Kelompok alat musik berikut yang dimainkan dengan cara DITIUP adalah ....", opts: ["Gitar dan piano", "Recorder dan seruling", "Angklung dan gendang", "Biola dan sasando"], ans: 1, exp: "Recorder dan seruling dimainkan dengan cara ditiup." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Alat musik piano dimainkan dengan cara ....", opts: ["Ditiup", "Ditekan tutsnya dengan jari", "Digesek", "Digoyangkan"], ans: 1, exp: "Piano berbunyi saat tutsnya ditekan." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Tamborin dapat dimainkan dengan dua cara, yaitu digoyangkan dan ....", opts: ["Ditiup", "Dipukul / ditepuk dengan tangan", "Digesek", "Dipetik"], ans: 1, exp: "Tamborin berbunyi gemerincing saat digoyangkan atau ditepuk." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Alat musik melodis yang dimainkan dengan cara DIGESEK adalah ....", opts: ["Gitar", "Biola", "Pianika", "Angklung"], ans: 1, exp: "Biola dimainkan dengan cara digesek." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Sasando adalah alat musik petik yang berasal dari Nusa Tenggara Timur (NTT). Sasando terbuat dari daun ....", opts: ["Pisang", "Lontar", "Kelapa", "Jati"], ans: 1, exp: "Wadah resonansi sasando terbuat dari anyaman daun lontar." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Angklung adalah alat musik tradisional dari Jawa Barat yang terbuat dari ....", opts: ["Logam besi", "Bambu", "Plastik", "Kulit sapi"], ans: 1, exp: "Angklung terbuat dari potongan tabung bambu." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Cara memainkan alat musik gong adalah dengan cara ....", opts: ["Ditiup", "Dipukul menggunakan pemukul khusus", "Dipetik", "Digesek"], ans: 1, exp: "Gong dipukul dengan alat pemukul berlapis kain." },
+    { topic: "5. Cara Memainkan Alat Musik", q: "Berikut ini yang merupakan 3 cara memainkan alat musik ritmis adalah ....", opts: ["Dipukul, digoyangkan, dan ditepukkan", "Ditiup, digesek, dan dipetik", "Ditekan, ditiup, dan digesek", "Dipetik, digesek, dan diinjak"], ans: 0, exp: "Alat musik ritmis dimainkan dengan dipukul (gendang), digoyangkan (marakas), dan ditepukkan (kastanyet)." },
 
-    // 6. KOMPOSISI BANGUN (10 Soal)
-    { topic: "6. Komposisi Bangun", q: "Gambar rumah sederhana pada kertas biasanya disusun dari gabungan bangun datar ....", opts: ["Lingkaran dan segitiga", "Segitiga (atap) dan persegi/persegi panjang (dinding)", "Dua buah lingkaran", "Segi lima dan lingkaran"], ans: 1, exp: "Atap rumah berbentuk segitiga dan bagian badan rumah berbentuk persegi/persegi panjang." },
-    { topic: "6. Komposisi Bangun", q: "Jika dua buah bangun persegi yang sama besar digabungkan berdampingan secara mendatar, akan terbentuk bangun ....", opts: ["Segitiga", "Persegi panjang", "Lingkaran", "Kerucut"], ans: 1, exp: "Dua persegi yang disusun berdampingan membentuk sebuah persegi panjang." },
-    { topic: "6. Komposisi Bangun", q: "Gambar es krim cone pada kertas dapat dibuat dengan menggabungkan bangun datar ....", opts: ["Persegi dan lingkaran", "Segitiga terbalik dan setengah lingkaran/lingkaran", "Dua buah persegi panjang", "Segi enam dan persegi"], ans: 1, exp: "Cone es krim berbentuk segitiga dan es krim di atasnya berbentuk lingkaran." },
-    { topic: "6. Komposisi Bangun", q: "Jika dua buah segitiga siku-siku yang sama besar digabungkan pada sisi miringnya, dapat membentuk bangun ....", opts: ["Lingkaran", "Persegi atau persegi panjang", "Bola", "Tabung"], ans: 1, exp: "Dua segitiga siku-siku yang digabungkan membentuk segi empat (persegi/persegi panjang)." },
-    { topic: "6. Komposisi Bangun", q: "Untuk membuat gambar mobil-mobilan sederhana, bagian roda dibuat menggunakan bangun datar ....", opts: ["Segitiga", "Persegi", "Lingkaran", "Segi lima"], ans: 2, exp: "Roda mobil berbentuk bulat (lingkaran)." },
-    { topic: "6. Komposisi Bangun", q: "Sebuah persegi dipotong menjadi dua bagian sama besar menurut garis diagonalnya (pojok ke pojok). Hasil potongannya berupa dua bangun ....", opts: ["Lingkaran", "Segitiga", "Persegi kecil", "Segi lima"], ans: 1, exp: "Memotong persegi dari pojok ke pojok menghasilkan 2 buah segitiga." },
-    { topic: "6. Komposisi Bangun", q: "Gambar pohon cemara sederhana biasanya disusun dari susunan beberapa bangun .... yang bertumpuk dan persegi panjang sebagai batang.", opts: ["Lingkaran", "Segitiga", "Segi enam", "Trapesium"], ans: 1, exp: "Daun pohon cemara disusun dari segitiga bertumpuk, dan batangnya persegi panjang." },
-    { topic: "6. Komposisi Bangun", q: "Menyusun beberapa bangun datar menjadi bentuk gambar baru yang menarik disebut ....", opts: ["Pengukuran", "Komposisi bangun", "Garis bilangan", "Penjumlahan"], ans: 1, exp: "Komposisi bangun adalah kegiatan menyusun beberapa bangun datar menjadi bentuk baru." },
-    { topic: "6. Komposisi Bangun", q: "Gambar roket mainan dapat disusun dari bangun segitiga di bagian ujung atas, persegi panjang di badan, dan ... di bagian sayap.", opts: ["Lingkaran", "Segitiga kecil", "Bola", "Kubus"], ans: 1, exp: "Sayap kanan dan kiri roket berbentuk segitiga kecil." },
-    { topic: "6. Komposisi Bangun", q: "Sebuah persegi panjang dipotong tepat di tengah menjadi dua bagian yang sama. Bangun yang terbentuk bisa berupa dua buah ....", opts: ["Lingkaran", "Persegi", "Bola", "Kerucut"], ans: 1, exp: "Persegi panjang yang panjangnya 2 kali lebarnya jika dibelah dua akan menjadi 2 persegi." },
-
-    // 7. POLA (11 Soal)
-    { topic: "7. Pola", q: "Perhatikan pola bentuk berikut!\n🔵 — 🔺 — 🔵 — 🔺 — 🔵 — [ ... ]\nBentuk selanjutnya untuk melanjutkan pola tersebut adalah ....", opts: ["🔵 (Lingkaran)", "🔺 (Segitiga)", "🟩 (Persegi)", "⭐ (Bintang)"], ans: 1, exp: "Polanya bergantian: Lingkaran, Segitiga, Lingkaran, Segitiga, Lingkaran, maka selanjutnya Segitiga (🔺)." },
-    { topic: "7. Pola", q: "Perhatikan pola gambar berikut!\n🍎 — 🍌 — 🍌 — 🍎 — 🍌 — 🍌 — 🍎 — [ ... ]\nGambar selanjutnya adalah ....", opts: ["🍎 (Apel)", "🍌 (Pisang)", "🍇 (Anggur)", "🍊 (Jeruk)"], ans: 1, exp: "Polanya adalah 1 Apel, 2 Pisang. Setelah 1 Apel muncul 🍌 (Pisang)." },
-    { topic: "7. Pola", q: "Perhatikan pola warna berikut!\nMerah — Kuning — Hijau — Merah — Kuning — [ ... ]\nWarna berikutnya adalah ....", opts: ["Merah", "Kuning", "Hijau", "Biru"], ans: 2, exp: "Polanya berulang setiap 3 warna: Merah, Kuning, Hijau." },
-    { topic: "7. Pola", q: "Perhatikan pola bilangan berikut!\n2 — 4 — 6 — 8 — [ ... ]\nBilangan selanjutnya adalah ....", opts: ["9", "10", "11", "12"], ans: 1, exp: "Pola bilangan loncat 2 (+2): 2, 4, 6, 8, 10." },
-    { topic: "7. Pola", q: "Perhatikan pola bentuk berikut!\n🟩 — 🟩 — 🔺 — 🟩 — 🟩 — [ ... ]\nBentuk yang tepat untuk mengisi titik-titik adalah ....", opts: ["🟩 (Persegi)", "🔺 (Segitiga)", "🔵 (Lingkaran)", "⭐ (Bintang)"], ans: 1, exp: "Polanya: 2 Persegi lalu 1 Segitiga. Jadi setelah 2 Persegi adalah Segitiga (🔺)." },
-    { topic: "7. Pola", q: "Perhatikan pola ukuran berikut!\nBesar — Kecil — Besar — Kecil — [ ... ]\nKata selanjutnya adalah ....", opts: ["Kecil", "Besar", "Sedang", "Panjang"], ans: 1, exp: "Polanya selang-seling: Besar, Kecil, Besar, Kecil, Besar." },
-    { topic: "7. Pola", q: "Perhatikan pola gambar berikut!\n⭐ — 🌙 — ⭐ — 🌙 — [ ... ] — 🌙\nGambar yang hilang di tengah adalah ....", opts: ["🌙 (Bulan)", "⭐ (Bintang)", "☀️ (Matahari)", "☁️ (Awan)"], ans: 1, exp: "Polanya selang-seling Bintang dan Bulan, sehingga yang hilang adalah ⭐ (Bintang)." },
-    { topic: "7. Pola", q: "Perhatikan pola bilangan berikut!\n10 — 20 — 30 — [ ... ] — 50\nBilangan yang tepat adalah ....", opts: ["35", "40", "45", "60"], ans: 1, exp: "Pola loncat 10: 10, 20, 30, 40, 50." },
-    { topic: "7. Pola", q: "Perhatikan pola bentuk:\n🔺 — 🔵 — 🟩 — 🔺 — 🔵 — [ ... ]\nBentuk ke-6 adalah ....", opts: ["🔺 (Segitiga)", "🔵 (Lingkaran)", "🟩 (Persegi)", "⭐ (Bintang)"], ans: 2, exp: "Urutan polanya: Segitiga, Lingkaran, Persegi. Maka setelah Lingkaran adalah Persegi (🟩)." },
-    { topic: "7. Pola", q: "Perhatikan pola arah panah berikut!\n⬆️ — ➡️ — ⬇️ — ⬅️ — ⬆️ — [ ... ]\nArah panah berikutnya adalah ....", opts: ["⬆️", "➡️", "⬇️", "⬅️"], ans: 1, exp: "Polanya berputar searah jarum jam: Atas, Kanan, Bawah, Kiri, Atas, lalu Kanan (➡️)." },
-    { topic: "7. Pola", q: "Susunan gambar atau bentuk yang berulang secara teratur disebut ....", opts: ["Pola", "Satuan", "Puluhan", "Selisih"], ans: 0, exp: "Pola adalah susunan bentuk, warna, atau bilangan yang teratur." },
-
-    // 8. POSISI BENDA (11 Soal)
-    { topic: "8. Posisi Benda", q: "Kucing bersembunyi di bawah meja, sedangkan buku diletakkan di ... meja.", opts: ["Bawah", "Atas", "Dalam", "Belakang"], ans: 1, exp: "Lawan posisi dari di bawah meja adalah di atas meja." },
-    { topic: "8. Posisi Benda", q: "Saat kita berdiri menghadap ke papan tulis, posisi papan tulis berada di ... kita.", opts: ["Belakang", "Depan", "Bawah", "Samping"], ans: 1, exp: "Benda yang kita hadapi berada di depan kita." },
-    { topic: "8. Posisi Benda", q: "Tangan yang biasa digunakan untuk menulis dan bersalaman adalah tangan ....", opts: ["Kiri", "Kanan", "Atas", "Bawah"], ans: 1, exp: "Tangan kanan adalah tangan yang umum digunakan untuk bersalaman dan menulis." },
-    { topic: "8. Posisi Benda", q: "Siti duduk di sebelah kanan Budi. Artinya, Budi duduk di sebelah ... Siti.", opts: ["Depan", "Kiri", "Belakang", "Atas"], ans: 1, exp: "Jika Siti di kanan Budi, maka posisi Budi berada di sebelah kiri Siti." },
-    { topic: "8. Posisi Benda", q: "Bola menggelinding masuk ke kolong kursi. Posisi bola berada di ... kursi.", opts: ["Atas", "Bawah", "Depan", "Samping"], ans: 1, exp: "Kolong kursi adalah bagian bawah kursi." },
-    { topic: "8. Posisi Benda", q: "Lampu gantung terpasang di ... ruang kelas.", opts: ["Bawah", "Atas", "Samping", "Belakang"], ans: 1, exp: "Lampu gantung berada di langit-langit (bagian atas ruangan)." },
-    { topic: "8. Posisi Benda", q: "Edo berbaris tepat di belakang Rani. Artinya, Rani berdiri di ... Edo.", opts: ["Belakang", "Depan", "Samping kiri", "Bawah"], ans: 1, exp: "Karena Edo di belakang Rani, maka Rani berada di depan Edo." },
-    { topic: "8. Posisi Benda", q: "Sepatu dan kaus kaki dipakai di bagian ... tubuh kita.", opts: ["Atas", "Bawah", "Belakang", "Tengah"], ans: 1, exp: "Kaki terletak di bagian bawah tubuh manusia." },
-    { topic: "8. Posisi Benda", q: "Perhatikan susunan benda di meja dari kiri ke kanan:\n[ Pensil ] — [ Buku ] — [ Penghapus ]\nBenda yang berada di sebelah KANAN buku adalah ....", opts: ["Pensil", "Penghapus", "Meja", "Buku"], ans: 1, exp: "Dari kiri ke kanan: Pensil (kiri), Buku (tengah), Penghapus (kanan)." },
-    { topic: "8. Posisi Benda", q: "Berdasarkan susunan [ Pensil ] — [ Buku ] — [ Penghapus ], benda yang berada di sebelah KIRI buku adalah ....", opts: ["Penghapus", "Pensil", "Tas", "Penggaris"], ans: 1, exp: "Di sebelah kiri buku adalah pensil." },
-    { topic: "8. Posisi Benda", q: "Tas sekolah diletakkan di dalam lemari. Kata yang menunjukkan posisi tas adalah ....", opts: ["Di luar", "Di dalam", "Di atas", "Di depan"], ans: 1, exp: "Posisi tas berada di dalam lemari." }
+    // 6. ASAL DAERAH / NEGARA DAN LAGU - 15 Soal
+    { topic: "6. Asal Daerah/Negara & Lagu", q: "Alat musik biola berasal dari negara ....", opts: ["Indonesia", "Italia", "Spanyol", "Jepang"], ans: 1, exp: "Biola modern pertama kali berkembang di negara Italia." },
+    { topic: "6. Asal Daerah/Negara & Lagu", q: "Alat musik gitar dan kastanyet terkenal berasal dari negara ....", opts: ["Italia", "Spanyol", "India", "Tiongkok"], ans: 1, exp: "Gitar dan kastanyet merupakan alat musik khas dari negara Spanyol." },
+    { topic: "6. Asal Daerah/Negara & Lagu", q: "Alat musik tradisional dari Papua yang bentuknya mirip seperti gendang dan dimainkan dengan dipukul adalah ....", opts: ["Angklung", "Tifa", "Sasando", "Kolintang"], ans: 1, exp: "Tifa adalah alat musik pukul dari Papua dan Maluku yang bentuknya menyerupai gendang." },
+    { topic: "6. Asal Daerah/Negara & Lagu", q: "Lagu daerah berjudul 'Ondel-ondel' berasal dari daerah ....", opts: ["Jawa Barat", "DKI Jakarta", "Bali", "Papua"], ans: 1, exp: "Lagu 'Ondel-ondel' adalah lagu daerah khas Betawi (Jakarta)." },
+    { topic: "6. Asal Daerah/Negara & Lagu", q: "Tifa merupakan alat musik ritmis yang berasal dari daerah ....", opts: ["Jawa Tengah", "Papua", "Sumatera Barat", "Kalimantan"], ans: 1, exp: "Tifa berasal dari Papua." },
+    { topic: "6. Asal Daerah/Negara & Lagu", q: "Alat musik ritmis kastanyet yang dimainkan dengan jari tangan berasal dari negara ....", opts: ["Spanyol", "Italia", "Korea", "Belanda"], ans: 0, exp: "Kastanyet berasal dari Spanyol." },
+    { topic: "6. Asal Daerah/Negara & Lagu", q: "Lagu 'Ondel-ondel' menceritakan tentang kesenian boneka besar dari suku ....", opts: ["Sunda", "Betawi (Jakarta)", "Jawa", "Minang"], ans: 1, exp: "Ondel-ondel adalah ikon kesenian masyarakat Betawi di Jakarta." },
+    { topic: "6. Asal Daerah/Negara & Lagu", q: "Manakah pasangan alat musik dan negara asalnya yang BENAR?", opts: ["Biola - Spanyol", "Biola - Italia", "Kastanyet - Italia", "Angklung - Italia"], ans: 1, exp: "Biola berasal dari Italia, sedangkan gitar dan kastanyet dari Spanyol." },
+    { topic: "6. Asal Daerah/Negara & Lagu", q: "Alat musik tifa dari Papua dimainkan dengan cara ....", opts: ["Ditiup", "Dipukul dengan telapak tangan", "Digesek", "Dipetik"], ans: 1, exp: "Tifa dimainkan dengan cara dipukul." },
+    { topic: "6. Asal Daerah/Negara & Lagu", q: "Alat musik angklung yang terbuat dari bambu berasal dari daerah ....", opts: ["Papua", "Jawa Barat", "Jakarta", "Aceh"], ans: 1, exp: "Angklung berasal dari Jawa Barat." },
+    { topic: "6. Asal Daerah/Negara & Lagu", q: "Lagu daerah dari Jakarta yang sangat terkenal selain 'Ondel-ondel' adalah ....", opts: ["Apuse", "Kicir-Kicir", "Ampar-Ampar Pisang", "Yamko Rambe Yamko"], ans: 1, exp: "'Kicir-Kicir' dan 'Ondel-ondel' sama-sama berasal dari Jakarta." },
+    { topic: "6. Asal Daerah/Negara & Lagu", q: "Gitar akustik merupakan alat musik petik yang sangat terkenal dari negara ....", opts: ["Spanyol", "Italia", "Arab", "Rusia"], ans: 0, exp: "Gitar klasik/akustik berasal dari Spanyol." },
+    { topic: "6. Asal Daerah/Negara & Lagu", q: "Bentuk alat musik tifa dari Papua mirip dengan alat musik ....", opts: ["Seruling", "Gendang", "Gitar", "Biola"], ans: 1, exp: "Tifa berbentuk tabung seperti gendang kecil yang dipegang satu tangan dan dipukul tangan lainnya." },
+    { topic: "6. Asal Daerah/Negara & Lagu", q: "Lagu 'Apuse' dan 'Yamko Rambe Yamko' berasal dari daerah yang sama dengan alat musik tifa, yaitu ....", opts: ["Jakarta", "Papua", "Jawa Timur", "Bali"], ans: 1, exp: "Tifa, lagu Apuse, dan Yamko Rambe Yamko berasal dari Papua." },
+    { topic: "6. Asal Daerah/Negara & Lagu", q: "Terhadap alat musik dan lagu daerah dari berbagai daerah di Indonesia, sikap kita sebaiknya ....", opts: ["Mengejeknya", "Bangga dan ikut melestarikannya", "Melupakannya", "Tidak mau mendengarkan"], ans: 1, exp: "Kita harus bangga dan melestarikan kekayaan seni musik daerah." }
 ];
 
 let currentQuestions = [];
@@ -663,7 +659,7 @@ function renderQuestion() {
         feedbackBox.className = `feedback-box ${isCorrect ? "correct" : "wrong"}`;
         feedbackBox.innerHTML = `
             <strong>${isCorrect ? "🌟 Hebat! Jawabanmu Benar!" : `❌ Kurang Tepat! Jawaban benar: ${letters[qData.ans]}. ${qData.opts[qData.ans]}`}</strong><br>
-            <span style="display:inline-block; margin-top:4px;">💡 <em>Cara/Penjelasan:</em> ${qData.exp}</span>
+            <span style="display:inline-block; margin-top:4px;">💡 <em>Penjelasan:</em> ${qData.exp}</span>
         `;
     } else {
         feedbackBox.className = "feedback-box";
@@ -716,7 +712,7 @@ function showResults() {
     document.getElementById("wrongCount").innerText = wrong;
 
     let msg = "";
-    if (score >= 90) msg = "Luar biasa! Kamu pintar sekali berhitung dan siap SAS!";
+    if (score >= 90) msg = "Luar biasa! Kamu pintar sekali seni musik dan siap SAS!";
     else if (score >= 75) msg = "Bagus sekali! Terus berlatih agar nilaimu 100!";
     else msg = "Tetap semangat belajar ya! Yuk coba kerjakan lagi!";
 
@@ -733,7 +729,7 @@ function shareWhatsApp() {
         if (userAnswers[idx] === q.ans) correct++;
     });
     const score = Math.round((correct / currentQuestions.length) * 100);
-    const text = `Halo! Saya *${studentName}* (Kelas 2) sudah selesai mengerjakan Latihan SAS Matematika (${TOTAL_PER_SESSION} Soal Acak).\n\n📊 *Hasil Latihan:*\n• Nilai: *${score}*\n• Benar: ${correct} soal\n• Salah: ${TOTAL_PER_SESSION - correct} soal`;
+    const text = `Halo! Saya *${studentName}* (Kelas 2) sudah selesai mengerjakan Latihan SAS Seni Musik (${TOTAL_PER_SESSION} Soal Acak).\n\n📊 *Hasil Latihan:*\n• Nilai: *${score}*\n• Benar: ${correct} soal\n• Salah: ${TOTAL_PER_SESSION - correct} soal`;
     const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
     window.open(url, "_blank");
 }
