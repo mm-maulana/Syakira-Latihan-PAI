@@ -313,4 +313,1846 @@
                         </div>
                         <div>
                             <div class="text-xs font-extrabold text-amber-600 uppercase">Sesi Latihan 3 • 25 Soal</div>
-                         
+                            <div class="text-lg font-bold text-slate-800">Soal Nomor 51 – 75</div>
+                            <div class="text-xs text-slate-600 font-bold mt-0.5">Permainan Betawi & Ondel-Ondel</div>
+                        </div>
+                    </button>
+
+                    <!-- Sesi 4 -->
+                    <button type="button" onclick="mulaiSesi('sesi4')"
+                        class="btn-ceria text-left bg-white hover:bg-emerald-50/80 p-5 rounded-3xl border-2 border-emerald-200 border-b-4 border-b-betawi-hijau shadow-md flex items-center gap-4 group">
+                        <div class="w-14 h-14 rounded-2xl bg-betawi-hijau text-white font-display font-bold text-2xl flex items-center justify-center shadow group-hover:scale-105 transition flex-shrink-0">
+                            4
+                        </div>
+                        <div>
+                            <div class="text-xs font-extrabold text-betawi-hijau uppercase">Sesi Latihan 4 • 25 Soal</div>
+                            <div class="text-lg font-bold text-slate-800">Soal Nomor 76 – 100</div>
+                            <div class="text-xs text-slate-600 font-bold mt-0.5">Ondel-Ondel & Minuman Bir Pletok</div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Tombol Mode Acak 25 Soal -->
+                <button type="button" onclick="mulaiSesi('acak')"
+                    class="btn-ceria w-full mt-2 bg-gradient-to-r from-betawi-merah via-amber-500 to-betawi-hijau hover:brightness-105 text-white p-5 rounded-3xl border-b-4 border-red-900 shadow-lg flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-4 text-left">
+                        <div class="w-14 h-14 rounded-2xl bg-white text-betawi-merah text-3xl flex items-center justify-center flex-shrink-0 shadow">
+                            🎲
+                        </div>
+                        <div>
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-100">Campuran 5 Topik Kisi-Kisi</div>
+                            <div class="text-lg sm:text-xl font-display font-bold">Mode Acak (25 Soal Pilihan)</div>
+                            <div class="text-xs text-white/95 font-bold">Soal diacak dari seluruh 100 bank soal PLBJ Kelas 2!</div>
+                        </div>
+                    </div>
+                    <span class="text-2xl font-bold hidden sm:inline">➔</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 2. HALAMAN SESI KUIS (TOMBOL BACK, INSTANT FEEDBACK & PETA NOMOR) -->
+        <!-- =================================================================== -->
+        <section id="halamanKuis" class="hidden anim-muncul space-y-5">
+
+            <!-- Panel Informasi Sesi & Progres -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border-2 border-sky-200 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="badgeSesiKuis" class="bg-red-100 text-betawi-merah text-xs font-extrabold px-3 py-1 rounded-full">
+                            Sesi 1 (Soal 1–25)
+                        </span>
+                        <span id="badgeSiswaKuis" class="bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full">
+                            🧒 Siswa (Kelas 2A)
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <span class="bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full">
+                            ⭐ Benar: <span id="skorLangsung">0</span>
+                        </span>
+                        <span class="text-sm sm:text-base font-extrabold text-slate-700">
+                            Soal <span id="nomorSoalSekarang" class="text-betawi-langit text-lg sm:text-xl">1</span>/<span id="totalSoalSesi">25</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Label Topik Kisi-Kisi -->
+                <div class="flex items-center justify-between text-xs font-extrabold text-sky-900 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200">
+                    <span id="labelTopikSoal">Topik 1: Lagu Lenggang Kangkung</span>
+                    <span id="persenProgres">4%</span>
+                </div>
+
+                <!-- Batang Progres -->
+                <div class="w-full bg-slate-200 h-3.5 rounded-full overflow-hidden p-0.5">
+                    <div id="batangProgres" class="bg-gradient-to-r from-betawi-merah via-amber-400 to-betawi-hijau h-full rounded-full transition-all duration-300" style="width: 4%"></div>
+                </div>
+
+                <!-- Peta Nomor Soal 1–25 -->
+                <div class="pt-1">
+                    <div class="text-[11px] font-extrabold text-slate-500 mb-1.5 flex flex-wrap items-center justify-between gap-1">
+                        <span>Klik nomor untuk melihat soal:</span>
+                        <span>🟩 Benar • 🟥 Salah • ⬜ Belum</span>
+                    </div>
+                    <div id="petaNomorSoal" class="flex sm:flex-wrap gap-1.5 overflow-x-auto sembunyi-scrollbar pb-1">
+                        <!-- Tombol nomor 1–25 diisi oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Pertanyaan Utama -->
+            <div class="bg-white rounded-3xl p-5 sm:p-8 kartu-cerah border-4 border-amber-300 space-y-6">
+                <div class="space-y-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-betawi-merah uppercase tracking-wider bg-red-50 border border-red-200 px-3 py-1 rounded-full">
+                        <span>✏️</span> <span>Pertanyaan PLBJ</span>
+                    </span>
+                    <h2 id="teksPertanyaan" class="text-xl sm:text-2xl font-bold text-slate-800 leading-snug">
+                        Memuat soal...
+                    </h2>
+                </div>
+
+                <!-- Pilihan Jawaban A, B, C, D -->
+                <div id="wadahPilihan" class="grid grid-cols-1 gap-3.5">
+                    <!-- Opsi A-D dibuat oleh JavaScript -->
+                </div>
+
+                <!-- Kotak Instant Feedback -->
+                <div id="kotakFeedback" class="hidden rounded-2xl p-4 sm:p-5 border-2 transition-all">
+                    <div class="flex items-start gap-3.5">
+                        <div id="ikonFeedback" class="text-3xl sm:text-4xl flex-shrink-0">🎉</div>
+                        <div class="space-y-1">
+                            <h4 id="judulFeedback" class="font-display font-bold text-lg sm:text-xl">Hebat! Jawabanmu Benar!</h4>
+                            <p class="text-xs font-extrabold uppercase tracking-wider opacity-75">💡 Penjelasan:</p>
+                            <p id="penjelasanFeedback" class="text-sm sm:text-base font-bold leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Navigasi: Kembali (Back) & Lanjut (Next) -->
+            <div class="flex items-center justify-between gap-3 pt-1">
+                <button type="button" id="btnKembali" onclick="soalSebelumnya()"
+                    class="btn-ceria bg-white hover:bg-amber-50 disabled:opacity-40 disabled:pointer-events-none text-slate-800 border-2 border-slate-300 border-b-4 px-5 py-3.5 rounded-2xl font-display font-bold text-base sm:text-lg flex items-center gap-2 shadow">
+                    <span>⬅️</span> <span>Kembali</span>
+                </button>
+
+                <button type="button" id="btnLanjut" onclick="soalBerikutnya()"
+                    class="btn-ceria bg-betawi-hijau hover:bg-green-700 text-white border-b-4 border-green-950 px-6 sm:px-8 py-3.5 rounded-2xl font-display font-bold text-base sm:text-lg flex items-center gap-2 shadow-md ml-auto">
+                    <span id="teksBtnLanjut">Lanjut</span> <span>➡️</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 3. HALAMAN HASIL AKHIR & SHARE KE WHATSAPP                          -->
+        <!-- =================================================================== -->
+        <section id="halamanHasil" class="hidden anim-muncul space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 kartu-cerah border-4 border-amber-400 text-center space-y-6">
+
+                <div class="space-y-2">
+                    <div id="wadahBintang" class="text-4xl sm:text-5xl">⭐⭐⭐</div>
+                    <span id="lencanaSiswa" class="inline-block bg-gradient-to-r from-betawi-merah to-amber-500 text-white text-xs sm:text-sm font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider shadow">
+                        🏆 Juara Budaya Betawi SDN Jatipadang 01
+                    </span>
+                </div>
+
+                <div class="space-y-1">
+                    <h2 id="ucapanHasil" class="text-2xl sm:text-3xl font-display font-bold text-slate-800">
+                        Hebat Sekali!
+                    </h2>
+                    <p id="infoSiswaHasil" class="text-slate-600 font-extrabold text-sm sm:text-base">
+                        Siswa Kelas 2A • Sesi 1 (Soal 1–25)
+                    </p>
+                </div>
+
+                <!-- Lingkaran Nilai Akhir -->
+                <div class="flex justify-center">
+                    <div class="w-40 h-40 rounded-full bg-gradient-to-br from-betawi-merah via-amber-400 to-betawi-hijau p-2 shadow-xl flex items-center justify-center">
+                        <div class="w-full h-full bg-white rounded-full flex flex-col items-center justify-center">
+                            <span class="text-xs font-extrabold text-slate-400 uppercase">Nilai Kamu</span>
+                            <span id="nilaiAkhir" class="text-5xl font-display font-bold text-betawi-merah">100</span>
+                            <span class="text-xs font-extrabold text-slate-400">dari 100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jumlah Benar & Salah -->
+                <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">
+                    <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4">
+                        <div class="text-2xl">✅</div>
+                        <div id="jumlahBenar" class="text-2xl font-display font-bold text-emerald-700">25</div>
+                        <div class="text-xs font-extrabold text-emerald-800 uppercase">Jawaban Benar</div>
+                    </div>
+                    <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4">
+                        <div class="text-2xl">❌</div>
+                        <div id="jumlahSalah" class="text-2xl font-display font-bold text-rose-600">0</div>
+                        <div class="text-xs font-extrabold text-rose-700 uppercase">Jawaban Salah</div>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Per Topik Kisi-Kisi -->
+                <div class="max-w-lg mx-auto text-left bg-amber-50/70 rounded-2xl p-4 border-2 border-amber-200 space-y-2">
+                    <h4 class="text-xs font-extrabold text-slate-600 uppercase tracking-wider">
+                        📊 Ringkasan Nilai per Topik:
+                    </h4>
+                    <div id="ringkasanTopikHasil" class="space-y-2 text-xs sm:text-sm font-extrabold">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Tombol Bagikan Hasil ke WhatsApp & Salin Teks -->
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button type="button" onclick="bagikanKeWhatsApp()"
+                        class="btn-ceria w-full sm:w-auto bg-[#25D366] hover:bg-[#1EBE5D] text-white border-b-4 border-[#128C7E] px-7 py-4 rounded-2xl font-display font-bold text-base sm:text-lg shadow-lg inline-flex items-center justify-center gap-2.5">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                        <span>Bagikan Hasil ke WhatsApp</span>
+                    </button>
+
+                    <button type="button" onclick="salinTeksHasil()"
+                        class="btn-ceria w-full sm:w-auto bg-sky-100 hover:bg-sky-200 text-sky-900 border-2 border-sky-300 border-b-4 px-5 py-4 rounded-2xl font-display font-bold text-base">
+                        📋 Salin Teks Hasil
+                    </button>
+                </div>
+
+                <!-- Tombol Ulangi Sesi & Kembali ke Beranda -->
+                <div class="flex flex-col sm:flex-row justify-center gap-3 pt-3 border-t-2 border-dashed border-slate-200">
+                    <button type="button" onclick="ulangiSesi()"
+                        class="btn-ceria bg-betawi-langit hover:bg-sky-700 text-white border-b-4 border-sky-950 px-6 py-3 rounded-2xl font-display font-bold text-base">
+                        🔄 Ulangi Sesi Ini
+                    </button>
+                    <button type="button" onclick="kembaliKeAwal()"
+                        class="btn-ceria bg-amber-300 hover:bg-amber-200 text-red-950 border-b-4 border-amber-500 px-6 py-3 rounded-2xl font-display font-bold text-base">
+                        📚 Pilih Sesi Lain / Materi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pembahasan Soal pada Sesi Ini -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-sky-200 space-y-4">
+                <h3 class="text-xl font-display font-bold text-slate-800 flex items-center gap-2">
+                    <span>📝</span> Pembahasan Jawaban Sesi Ini
+                </h3>
+                <div id="daftarPembahasan" class="space-y-3">
+                    <!-- Diisi oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Konfirmasi Keluar dari Sesi Kuis -->
+    <div id="modalKonfirmasi" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl border-4 border-amber-400 anim-muncul">
+            <div class="text-5xl">🏠</div>
+            <h3 class="text-xl font-display font-bold text-slate-800">Kembali ke Beranda?</h3>
+            <p class="text-sm text-slate-600 font-bold">
+                Jawaban pada sesi latihan ini akan diulang dari awal jika kamu kembali ke beranda sekarang.
+            </p>
+            <div class="flex gap-3 pt-1">
+                <button type="button" onclick="tutupModalKonfirmasi()"
+                    class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold py-3 rounded-2xl transition">
+                    Lanjut Latihan
+                </button>
+                <button type="button" onclick="kembaliKeAwal()"
+                    class="flex-1 bg-betawi-merah hover:bg-red-700 text-white font-extrabold py-3 rounded-2xl transition">
+                    Ya, Kembali
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifikasi Toast Ramah -->
+    <div id="notifikasiToast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl font-extrabold text-sm z-50 flex items-center gap-2 anim-muncul">
+        <span>💬</span>
+        <span id="teksToast">Pesan</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-5 px-4 text-xs sm:text-sm text-slate-600 font-bold">
+        <p>Latihan SAS Ganjil PLBJ Kelas 2 SD • SDN Jatipadang 01 • Tahun Ajaran 2026/2027</p>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- DATA RINGKASAN MATERI, 100 BANK SOAL & LOGIKA APLIKASI KUIS         -->
+    <!-- =================================================================== -->
+    <script>
+        // -------------------------------------------------------------------
+        // 1. RINGKASAN 5 TOPIK MATERI SESUAI KISI-KISI SDN JATIPADANG 01
+        // -------------------------------------------------------------------
+        const DATA_MATERI = [
+            {
+                judul: "Topik 1: Lagu Lenggang Kangkung",
+                ikon: "🎵",
+                ringkasanSingkat: "Lagu daerah khas Betawi (DKI Jakarta) dengan lirik ceria 'Lenggang kangkung, kangkung di kebon kelapa...'.",
+                poin: [
+                    "🏙️ <b>Asal Lagu:</b> Lagu daerah populer dari <b>DKI Jakarta (Betawi)</b>.",
+                    "🎼 <b>Pencipta Lagu:</b> Tercatat sebagai ciptaan daerah / tanpa nama pencipta resmi (<b>NN / Not Known</b>) yang diwariskan turun-temurun di masyarakat Betawi.",
+                    "🎤 <b>Lirik Lagu:</b> Diawali bait <i>'Lenggang kangkung, kangkung di kebon kelapa...'</i> dan dilanjutkan <i>'...lenggang-lenggang di kebon kelapa'</i>."
+                ]
+            },
+            {
+                judul: "Topik 2: Tari Lenggang Kangkung",
+                ikon: "💃",
+                ringkasanSingkat: "Tari kreasi Betawi yang lincah dengan gerak nandak dua, cendol ijo, dan selancar serta kostum meriah.",
+                poin: [
+                    "👣 <b>Gerak Dasar Tari:</b> Mengenal gerak <b>nandak dua</b>, <b>cendol ijo</b>, dan <b>selancar</b> yang dilakukan dengan ceria dan berirama.",
+                    "👗 <b>Kostum Penari:</b> Mengenakan <b>kebaya atau baju kurung</b> warna cerah, <b>kain batik atau sarung</b>, <b>selendang</b>, serta hiasan kepala <b>kembang kelapa</b>.",
+                    "🖐️ <b>Gerak Dasar Tangan:</b> Mengayun, melenggang, membuka telapak tangan, atau menggerakkan selendang dengan luwes sesuai irama."
+                ]
+            },
+            {
+                judul: "Topik 3: Permainan Tradisional Betawi",
+                ikon: "🎲",
+                ringkasanSingkat: "Permainan tradisional Betawi seperti Dampu Bulan dan Damdas Tiga Batu yang melatih kerja sama dan kejujuran.",
+                poin: [
+                    "🧩 <b>Jenis & Asal Permainan:</b> <b>Dampu Bulan</b> dan <b>Damdas Tiga Batu</b> berasal dari daerah <b>Betawi (DKI Jakarta)</b>.",
+                    "👥 <b>Jumlah Pemain Minimal:</b> Dimainkan minimal oleh <b>2 orang pemain</b> (bisa juga lebih banyak).",
+                    "⬜ <b>Arena Dampu Bulan:</b> Berbentuk gabungan persegi/kotak dan bagian puncak menyerupai bulan/kubah, lengkap dengan <b>kotak tempat berputar</b> (kubah/puncak) dan digambar memakai kapur atau arang di lantai/tanah.",
+                    "🪨 <b>Arena Damdas Tiga Batu:</b> Arena garis/papan permainan dengan <b>3 batu</b> (atau biji/kerikil) yang diatur untuk menyusun barisan sejajar.",
+                    "✊ <b>Perbedaan Suit & Gambreng:</b> <b>Suit</b> menggunakan jari jempol, telunjuk, dan kelingking (gajah, orang, semut); <b>Gambreng</b> menggunakan telapak tangan terbuka (atas/bawah atau depan/belakang).",
+                    "💖 <b>Nilai Luhur:</b> Melatih sikap <b>cermat, sabar, jujur, berpikir cerdas, kerja keras, dan saling menghargai</b>."
+                ]
+            },
+            {
+                judul: "Topik 4: Ondel-Ondel",
+                ikon: "🏮",
+                ringkasanSingkat: "Boneka raksasa khas DKI Jakarta (dahulu disebut barongan) berkerangka bambu dan berambut ijuk.",
+                poin: [
+                    "🎭 <b>Kesenian & Nama Dahulu:</b> Kesenian <b>boneka raksasa khas DKI Jakarta</b>; nama dahulunya disebut <b>barongan</b>.",
+                    "🎋 <b>Bahan Kerangka & Rambut:</b> Kerangka tubuh terbuat dari <b>anyaman bambu</b> agar ringan dipikul, dan rambutnya yang hitam serta kaku terbuat dari <b>ijuk</b>.",
+                    "📏 <b>Tinggi Rata-Rata:</b> Tinggi ondel-ondel rata-rata sekitar <b>2,5 meter</b>.",
+                    "💐 <b>Hiasan Kepala:</b> Dihiasi <b>kembang kelapa</b> warna-warni di sekeliling kepala serta <b>hiasan tusuk</b>/mahkota.",
+                    "🥁 <b>Musik Pengiring:</b> Selain <b>tanjidor</b>, sering diiringi <b>rebana, pencak, gendang, dan terompet</b>.",
+                    "👨👩 <b>Ciri Pembeda Laki-Laki & Perempuan:</b> Laki-laki umumnya berwajah <b>merah</b>, berkumis, dan pakaian khas laki-laki; perempuan umumnya berwajah <b>putih</b>, tanpa kumis, dengan pakaian dan hiasan perempuan."
+                ]
+            },
+            {
+                judul: "Topik 5: Minuman Bir Pletok",
+                ikon: "🥤",
+                ringkasanSingkat: "Minuman tradisional hangat khas Betawi yang sehat, menyegarkan, dan tidak mengandung alkohol.",
+                poin: [
+                    "🌿 <b>Tiga Bahan Rempah Utama:</b> Terbuat dari rempah-rempah pilihan seperti <b>jahe</b>, <b>kayu manis</b>, dan <b>kayu secang</b> (serta bumbu rempah Betawi lainnya).",
+                    "🔥 <b>Sifat & Manfaat:</b> Minuman tradisional khas Betawi yang menghangatkan tubuh, menyegarkan, dan <b>tidak mengandung alkohol</b>."
+                ]
+            }
+        ];
+
+        // -------------------------------------------------------------------
+        // 2. BANK 100 SOAL PILIHAN GANDA KETAT SESUAI KISI-KISI (SOAL 1 - 100)
+        // -------------------------------------------------------------------
+        const BANK_SOAL = [
+            // ================= TOPIK 1: LAGU LENGGANG KANGKUNG (SOAL 1 - 15) =================
+            {
+                id: 1,
+                topik: "1. Lagu Lenggang Kangkung",
+                pertanyaan: "Lagu 'Lenggang Kangkung' merupakan lagu daerah yang berasal dari ....",
+                pilihan: ["DKI Jakarta (Betawi)", "Bali", "Papua", "Sumatera Barat"],
+                jawaban: 0,
+                penjelasan: "Lagu Lenggang Kangkung berasal dari daerah Betawi, DKI Jakarta."
+            },
+            {
+                id: 2,
+                topik: "1. Lagu Lenggang Kangkung",
+                pertanyaan: "Siapakah pencipta lagu daerah 'Lenggang Kangkung' yang biasa ditulis di buku lagu?",
+                pilihan: ["NN (ciptaan daerah tanpa nama pencipta)", "W.R. Supratman", "Ibu Sud", "Kusbini"],
+                jawaban: 0,
+                penjelasan: "Lagu Lenggang Kangkung merupakan lagu daerah Betawi yang penciptanya tidak diketahui (ditulis NN)."
+            },
+            {
+                id: 3,
+                topik: "1. Lagu Lenggang Kangkung",
+                pertanyaan: "Lengkapi lirik lagu berikut: 'Lenggang kangkung, kangkung di kebon ....'",
+                pilihan: ["kelapa", "mangga", "pisang", "pepaya"],
+                jawaban: 0,
+                penjelasan: "Bait awalnya berbunyi: 'Lenggang kangkung, kangkung di kebon kelapa'."
+            },
+            {
+                id: 4,
+                topik: "1. Lagu Lenggang Kangkung",
+                question_type: "mc",
+                pertanyaan: "Lanjutan yang tepat setelah 'Lenggang kangkung, kangkung di kebon kelapa' adalah ....",
+                pilihan: [
+                    "Lenggang-lenggang di kebon kelapa",
+                    "Burung kakak tua hinggap di jendela",
+                    "Naik-naik ke puncak gunung",
+                    "Potong bebek angsa masak di kuali"
+                ],
+                jawaban: 0,
+                penjelasan: "Lirik lanjutannya adalah 'Lenggang-lenggang di kebon kelapa'."
+            },
+            {
+                id: 5,
+                topik: "1. Lagu Lenggang Kangkung",
+                pertanyaan: "Suasana lagu 'Lenggang Kangkung' saat dinyanyikan terasa ....",
+                pilihan: ["Ceria dan gembira", "Sedih dan menangis", "Menakutkan", "Sangat lambat seperti lagu tidur"],
+                jawaban: 0,
+                penjelasan: "Lagu Lenggang Kangkung bernuansa ceria, riang, dan bersemangat."
+            },
+            {
+                id: 6,
+                topik: "1. Lagu Lenggang Kangkung",
+                pertanyaan: "Kata 'kangkung' pada lirik lagu Lenggang Kangkung merupakan nama ....",
+                pilihan: ["Sayuran hijau", "Alat musik", "Pakaian adat", "Senjata tradisional"],
+                jawaban: 0,
+                penjelasan: "Kangkung adalah jenis sayuran hijau yang sering tumbuh di kebun atau air."
+            },
+            {
+                id: 7,
+                topik: "1. Lagu Lenggang Kangkung",
+                pertanyaan: "Dalam lirik 'kangkung di kebon kelapa', kata 'kebon' memiliki arti ....",
+                pilihan: ["Kebun", "Sungai", "Sekolah", "Pasar"],
+                jawaban: 0,
+                penjelasan: "Dalam bahasa sehari-hari Betawi, 'kebon' berarti kebun."
+            },
+            {
+                id: 8,
+                topik: "1. Lagu Lenggang Kangkung",
+                pertanyaan: "Lagu Lenggang Kangkung termasuk kekayaan budaya dari suku ....",
+                pilihan: ["Betawi", "Asmat", "Dayak", "Bugis"],
+                jawaban: 0,
+                penjelasan: "Lagu Lenggang Kangkung adalah lagu tradisional khas masyarakat Betawi di Jakarta."
+            },
+            {
+                id: 9,
+                topik: "1. Lagu Lenggang Kangkung",
+                pertanyaan: "Saat menyanyikan lagu 'Lenggang Kangkung' di kelas, sikap kita sebaiknya ....",
+                pilihan: [
+                    "Bernyanyi dengan riang dan mengikuti irama",
+                    "Berteriak agar mengganggu teman",
+                    "Menutup telinga sambil marah",
+                    "Makan permen saat bernyanyi"
+                ],
+                jawaban: 0,
+                penjelasan: "Menyanyikan lagu daerah dengan ceria dan tertib membuat suasana kelas menyenangkan."
+            },
+            {
+                id: 10,
+                topik: "1. Lagu Lenggang Kangkung",
+                pertanyaan: "Pohon yang disebutkan bersama kangkung pada awal lagu Lenggang Kangkung adalah pohon ....",
+                pilihan: ["Kelapa", "Beringin", "Jati", "Cemara"],
+                jawaban: 0,
+                penjelasan: "Liriknya menyebut 'kangkung di kebon kelapa'."
+            },
+            {
+                id: 11,
+                topik: "1. Lagu Lenggang Kangkung",
+                pertanyaan: "Kata 'lenggang' dalam lagu Lenggang Kangkung menggambarkan gerak yang ....",
+                pilihan: [
+                    "Berayun pelan dan luwes",
+                    "Melompat tinggi sekali",
+                    "Berlari kencang menabrak",
+                    "Diam membeku tanpa gerak"
+                ],
+                jawaban: 0,
+                penjelasan: "Lenggang berarti bergerak mengayun dengan luwes dan berirama."
+            },
+            {
+                id: 12,
+                topik: "1. Lagu Lenggang Kangkung",
+                pertanyaan: "Ketika teman menyanyikan lagu 'Lenggang Kangkung' di depan kelas, kita memberi ....",
+                pilihan: ["Tepuk tangan dan semangat", "Ejekan", "Sorakan tidak sopan", "Gangguan"],
+                jawaban: 0,
+                penjelasan: "Memberi tepuk tangan menunjukkan kita menghargai penampilan teman."
+            },
+            {
+                id: 13,
+                topik: "1. Lagu Lenggang Kangkung",
+                pertanyaan: "Lagu 'Lenggang Kangkung' sering dijadikan iringan untuk ....",
+                pilihan: ["Tari Lenggang Kangkung", "Lomba balap karung", "Senam pagi di kolam", "Bermain kelereng"],
+                jawaban: 0,
+                penjelasan: "Lagu Lenggang Kangkung selaras dengan gerak Tari Lenggang Kangkung."
+            },
+            {
+                id: 14,
+                topik: "1. Lagu Lenggang Kangkung",
+                pertanyaan: "Lirik 'Lenggang kangkung, kangkung di kebon kelapa' diakhiri dengan kata ....",
+                pilihan: ["kelapa", "mangga", "rambutan", "duku"],
+                jawaban: 0,
+                penjelasan: "Kata terakhir pada baris pertama lirik tersebut adalah 'kelapa'."
+            },
+            {
+                id: 15,
+                topik: "1. Lagu Lenggang Kangkung",
+                pertanyaan: "Sebagai siswa SDN Jatipadang 01 di Jakarta, kita melestarikan lagu Lenggang Kangkung dengan cara ....",
+                pilihan: [
+                    "Mempelajari dan menyanyikannya dengan senang hati",
+                    "Melupakannya karena bukan game",
+                    "Mengejek lagu daerah sendiri",
+                    "Menolak belajar PLBJ"
+                ],
+                jawaban: 0,
+                penjelasan: "Mempelajari dan menyanyikan lagu daerah adalah cara sederhana melestarikan budaya Betawi."
+            },
+
+            // ================= TOPIK 2: TARI LENGGANG KANGKUNG (SOAL 16 - 35) =================
+            {
+                id: 16,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Manakah yang termasuk gerak dasar pada Tari Lenggang Kangkung?",
+                pilihan: ["Nandak dua", "Push up", "Guling depan", "Lari estafet"],
+                jawaban: 0,
+                penjelasan: "Nandak dua adalah salah satu gerak dasar pada Tari Lenggang Kangkung."
+            },
+            {
+                id: 17,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Selain nandak dua, gerak dasar Tari Lenggang Kangkung yang dipelajari adalah ....",
+                pilihan: ["Cendol ijo dan selancar", "Tarik tambang", "Lempar lembing", "Lompat jauh"],
+                jawaban: 0,
+                penjelasan: "Cendol ijo dan selancar merupakan bagian dari gerak dasar Tari Lenggang Kangkung."
+            },
+            {
+                id: 18,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Nama gerak dasar Tari Lenggang Kangkung yang terdengar seperti nama minuman Betawi adalah ....",
+                pilihan: ["Cendol ijo", "Selancar", "Nandak dua", "Saman"],
+                jawaban: 0,
+                penjelasan: "Gerak tersebut dinamakan gerak cendol ijo."
+            },
+            {
+                id: 19,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Salah satu gerak dasar pada Tari Lenggang Kangkung yang disebut 'selancar' menari dengan gerak yang ....",
+                pilihan: ["Lincah dan mengalir", "Kaku seperti patung", "Tidur terlentang", "Melompat ke meja"],
+                jawaban: 0,
+                penjelasan: "Gerak selancar pada Tari Lenggang Kangkung ditarikan dengan lincah mengikuti irama."
+            },
+            {
+                id: 20,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Pakaian atasan yang biasa dipakai penari Tari Lenggang Kangkung adalah ....",
+                pilihan: ["Kebaya atau baju kurung", "Jaket tebal musim dingin", "Kaos olahraga bola", "Jas hujan plastik"],
+                jawaban: 0,
+                penjelasan: "Penari Tari Lenggang Kangkung memakai kebaya atau baju kurung yang indah."
+            },
+            {
+                id: 21,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Kain bawahan yang serasi dipakai bersama kebaya atau baju kurung pada Tari Lenggang Kangkung adalah ....",
+                pilihan: ["Kain batik atau sarung", "Celana pendek renang", "Celana jeans robek", "Rok mini sekolah"],
+                jawaban: 0,
+                penjelasan: "Penari mengenakan kain batik atau sarung sebagai bawahan kostum tari."
+            },
+            {
+                id: 22,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Kain panjang yang diikatkan di pinggang atau dipegang tangan penari Tari Lenggang Kangkung disebut ....",
+                pilihan: ["Selendang", "Topi baja", "Sarung tinju", "Kaus kaki"],
+                jawaban: 0,
+                penjelasan: "Selendang menjadi perlengkapan khas yang memperindah gerak tari."
+            },
+            {
+                id: 23,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Hiasan kepala berwarna-warni yang biasa dipakai pada kostum tari Betawi adalah ....",
+                pilihan: ["Kembang kelapa", "Mahkota raja Eropa", "Topi koki putih", "Helm pengendara"],
+                jawaban: 0,
+                penjelasan: "Kembang kelapa adalah hiasan berwarna cerah khas budaya Betawi."
+            },
+            {
+                id: 24,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Contoh gerak dasar tangan yang tepat dalam menarikan Lenggang Kangkung adalah ....",
+                pilihan: [
+                    "Mengayun dan melenggangkan tangan dengan luwes",
+                    "Mengepalkan tangan untuk memukul",
+                    "Menutup mata sambil memukul meja",
+                    "Menggaruk kepala terus-menerus"
+                ],
+                jawaban: 0,
+                penjelasan: "Gerak dasar tangan dilakukan dengan ayunan luwes dan selaras dengan irama."
+            },
+            {
+                id: 25,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Saat melakukan gerak dasar tangan dalam Tari Lenggang Kangkung, jari-jari tangan terlihat ....",
+                pilihan: ["Luwes dan tidak kaku", "Kaku seperti papan", "Menarik baju teman", "Menunjuk muka teman"],
+                jawaban: 0,
+                penjelasan: "Gerakan tangan yang luwes membuat tarian tampak anggun dan ceria."
+            },
+            {
+                id: 26,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Ekspresi wajah yang sesuai saat menarikan Tari Lenggang Kangkung adalah ....",
+                pilihan: ["Tersenyum ceria", "Cemberut marah", "Mengantuk berat", "Menangis tersedu"],
+                jawaban: 0,
+                penjelasan: "Wajah tersenyum ceria mencerminkan semangat gembira dari Tari Lenggang Kangkung."
+            },
+            {
+                id: 27,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Jika gerakan tangan melenggang ke kanan dan ke kiri, maka gerakan tubuhnya ....",
+                pilihan: [
+                    "Menyesuaikan arah gerak secara seimbang",
+                    "Jatuh ke lantai dengan sengaja",
+                    "Menabrak dinding kelas",
+                    "Berlari keluar ruangan"
+                ],
+                jawaban: 0,
+                penjelasan: "Gerak tangan dan tubuh perlu seimbang agar tarian terlihat rapi."
+            },
+            {
+                id: 28,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Gerak dasar 'nandak dua' merupakan salah satu gerak dalam tarian daerah ....",
+                pilihan: ["Betawi", "Sunda", "Jawa Tengah", "Bali"],
+                jawaban: 0,
+                penjelasan: "Nandak dua adalah gerak dasar yang dikenal pada tari Betawi seperti Lenggang Kangkung."
+            },
+            {
+                id: 29,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Warna kostum penari Tari Lenggang Kangkung biasanya terlihat ....",
+                pilihan: ["Cerah dan menarik", "Hitam kelam seluruhnya", "Abu-abu kusam", "Cokelat tanah saja"],
+                jawaban: 0,
+                penjelasan: "Kostum tari Betawi umumnya berwarna cerah dan meriah."
+            },
+            {
+                id: 30,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Agar gerakan selendang terlihat indah saat menari, kita menggerakkannya dengan ....",
+                pilihan: ["Perlahan dan berirama", "Diseret di lantai kotor", "Diikatkan ke kaki kursi", "Dilempar ke atas genteng"],
+                jawaban: 0,
+                penjelasan: "Mengayun selendang secara berirama membuat gerakan tarian semakin hidup."
+            },
+            {
+                id: 31,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Ketika berlatih Tari Lenggang Kangkung bersama teman, kita harus ....",
+                pilihan: [
+                    "Menjaga jarak agar tidak saling bertabrakan",
+                    "Menyenggol teman dengan keras",
+                    "Mendorong teman hingga jatuh",
+                    "Berjalan mundur sambil menutup mata"
+                ],
+                jawaban: 0,
+                penjelasan: "Menjaga jarak saat berlatih menari penting agar aman dan tidak saling bertabrakan."
+            },
+            {
+                id: 32,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Gerak dasar tari yang terdiri dari beberapa langkah berpola seperti nandak dua, cendol ijo, dan selancar dipelajari dengan ....",
+                pilihan: ["Rajin berlatih", "Malas bergerak", "Tidur di kelas", "Menangis"],
+                jawaban: 0,
+                penjelasan: "Gerak dasar tari akan mudah dikuasai jika kita rajin berlatih."
+            },
+            {
+                id: 33,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Manakah pasangan bagian kostum penari Tari Lenggang Kangkung yang tepat?",
+                pilihan: [
+                    "Kebaya dan kain batik",
+                    "Celana renang dan topi renang",
+                    "Baju tidur dan sandal jepit",
+                    "Jas hujan dan sepatu bot"
+                ],
+                jawaban: 0,
+                penjelasan: "Kebaya dan kain batik adalah padanan busana tradisional yang sesuai."
+            },
+            {
+                id: 34,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Saat mengayunkan tangan pada Tari Lenggang Kangkung, gerakan kita mengikuti ....",
+                pilihan: ["Irama musik atau lagu", "Suara klakson sembarangan", "Keinginan marah", "Suara hujan deras"],
+                jawaban: 0,
+                penjelasan: "Gerak tari selalu selaras dengan irama lagu/musik pengiringnya."
+            },
+            {
+                id: 35,
+                topik: "2. Tari Lenggang Kangkung",
+                pertanyaan: "Setelah selesai menari Lenggang Kangkung, selendang dan kostum sebaiknya ....",
+                pilihan: [
+                    "Dilipat dan dirapikan kembali",
+                    "Dibuang begitu saja di lantai",
+                    "Diremas hingga kusut",
+                    "Dibawa pulang tanpa izin"
+                ],
+                jawaban: 0,
+                penjelasan: "Merapikan perlengkapan setelah menari menunjukkan sikap tanggung jawab."
+            },
+
+            // ================= TOPIK 3: PERMAINAN TRADISIONAL BETAWI (SOAL 36 - 65) =================
+            {
+                id: 36,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Permainan tradisional 'Dampu Bulan' dan 'Damdas Tiga Batu' berasal dari daerah ....",
+                pilihan: ["Betawi (DKI Jakarta)", "Kalimantan Timur", "Maluku", "Aceh"],
+                jawaban: 0,
+                penjelasan: "Dampu Bulan dan Damdas Tiga Batu merupakan permainan tradisional khas Betawi."
+            },
+            {
+                id: 37,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Jumlah pemain minimal untuk memainkan Dampu Bulan atau Damdas Tiga Batu adalah ....",
+                pilihan: ["2 orang", "10 orang", "20 orang", "50 orang"],
+                jawaban: 0,
+                penjelasan: "Permainan ini dapat dimainkan minimal oleh 2 orang pemain."
+            },
+            {
+                id: 38,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Bentuk arena permainan Dampu Bulan di bagian atas/puncaknya menyerupai ....",
+                pilihan: ["Bulan atau kubah", "Segitiga sama sisi", "Lingkaran penuh tanpa garis", "Bintang lima"],
+                jawaban: 0,
+                penjelasan: "Arena Dampu Bulan terdiri dari petak-petak persegi dan bagian atas melengkung seperti bulan/kubah."
+            },
+            {
+                id: 39,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Pada arena permainan Dampu Bulan, bagian puncak yang melengkung disebut ....",
+                pilihan: ["Kotak tempat berputar (kubah/bulan)", "Garis finis lari", "Tiang gawang", "Kolam air"],
+                jawaban: 0,
+                penjelasan: "Bagian atas arena Dampu Bulan menjadi kotak tempat berputar bagi pemain."
+            },
+            {
+                id: 40,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Bagaimana cara membuat garis arena Dampu Bulan di lantai atau halaman?",
+                pilihan: [
+                    "Menggambar garis petak dan bagian atasnya memakai kapur atau arang",
+                    "Memotong lantai dengan gergaji besi",
+                    "Menempelkan paku di tengah jalan",
+                    "Menggali lubang sedalam dua meter"
+                ],
+                jawaban: 0,
+                penjelasan: "Garis arena Dampu Bulan digambar menggunakan kapur tulis atau arang agar jelas terlihat."
+            },
+            {
+                id: 41,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Permainan 'Damdas Tiga Batu' menggunakan benda kecil seperti batu/kerikil sebanyak ....",
+                pilihan: ["3 batu", "15 batu", "20 batu", "30 batu"],
+                jawaban: 0,
+                penjelasan: "Sesuai namanya, Damdas Tiga Batu menggunakan 3 batu di atas arena garis permainan."
+            },
+            {
+                id: 42,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Arena permainan Damdas Tiga Batu dibuat dengan cara ....",
+                pilihan: [
+                    "Membuat pola garis dan titik/persimpangan tempat menggeser batu",
+                    "Membuat kolam renang kecil",
+                    "Menyusun kursi melingkar",
+                    "Memasang jaring badminton"
+                ],
+                jawaban: 0,
+                penjelasan: "Arena Damdas Tiga Batu berupa garis-garis yang menjadi jalur menggeser batu."
+            },
+            {
+                id: 43,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Perbedaan utama antara 'suit' dan 'gambreng' adalah ....",
+                pilihan: [
+                    "Suit memakai jari jempol, telunjuk, kelingking; gambreng memakai telapak tangan terbuka",
+                    "Suit memakai bola sepak; gambreng memakai raket",
+                    "Suit dilakukan sambil tidur; gambreng sambil berenang",
+                    "Tidak ada perbedaan sama sekali"
+                ],
+                jawaban: 0,
+                penjelasan: "Suit menggunakan tiga jari (jempol, telunjuk, kelingking), sedangkan gambreng menggunakan telapak tangan terbuka."
+            },
+            {
+                id: 44,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Dalam permainan 'suit' Betawi, simbol jari telunjuk melambangkan ....",
+                pilihan: ["Orang", "Gajah", "Semut", "Kucing"],
+                jawaban: 0,
+                penjelasan: "Dalam suit Betawi, jempol melambangkan gajah, telunjuk melambangkan orang, dan kelingking melambangkan semut."
+            },
+            {
+                id: 45,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Dalam permainan 'suit' Betawi, simbol jempol (ibu jari) melambangkan ....",
+                pilihan: ["Gajah", "Semut", "Burung", "Ikan"],
+                jawaban: 0,
+                penjelasan: "Jempol melambangkan gajah yang mengalahkan orang (telunjuk)."
+            },
+            {
+                id: 46,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Dalam permainan 'suit' Betawi, simbol kelingking melambangkan ....",
+                pilihan: ["Semut", "Gajah", "Harimau", "Kuda"],
+                jawaban: 0,
+                penjelasan: "Kelingking melambangkan semut yang dapat mengalahkan gajah (jempol)."
+            },
+            {
+                id: 47,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Manakah yang termasuk nilai luhur dalam permainan tradisional Betawi?",
+                pilihan: ["Jujur dan sabar", "Curang dan pemarah", "Pelit dan sombong", "Malas dan ceroboh"],
+                jawaban: 0,
+                penjelasan: "Permainan tradisional mengajarkan nilai luhur seperti jujur, sabar, cermat, dan saling menghargai."
+            },
+            {
+                id: 48,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Saat bermain Dampu Bulan, kita harus melompat dengan hati-hati agar tidak menginjak garis. Sikap ini melatih ....",
+                pilihan: ["Cermat", "Ceroboh", "Sombong", "Marah"],
+                jawaban: 0,
+                penjelasan: "Memperhatikan garis petak saat melompat melatih sikap cermat dan teliti."
+            },
+            {
+                id: 49,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Menunggu giliran bermain dengan tenang tanpa mendorong teman menunjukkan sikap ....",
+                pilihan: ["Sabar", "Tergesa-gesa merusak", "Iri hati", "Tidak peduli"],
+                jawaban: 0,
+                penjelasan: "Menunggu giliran dengan tertib adalah contoh sikap sabar."
+            },
+            {
+                id: 50,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Mengakui jika kaki menginjak garis saat bermain Dampu Bulan merupakan contoh sikap ....",
+                pilihan: ["Jujur", "Bohong", "Curang", "Malu-maluin"],
+                jawaban: 0,
+                penjelasan: "Berkata apa adanya saat melanggar aturan adalah wujud kejujuran."
+            },
+            {
+                id: 51,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Memikirkan langkah terbaik agar batu cepat tersusun pada Damdas Tiga Batu melatih ....",
+                pilihan: ["Berpikir cerdas", "Menyerah sebelum mulai", "Menyontek teman", "Tidur di arena"],
+                jawaban: 0,
+                penjelasan: "Menyusun strategi langkah permainan melatih kemampuan berpikir cerdas."
+            },
+            {
+                id: 52,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Berusaha sungguh-sungguh menyelesaikan giliran permainan tanpa mudah putus asa mencerminkan ....",
+                pilihan: ["Kerja keras", "Bermalas-malasan", "Menangis marah", "Merusak arena"],
+                jawaban: 0,
+                penjelasan: "Berusaha dengan sungguh-sungguh mencerminkan nilai kerja keras."
+            },
+            {
+                id: 53,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Tidak mengejek teman yang kalah saat suit, gambreng, atau Dampu Bulan menunjukkan sikap ....",
+                pilihan: ["Saling menghargai", "Sombong", "Dendam", "Tidak sopan"],
+                jawaban: 0,
+                penjelasan: "Menghargai sesama pemain membuat permainan rukun dan menyenangkan."
+            },
+            {
+                id: 54,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Saat melakukan gambreng, dua pemain membuka telapak tangan dengan sisi atas atau bawah. Cara ini dipakai untuk ....",
+                pilihan: [
+                    "Menentukan giliran atau membagi kelompok secara adil",
+                    "Memasak makanan di dapur",
+                    "Mencuci piring kotor",
+                    "Menyapu halaman rumah"
+                ],
+                jawaban: 0,
+                penjelasan: "Gambreng dan suit digunakan untuk menentukan giliran atau kelompok dengan adil."
+            },
+            {
+                id: 55,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Benda kecil seperti gacuk/kreweng pada Dampu Bulan digunakan untuk ....",
+                pilihan: [
+                    "Dilempar ke petak sasaran sesuai aturan permainan",
+                    "Dilempar ke kaca jendela rumah",
+                    "Dimakan saat bermain",
+                    "Disembunyikan agar tidak bisa main"
+                ],
+                jawaban: 0,
+                penjelasan: "Gacuk atau batu pipih dilempar ke petak sasaran sesuai aturan Dampu Bulan."
+            },
+            {
+                id: 56,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Jika arena Dampu Bulan digambar dengan kapur di halaman sekolah, setelah selesai bermain kita ....",
+                pilihan: [
+                    "Menjaga kebersihan dan tidak membuat onar",
+                    "Memecahkan kaca sekolah",
+                    "Membuang sampah sembarangan",
+                    "Memukul teman"
+                ],
+                jawaban: 0,
+                penjelasan: "Bermain secara tertib dan menjaga lingkungan adalah sikap terpuji."
+            },
+            {
+                id: 57,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Mengapa kita perlu melestarikan permainan Dampu Bulan dan Damdas Tiga Batu?",
+                pilihan: [
+                    "Karena merupakan warisan budaya Betawi yang menyehatkan dan melatih sikap baik",
+                    "Karena tidak boleh bermain bersama teman",
+                    "Karena membuat kita lupa belajar",
+                    "Karena harganya sangat mahal"
+                ],
+                jawaban: 0,
+                penjelasan: "Permainan tradisional Betawi melatih gerak tubuh, kecermatan, dan nilai luhur."
+            },
+            {
+                id: 58,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Di manakah letak kotak tempat berputar pada arena Dampu Bulan?",
+                pilihan: [
+                    "Di bagian atas/puncak arena Dampu Bulan",
+                    "Di atas genteng rumah tetangga",
+                    "Di dalam tas sekolah",
+                    "Di bawah tempat tidur"
+                ],
+                jawaban: 0,
+                penjelasan: "Bagian atas/puncak arena Dampu Bulan menjadi tempat berputar sesuai aturan permainan."
+            },
+            {
+                id: 59,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Jika terjadi perbedaan pendapat saat bermain, cara terbaik menyelesaikannya adalah ....",
+                pilihan: [
+                    "Berbicara baik-baik dan saling menghargai",
+                    "Berkelahi dan berteriak",
+                    "Merobek buku teman",
+                    "Mengambek lalu merusak mainan"
+                ],
+                jawaban: 0,
+                penjelasan: "Menyelesaikan masalah secara baik-baik mencerminkan sikap saling menghargai."
+            },
+            {
+                id: 60,
+                topik: "3. Permainan Tradisional Betawi",
+                pertanyaan: "Damdas Tiga Batu termasuk permainan tradisional yang mengutamakan ....",
+                pilihan: [
+                    "Ketepatan langkah dan kecermatan berpikir",
+                    "Berlari secepat kilat menabrak",
+                    "Berteriak paling keras",
+                    "Berbohong kepada teman"
+                ],
+                jawaban: 0,
+                penjelasan: "Damdas Tiga Batu melatih kecermatan dan ketepatan langkah."
+            },
+
+            // ================= TOPIK 4: ONDEL-ONDEL (SOAL 61 - 88) =================
+            {
+                id: 61,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Ondel-ondel adalah kesenian tradisional berupa boneka raksasa khas ....",
+                pilihan: ["DKI Jakarta", "Bali", "Nusa Tenggara Barat", "Sulawesi Selatan"],
+                jawaban: 0,
+                penjelasan: "Ondel-ondel merupakan ikon kesenian boneka raksasa khas DKI Jakarta (Betawi)."
+            },
+            {
+                id: 62,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Pada zaman dahulu, ondel-ondel disebut dengan nama ....",
+                pilihan: ["Barongan", "Wayang kulit", "Reog", "Kuda lumping"],
+                jawaban: 0,
+                penjelasan: "Nama dahulu ondel-ondel adalah barongan."
+            },
+            {
+                id: 63,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Kerangka tubuh ondel-ondel dibuat dari bahan ....",
+                pilihan: ["Anyaman bambu", "Besi baja berat", "Kaca tebal", "Batako semen"],
+                jawaban: 0,
+                penjelasan: "Kerangka tubuh ondel-ondel dibuat dari anyaman bambu agar cukup ringan saat dipikul."
+            },
+            {
+                id: 64,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Mengapa kerangka tubuh ondel-ondel dibuat dari anyaman bambu?",
+                pilihan: [
+                    "Agar tidak terlalu berat saat digerakkan atau dipikul oleh orang di dalamnya",
+                    "Agar bisa meleleh di bawah matahari",
+                    "Agar tidak bisa berdiri tegak",
+                    "Agar mudah pecah jika jatuh"
+                ],
+                jawaban: 0,
+                penjelasan: "Anyaman bambu kuat namun relatif ringan sehingga bisa digerakkan oleh orang di dalamnya."
+            },
+            {
+                id: 65,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Bagian rambut ondel-ondel yang hitam dan kaku terbuat dari ....",
+                pilihan: ["Ijuk", "Kapas putih", "Bulu ayam", "Kertas tisu"],
+                jawaban: 0,
+                penjelasan: "Rambut ondel-ondel yang berwarna hitam dan kaku terbuat dari ijuk."
+            },
+            {
+                id: 66,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Tinggi rata-rata ondel-ondel adalah sekitar ....",
+                pilihan: ["2,5 meter", "30 sentimeter", "10 sentimeter", "20 meter"],
+                jawaban: 0,
+                penjelasan: "Tinggi rata-rata ondel-ondel sekitar 2,5 meter sehingga tampak seperti boneka raksasa."
+            },
+            {
+                id: 67,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Hiasan kepala yang mekar berwarna-warni pada ondel-ondel disebut ....",
+                pilihan: ["Kembang kelapa", "Kembang sepatu", "Daun pisang", "Ranting kering"],
+                jawaban: 0,
+                penjelasan: "Hiasan kepala yang mekar menyerupai bunga kelapa disebut kembang kelapa."
+            },
+            {
+                id: 68,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Selain kembang kelapa, pada bagian kepala ondel-ondel juga terdapat ....",
+                pilihan: ["Hiasan tusuk", "Lampu senter", "Kipas angin", "Jam dinding"],
+                jawaban: 0,
+                penjelasan: "Pada kepala ondel-ondel terdapat hiasan tusuk dan kembang kelapa yang meriah."
+            },
+            {
+                id: 69,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Selain tanjidor, musik pengiring ondel-ondel antara lain ....",
+                pilihan: ["Rebana, pencak, gendang, dan terompet", "Piano klasik dan biola", "Gitar listrik dan drum band", "Seruling bambu saja"],
+                jawaban: 0,
+                penjelasan: "Selain tanjidor, ondel-ondel juga diiringi musik rebana, pencak, gendang, atau terompet."
+            },
+            {
+                id: 70,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Ciri pembeda ondel-ondel laki-laki yang paling mudah dikenali adalah ....",
+                pilihan: [
+                    "Umumnya berwajah merah dan berkumis",
+                    "Selalu memakai kerudung putih",
+                    "Memiliki rambut pirang panjang",
+                    "Selalu memakai sepatu roda"
+                ],
+                jawaban: 0,
+                penjelasan: "Ondel-ondel laki-laki umumnya berwajah merah dan memiliki kumis."
+            },
+            {
+                id: 71,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Ciri pembeda ondel-ondel perempuan yang paling mudah dikenali adalah ....",
+                pilihan: [
+                    "Umumnya berwajah putih dan tidak berkumis",
+                    "Berkumis tebal berwarna hitam",
+                    "Memakai celana pendek olahraga",
+                    "Memiliki tanduk kerbau"
+                ],
+                jawaban: 0,
+                penjelasan: "Ondel-ondel perempuan umumnya berwajah putih tanpa kumis dengan busana dan hiasan perempuan."
+            },
+            {
+                id: 72,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Pakaian ondel-ondel laki-laki dan perempuan dibuat dengan corak dan warna yang ....",
+                pilihan: [
+                    "Khas budaya Betawi dan berwarna cerah meriah",
+                    "Polos abu-abu tanpa motif",
+                    "Sama persis dengan seragam pramuka",
+                    "Terbuat dari kertas koran"
+                ],
+                jawaban: 0,
+                penjelasan: "Pakaian ondel-ondel laki-laki dan perempuan memiliki ciri busana dan warna khas Betawi."
+            },
+            {
+                id: 73,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Bagaimana ondel-ondel dapat menari dan berjalan mengikuti musik?",
+                pilihan: [
+                    "Digerakkan oleh orang yang berada di dalam kerangkanya",
+                    "Menggunakan roda di bawah kaki secara otomatis",
+                    "Diterbangkan menggunakan balon udara",
+                    "Digerakkan oleh angin kencang"
+                ],
+                jawaban: 0,
+                penjelasan: "Di bagian dalam kerangka ondel-ondel terdapat orang yang menggerakkan dan menari bersama musik."
+            },
+            {
+                id: 74,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Tanjidor merupakan salah satu musik pengiring ondel-ondel. Alat musik lain yang juga mengiringinya adalah ....",
+                pilihan: ["Gendang dan rebana", "Komputer dan mouse", "Televisi dan radio", "Kulkas dan dispenser"],
+                jawaban: 0,
+                penjelasan: "Gendang dan rebana termasuk alat musik tradisional yang mengiringi ondel-ondel."
+            },
+            {
+                id: 75,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Jika kita melihat sepasang ondel-ondel, yang berwajah merah adalah ondel-ondel ....",
+                pilihan: ["Laki-laki", "Perempuan", "Bayi", "Kucing"],
+                jawaban: 0,
+                penjelasan: "Secara tradisional, wajah merah identik dengan ondel-ondel laki-laki dan wajah putih dengan perempuan."
+            },
+            {
+                id: 76,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Sedangkan ondel-ondel yang berwajah putih adalah ondel-ondel ....",
+                pilihan: ["Perempuan", "Laki-laki", "Raksasa hutan", "Robot"],
+                jawaban: 0,
+                penjelasan: "Ondel-ondel perempuan umumnya berwajah putih dengan dandanan khas perempuan."
+            },
+            {
+                id: 77,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Mengapa ondel-ondel disebut boneka raksasa?",
+                pilihan: [
+                    "Karena ukurannya tinggi besar, rata-rata sekitar 2,5 meter",
+                    "Karena terbuat dari batu gunung",
+                    "Karena bisa menelan rumah",
+                    "Karena hidup seperti manusia sungguhan"
+                ],
+                jawaban: 0,
+                penjelasan: "Dengan tinggi rata-rata sekitar 2,5 meter, ondel-ondel jauh lebih tinggi dari anak-anak."
+            },
+            {
+                id: 78,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Kembang kelapa pada kepala ondel-ondel melambangkan kemeriahan dan ....",
+                pilihan: [
+                    "Keindahan hiasan khas Betawi",
+                    "Kerusakan alat musik",
+                    "Suasana yang sepi",
+                    "Musim dingin bersalju"
+                ],
+                jawaban: 0,
+                penjelasan: "Kembang kelapa memberi hiasan yang meriah dan indah pada kepala ondel-ondel."
+            },
+            {
+                id: 79,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Nama lama ondel-ondel pada masa lalu adalah ....",
+                pilihan: ["Barongan", "Angklung", "Gong", "Kecapi"],
+                jawaban: 0,
+                penjelasan: "Dahulu ondel-ondel dikenal dengan sebutan barongan."
+            },
+            {
+                id: 80,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Saat menonton pertunjukan ondel-ondel di acara budaya, sikap kita sebaiknya ....",
+                pilihan: [
+                    "Menonton dengan tertib dan tidak menarik-narik pakaiannya",
+                    "Menarik rambut ijuknya dengan kasar",
+                    "Menghalangi jalan penari di depannya",
+                    "Melempar batu ke arah ondel-ondel"
+                ],
+                jawaban: 0,
+                penjelasan: "Menonton dengan tertib dan menjaga properti pertunjukan adalah sikap yang baik."
+            },
+            {
+                id: 81,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Bagian rambut ondel-ondel terbuat dari ijuk yang berwarna ....",
+                pilihan: ["Hitam", "Biru muda", "Merah jambu", "Ungu"],
+                jawaban: 0,
+                penjelasan: "Ijuk memiliki warna hitam alami dan tekstur yang kaku."
+            },
+            {
+                id: 82,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Alat musik tiup yang juga dapat mengiringi ondel-ondel selain tanjidor adalah ....",
+                pilihan: ["Terompet", "Gitar", "Harpa", "Keyboard"],
+                jawaban: 0,
+                penjelasan: "Terompet, rebana, pencak, dan gendang sering mengiringi pertunjukan ondel-ondel."
+            },
+            {
+                id: 83,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Pakaian ondel-ondel laki-laki dan perempuan dibedakan antara lain melalui ....",
+                pilihan: [
+                    "Warna wajah, kumis, serta model pakaian dan hiasannya",
+                    "Jumlah roda di kakinya",
+                    "Jenis baterai di punggungnya",
+                    "Ukuran layar di dadanya"
+                ],
+                jawaban: 0,
+                penjelasan: "Ciri pembeda ondel-ondel laki-laki dan perempuan tampak pada wajah, kumis, pakaian, dan hiasannya."
+            },
+            {
+                id: 84,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Bahan utama pembuat kerangka ondel-ondel adalah ....",
+                pilihan: ["Bambu", "Kaca", "Plastik tipis", "Kain sutra"],
+                jawaban: 0,
+                penjelasan: "Kerangka tubuh ondel-ondel dianyam dari bambu."
+            },
+            {
+                id: 85,
+                topik: "4. Ondel-Ondel",
+                pertanyaan: "Ondel-ondel merupakan kesenian tradisional yang berasal dari ....",
+                pilihan: ["Jakarta", "Bandung", "Yogyakarta", "Medan"],
+                jawaban: 0,
+                penjelasan: "Ondel-ondel adalah kesenian tradisional khas Jakarta (Betawi)."
+            },
+
+            // ================= TOPIK 5: MINUMAN BIR PLETOK (SOAL 86 - 100) =================
+            {
+                id: 86,
+                topik: "5. Minuman Bir Pletok",
+                pertanyaan: "Bir pletok adalah minuman tradisional khas ....",
+                pilihan: ["Betawi (DKI Jakarta)", "Jepang", "Korea", "Amerika"],
+                jawaban: 0,
+                penjelasan: "Bir pletok merupakan minuman tradisional khas masyarakat Betawi, DKI Jakarta."
+            },
+            {
+                id: 87,
+                topik: "5. Minuman Bir Pletok",
+                pertanyaan: "Apakah minuman tradisional bir pletok mengandung alkohol?",
+                pilihan: [
+                    "Tidak mengandung alkohol sama sekali",
+                    "Mengandung alkohol yang tinggi",
+                    "Sama dengan minuman keras",
+                    "Tidak boleh diminum anak-anak"
+                ],
+                jawaban: 0,
+                penjelasan: "Meskipun namanya 'bir', bir pletok adalah minuman rempah tradisional yang tidak mengandung alkohol."
+            },
+            {
+                id: 88,
+                topik: "5. Minuman Bir Pletok",
+                pertanyaan: "Tiga bahan rempah-rempah utama yang digunakan untuk membuat bir pletok adalah ....",
+                pilihan: [
+                    "Jahe, kayu manis, dan kayu secang",
+                    "Cokelat, keju, dan stroberi",
+                    "Kopi, susu kental, dan es krim",
+                    "Garam, cabai rawit, dan cuka"
+                ],
+                jawaban: 0,
+                penjelasan: "Jahe, kayu manis, dan kayu secang adalah tiga rempah utama dalam pembuatan bir pletok."
+            },
+            {
+                id: 89,
+                topik: "5. Minuman Bir Pletok",
+                pertanyaan: "Bahan rempah bir pletok yang memberikan rasa hangat di tubuh adalah ....",
+                pilihan: ["Jahe", "Es batu", "Gula pasir putih", "Air kelapa"],
+                jawaban: 0,
+                penjelasan: "Jahe dikenal sebagai rempah yang memberi rasa hangat pada tubuh."
+            },
+            {
+                id: 90,
+                topik: "5. Minuman Bir Pletok",
+                pertanyaan: "Rempah kulit kayu yang harum dan manis pada bir pletok disebut ....",
+                pilihan: ["Kayu manis", "Kayu bakar", "Kayu lapis", "Kayu jati"],
+                jawaban: 0,
+                penjelasan: "Kayu manis adalah rempah beraroma harum yang biasa dipakai pada bir pletok."
+            },
+            {
+                id: 91,
+                topik: "5. Minuman Bir Pletok",
+                pertanyaan: "Rempah yang sering memberi warna kemerahan alami pada minuman bir pletok adalah ....",
+                pilihan: ["Kayu secang", "Pewarna cat tembok", "Spidol merah", "Cat kuku"],
+                jawaban: 0,
+                penjelasan: "Kayu secang memberi warna kemerahan alami yang menarik pada bir pletok."
+            },
+            {
+                id: 92,
+                topik: "5. Minuman Bir Pletok",
+                pertanyaan: "Manakah yang termasuk bahan rempah untuk membuat bir pletok?",
+                pilihan: ["Jahe", "Saus tomat", "Kecap asin", "Minyak goreng"],
+                jawaban: 0,
+                penjelasan: "Jahe termasuk rempah penting untuk membuat bir pletok."
+            },
+            {
+                id: 93,
+                topik: "5. Minuman Bir Pletok",
+                pertanyaan: "Minuman bir pletok paling nikmat terasa ....",
+                pilihan: [
+                    "Menghangatkan dan menyegarkan tubuh",
+                    "Pahit dan beracun",
+                    "Asam seperti cuka",
+                    "Keras seperti batu"
+                ],
+                jawaban: 0,
+                penjelasan: "Bir pletok terbuat dari rempah pilihan yang menghangatkan dan menyegarkan tubuh."
+            },
+            {
+                id: 94,
+                topik: "5. Minuman Bir Pletok",
+                pertanyaan: "Manakah kelompok tiga bahan berikut yang semuanya merupakan rempah pembuat bir pletok?",
+                pilihan: [
+                    "Jahe, kayu manis, dan kayu secang",
+                    "Apel, jeruk, dan anggur",
+                    "Wortel, bayam, dan labu",
+                    "Roti, selai, dan mentega"
+                ],
+                jawaban: 0,
+                penjelasan: "Jahe, kayu manis, dan kayu secang adalah tiga bahan rempah yang digunakan untuk membuat bir pletok."
+            },
+            {
+                id: 95,
+                topik: "5. Minuman Bir Pletok",
+                pertanyaan: "Saat membuat minuman bir pletok dengan air panas atau kompor, anak kelas 2 SD sebaiknya ....",
+                pilihan: [
+                    "Didampingi oleh orang tua atau guru",
+                    "Bermain api sendirian tanpa izin",
+                    "Menyentuh panci panas dengan tangan kosong",
+                    "Menumpahkan air panas ke lantai"
+                ],
+                jawaban: 0,
+                penjelasan: "Memasak atau menyeduh minuman panas harus selalu didampingi orang dewasa agar aman."
+            },
+            {
+                id: 96,
+                topik: "5. Minuman Bir Pletok",
+                pertanyaan: "Bir pletok merupakan contoh minuman tradisional yang terbuat dari ....",
+                pilihan: ["Rempah-rempah", "Soda kaleng pabrikan", "Air sabun", "Tinta warna"],
+                jawaban: 0,
+                penjelasan: "Bir pletok dibuat dari aneka rempah-rempah tradisional seperti jahe, kayu manis, dan kayu secang."
+            },
+            {
+                id: 97,
+                topik: "5. Minuman Bir Pletok",
+                pertanyaan: "Mengapa bir pletok aman dikonsumsi oleh masyarakat termasuk anak-anak saat acara budaya?",
+                pilihan: [
+                    "Karena terbuat dari rempah alami dan tidak mengandung alkohol",
+                    "Karena mengandung zat berbahaya",
+                    "Karena rasanya seperti obat pahit",
+                    "Karena terbuat dari plastik"
+                ],
+                jawaban: 0,
+                penjelasan: "Bir pletok berasal dari rempah alami dan bebas alkohol."
+            },
+            {
+                id: 98,
+                topik: "5. Minuman Bir Pletok",
+                pertanyaan: "Jika ditanya tiga bahan rempah untuk membuat bir pletok, jawaban yang tepat adalah ....",
+                pilihan: [
+                    "Jahe, kayu manis, dan kayu secang",
+                    "Beras, jagung, dan ketan",
+                    "Garam, gula batu, dan air",
+                    "Teh, kopi, dan susu"
+                ],
+                jawaban: 0,
+                penjelasan: "Jahe, kayu manis, dan kayu secang adalah tiga bahan rempah utama bir pletok."
+            },
+            {
+                id: 99,
+                topik: "5. Minuman Bir Pletok",
+                pertanyaan: "Bir pletok sering disajikan pada acara adat atau perayaan budaya ....",
+                pilihan: ["Betawi", "Viking", "Mesir Kuno", "Koboi"],
+                jawaban: 0,
+                penjelasan: "Bir pletok adalah minuman khas Betawi yang sering hadir pada acara budaya atau hajatan."
+            },
+            {
+                id: 100,
+                topik: "5. Minuman Bir Pletok",
+                pertanyaan: "Sikap yang tepat saat mengenal minuman tradisional bir pletok adalah ....",
+                pilihan: [
+                    "Mengenal bahan rempahnya dan bangga pada kuliner khas Betawi",
+                    "Mengejek nama bir pletok tanpa tahu isinya",
+                    "Membuang minuman khas daerah",
+                    "Menganggapnya minuman keras"
+                ],
+                jawaban: 0,
+                penjelasan: "Mengenal bahan rempahnya dan menghargai kuliner tradisional adalah sikap melestarikan budaya."
+            }
+        ];
+
+        // -------------------------------------------------------------------
+        // 3. STATE APLIKASI & EFEK SUARA LEMBUT (WEB AUDIO API)
+        // -------------------------------------------------------------------
+        let soalSesiAktif = [];
+        let indeksSoalAktif = 0;
+        let jawabanPengguna = [];
+        let jenisSesiAktif = "";
+        let labelSesiAktif = "";
+        let suaraAktif = true;
+        let pesanTerakhirWA = "";
+
+        const halamanAwal = document.getElementById('halamanAwal');
+        const halamanKuis = document.getElementById('halamanKuis');
+        const halamanHasil = document.getElementById('halamanHasil');
+        const btnHeaderAwal = document.getElementById('btnHeaderAwal');
+
+        function bunyiFeedback(benar) {
+            if (!suaraAktif) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (benar) {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+                    osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.1); // G5
+                    gain.gain.setValueAtTime(0.14, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+                    osc.start(ctx.currentTime);
+                    osc.stop(ctx.currentTime + 0.28);
+                } else {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(280, ctx.currentTime);
+                    osc.frequency.setValueAtTime(220, ctx.currentTime + 0.12);
+                    gain.gain.setValueAtTime(0.14, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.26);
+                    osc.start(ctx.currentTime);
+                    osc.stop(ctx.currentTime + 0.26);
+                }
+            } catch (err) {
+                // Abaikan jika browser membatasi audio sebelum interaksi
+            }
+        }
+
+        function toggleSuara() {
+            suaraAktif = !suaraAktif;
+            document.getElementById('ikonSuara').textContent = suaraAktif ? '🔊' : '🔇';
+            tampilkanToast(suaraAktif ? "Suara efek dinyalakan" : "Suara efek dimatikan");
+        }
+
+        // -------------------------------------------------------------------
+        // 4. LOGIKA RINGKASAN MATERI DI HALAMAN AWAL
+        // -------------------------------------------------------------------
+        function pilihTabMateri(idx) {
+            const topik = DATA_MATERI[idx];
+            if (!topik) return;
+
+            for (let i = 0; i < DATA_MATERI.length; i++) {
+                const btn = document.getElementById(`tabMateri${i}`);
+                if (i === idx) {
+                    btn.className = "btn-ceria px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold border-2 text-left flex items-center gap-2 bg-betawi-merah text-white border-betawi-merahTua shadow";
+                } else {
+                    btn.className = "btn-ceria px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold border-2 text-left flex items-center gap-2 bg-amber-50 text-slate-700 border-amber-200 hover:bg-amber-100";
+                }
+            }
+
+            const wadah = document.getElementById('kontenMateriAktif');
+            wadah.classList.remove('anim-muncul');
+            void wadah.offsetWidth;
+            wadah.classList.add('anim-muncul');
+
+            const itemPoin = topik.poin.map(p => `
+                <li class="bg-white p-3 rounded-xl border border-amber-200 text-slate-700 text-xs sm:text-sm font-bold leading-relaxed shadow-2xs">
+                    ${p}
+                </li>
+            `).join('');
+
+            wadah.innerHTML = `
+                <div class="flex items-center gap-2.5 border-b border-amber-200 pb-2.5">
+                    <span class="text-2xl sm:text-3xl">${topik.ikon}</span>
+                    <h4 class="text-lg sm:text-xl font-bold text-slate-800">${topik.judul}</h4>
+                </div>
+                <p class="text-xs sm:text-sm font-extrabold text-sky-900 bg-sky-50 p-3 rounded-xl border border-sky-200">
+                    ✨ ${topik.ringkasanSingkat}
+                </p>
+                <ul class="space-y-2">
+                    ${itemPoin}
+                </ul>
+            `;
+        }
+
+        function buatAccordionMateri() {
+            const wadahAcc = document.getElementById('accordionSemuaMateri');
+            wadahAcc.innerHTML = DATA_MATERI.map((t, index) => `
+                <details class="bg-slate-50 rounded-2xl border-2 border-slate-200 overflow-hidden group">
+                    <summary class="cursor-pointer px-4 py-3 font-extrabold text-xs sm:text-sm text-slate-800 flex items-center justify-between hover:bg-amber-50/70 transition list-none">
+                        <span class="flex items-center gap-2">
+                            <span>${t.ikon}</span>
+                            <span>${t.judul}</span>
+                        </span>
+                        <span class="text-betawi-merah font-black text-base group-open:rotate-180 transition-transform">⌄</span>
+                    </summary>
+                    <div class="px-4 pb-3.5 pt-1 bg-white border-t border-slate-200 text-xs sm:text-sm font-bold text-slate-700 space-y-1.5">
+                        ${t.poin.map(p => `<p>• ${p}</p>`).join('')}
+                    </div>
+                </details>
+            `).join('');
+        }
+
+        pilihTabMateri(0);
+        buatAccordionMateri();
+
+        // -------------------------------------------------------------------
+        // 5. LOGIKA SESI LATIHAN SOAL (25 SOAL PER SESI)
+        // -------------------------------------------------------------------
+        function mulaiSesi(jenisSesi) {
+            jenisSesiAktif = jenisSesi;
+            let terpilih = [];
+
+            if (jenisSesi === 'sesi1') {
+                terpilih = BANK_SOAL.slice(0, 25);
+                labelSesiAktif = "Sesi 1 (Soal 1–25)";
+            } else if (jenisSesi === 'sesi2') {
+                terpilih = BANK_SOAL.slice(25, 50);
+                labelSesiAktif = "Sesi 2 (Soal 26–50)";
+            } else if (jenisSesi === 'sesi3') {
+                terpilih = BANK_SOAL.slice(50, 75);
+                labelSesiAktif = "Sesi 3 (Soal 51–75)";
+            } else if (jenisSesi === 'sesi4') {
+                terpilih = BANK_SOAL.slice(75, 100);
+                labelSesiAktif = "Sesi 4 (Soal 76–100)";
+            } else if (jenisSesi === 'acak') {
+                const salinan = [...BANK_SOAL];
+                for (let i = salinan.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+                }
+                terpilih = salinan.slice(0, 25);
+                labelSesiAktif = "Mode Acak (25 Soal)";
+            }
+
+            soalSesiAktif = terpilih;
+            indeksSoalAktif = 0;
+            jawabanPengguna = new Array(terpilih.length).fill(null);
+
+            const nama = document.getElementById('inputNamaSiswa').value.trim() || "Siswa SDN Jatipadang 01";
+            const kelas = document.getElementById('selectKelasSiswa').value;
+            document.getElementById('badgeSiswaKuis').textContent = `🧒 ${nama} (${kelas})`;
+
+            halamanAwal.classList.add('hidden');
+            halamanHasil.classList.add('hidden');
+            halamanKuis.classList.remove('hidden');
+            btnHeaderAwal.classList.remove('hidden');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            tampilkanSoal();
+        }
+
+        function hitungBenarSaatIni() {
+            let benar = 0;
+            soalSesiAktif.forEach((soal, idx) => {
+                if (jawabanPengguna[idx] === soal.jawaban) benar++;
+            });
+            return benar;
+        }
+
+        function gambarPetaNomor() {
+            const peta = document.getElementById('petaNomorSoal');
+            peta.innerHTML = '';
+
+            soalSesiAktif.forEach((soal, idx) => {
+                const tombol = document.createElement('button');
+                tombol.type = 'button';
+                tombol.textContent = idx + 1;
+
+                const jawab = jawabanPengguna[idx];
+                const sedangAktif = idx === indeksSoalAktif;
+
+                let kelas = "w-8 h-8 rounded-xl text-xs font-black flex-shrink-0 flex items-center justify-center border-2 transition cursor-pointer ";
+                if (sedangAktif) {
+                    kelas += "ring-2 ring-betawi-langit ring-offset-1 scale-105 ";
+                }
+
+                if (jawab === null) {
+                    kelas += sedangAktif
+                        ? "bg-betawi-langit text-white border-sky-800"
+                        : "bg-slate-100 text-slate-600 border-slate-200 hover:bg-sky-50";
+                } else if (jawab === soal.jawaban) {
+                    kelas += "bg-emerald-500 text-white border-emerald-700";
+                } else {
+                    kelas += "bg-rose-500 text-white border-rose-700";
+                }
+
+                tombol.className = kelas;
+                tombol.onclick = () => {
+                    indeksSoalAktif = idx;
+                    tampilkanSoal();
+                };
+                peta.appendChild(tombol);
+            });
+        }
+
+        function tampilkanSoal() {
+            const soal = soalSesiAktif[indeksSoalAktif];
+            const total = soalSesiAktif.length;
+            const pilihanTerpilih = jawabanPengguna[indeksSoalAktif];
+            const sudahDijawab = pilihanTerpilih !== null;
+            const persen = Math.round(((indeksSoalAktif + 1) / total) * 100);
+
+            document.getElementById('badgeSesiKuis').textContent = labelSesiAktif;
+            document.getElementById('labelTopikSoal').textContent = `Topik: ${soal.topik}`;
+            document.getElementById('nomorSoalSekarang').textContent = indeksSoalAktif + 1;
+            document.getElementById('totalSoalSesi').textContent = total;
+            document.getElementById('skorLangsung').textContent = hitungBenarSaatIni();
+            document.getElementById('persenProgres').textContent = `${persen}%`;
+            document.getElementById('batangProgres').style.width = `${persen}%`;
+
+            gambarPetaNomor();
+
+            document.getElementById('teksPertanyaan').textContent = `${indeksSoalAktif + 1}. ${soal.pertanyaan}`;
+
+            const wadahPilihan = document.getElementById('wadahPilihan');
+            wadahPilihan.innerHTML = '';
+            const huruf = ['A', 'B', 'C', 'D'];
+
+            soal.pilihan.forEach((teksOpsi, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                let kelasBtn = "btn-ceria w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-b-4 font-extrabold text-base sm:text-lg flex items-center gap-3.5 transition-all ";
+                let kelasHuruf = "w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center font-display font-bold text-lg ";
+
+                if (!sudahDijawab) {
+                    kelasBtn += "bg-slate-50 hover:bg-sky-50 border-slate-300 hover:border-betawi-langit text-slate-800 cursor-pointer";
+                    kelasHuruf += "bg-white border-2 border-slate-300 text-slate-700";
+                } else {
+                    btn.disabled = true;
+                    if (idx === soal.jawaban) {
+                        kelasBtn += "bg-emerald-100 border-emerald-500 text-emerald-950 shadow-sm";
+                        kelasHuruf += "bg-emerald-600 text-white";
+                    } else if (idx === pilihanTerpilih && pilihanTerpilih !== soal.jawaban) {
+                        kelasBtn += "bg-rose-100 border-rose-400 text-rose-950";
+                        kelasHuruf += "bg-rose-500 text-white";
+                    } else {
+                        kelasBtn += "bg-slate-50 border-slate-200 text-slate-400 opacity-65";
+                        kelasHuruf += "bg-slate-200 text-slate-500";
+                    }
+                }
+
+                btn.className = kelasBtn;
+                btn.innerHTML = `
+                    <span class="${kelasHuruf}">${huruf[idx]}</span>
+                    <span class="flex-grow leading-snug">${teksOpsi}</span>
+                    ${sudahDijawab && idx === soal.jawaban ? '<span class="text-xl flex-shrink-0">✅</span>' : ''}
+                    ${sudahDijawab && idx === pilihanTerpilih && pilihanTerpilih !== soal.jawaban ? '<span class="text-xl flex-shrink-0">❌</span>' : ''}
+                `;
+
+                if (!sudahDijawab) {
+                    btn.onclick = () => pilihJawaban(idx);
+                }
+
+                wadahPilihan.appendChild(btn);
+            });
+
+            // Instant Feedback
+            const kotakFeedback = document.getElementById('kotakFeedback');
+            const ikonFeedback = document.getElementById('ikonFeedback');
+            const judulFeedback = document.getElementById('judulFeedback');
+            const penjelasanFeedback = document.getElementById('penjelasanFeedback');
+
+            if (sudahDijawab) {
+                kotakFeedback.classList.remove('hidden');
+                const benar = pilihanTerpilih === soal.jawaban;
+                if (benar) {
+                    kotakFeedback.className = "rounded-2xl p-4 sm:p-5 border-2 bg-emerald-50 border-emerald-400 text-emerald-950 anim-muncul";
+                    ikonFeedback.textContent = "🎉";
+                    judulFeedback.textContent = "Hebat Sekali! Jawabanmu Benar!";
+                    judulFeedback.className = "font-display font-bold text-lg sm:text-xl text-emerald-700";
+                } else {
+                    kotakFeedback.className = "rounded-2xl p-4 sm:p-5 border-2 bg-rose-50 border-rose-300 text-rose-950 anim-muncul";
+                    ikonFeedback.textContent = "💡";
+                    judulFeedback.textContent = `Belum Tepat! Jawaban yang benar adalah ${huruf[soal.jawaban]}.`;
+                    judulFeedback.className = "font-display font-bold text-lg sm:text-xl text-rose-700";
+                }
+                penjelasanFeedback.textContent = soal.penjelasan;
+            } else {
+                kotakFeedback.classList.add('hidden');
+            }
+
+            // Tombol Kembali (Back) & Lanjut (Next)
+            document.getElementById('btnKembali').disabled = indeksSoalAktif === 0;
+            document.getElementById('teksBtnLanjut').textContent =
+                (indeksSoalAktif === total - 1) ? "Lihat Hasil" : "Lanjut";
+        }
+
+        function pilihJawaban(idxOpsi) {
+            if (jawabanPengguna[indeksSoalAktif] !== null) return;
+            jawabanPengguna[indeksSoalAktif] = idxOpsi;
+            const benar = idxOpsi === soalSesiAktif[indeksSoalAktif].jawaban;
+            bunyiFeedback(benar);
+            tampilkanSoal();
+        }
+
+        function soalSebelumnya() {
+            if (indeksSoalAktif > 0) {
+                indeksSoalAktif--;
+                tampilkanSoal();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function soalBerikutnya() {
+            if (jawabanPengguna[indeksSoalAktif] === null) {
+                tampilkanToast("Pilih dulu salah satu jawaban A, B, C, atau D ya!");
+                return;
+            }
+
+            if (indeksSoalAktif < soalSesiAktif.length - 1) {
+                indeksSoalAktif++;
+                tampilkanSoal();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                const belumTerjawab = jawabanPengguna.findIndex(j => j === null);
+                if (belumTerjawab !== -1) {
+                    indeksSoalAktif = belumTerjawab;
+                    tampilkanSoal();
+                    tampilkanToast(`Soal nomor ${belumTerjawab + 1} belum dijawab!`);
+                    return;
+                }
+                tampilkanHasilAkhir();
+            }
+        }
+
+        // -------------------------------------------------------------------
+        // 6. HALAMAN HASIL AKHIR & BAGIKAN KE WHATSAPP
+        // -------------------------------------------------------------------
+        function tampilkanHasilAkhir() {
+            halamanKuis.classList.add('hidden');
+            halamanHasil.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            const total = soalSesiAktif.length;
+            let benar = 0;
+            const rekapTopik = {};
+
+            soalSesiAktif.forEach((soal, idx) => {
+                if (!rekapTopik[soal.topik]) {
+                    rekapTopik[soal.topik] = { benar: 0, jumlah: 0 };
+                }
+                rekapTopik[soal.topik].jumlah++;
+
+                if (jawabanPengguna[idx] === soal.jawaban) {
+                    benar++;
+                    rekapTopik[soal.topik].benar++;
+                }
+            });
+
+            const salah = total - benar;
+            const nilai = Math.round((benar / total) * 100);
+
+            const nama = document.getElementById('inputNamaSiswa').value.trim() || "Siswa SDN Jatipadang 01";
+            const kelas = document.getElementById('selectKelasSiswa').value;
+
+            document.getElementById('nilaiAkhir').textContent = nilai;
+            document.getElementById('jumlahBenar').textContent = benar;
+            document.getElementById('jumlahSalah').textContent = salah;
+            document.getElementById('infoSiswaHasil').textContent = `${nama} • ${kelas} • ${labelSesiAktif}`;
+
+            const wadahBintang = document.getElementById('wadahBintang');
+            const lencanaSiswa = document.getElementById('lencanaSiswa');
+            const ucapanHasil = document.getElementById('ucapanHasil');
+
+            let predikatWA = "Terus Semangat Belajar 🌱";
+            if (nilai >= 88) {
+                wadahBintang.textContent = "⭐⭐⭐";
+                lencanaSiswa.textContent = "🏆 Juara Budaya Betawi SDN Jatipadang 01";
+                ucapanHasil.textContent = `Luar Biasa, ${nama}! 🎉`;
+                predikatWA = "Juara Budaya Betawi 🏆";
+            } else if (nilai >= 68) {
+                wadahBintang.textContent = "⭐⭐";
+                lencanaSiswa.textContent = "🌟 Sahabat PLBJ Cerdas";
+                ucapanHasil.textContent = `Bagus Sekali, ${nama}! 👏`;
+                predikatWA = "Sahabat PLBJ Cerdas 🌟";
+            } else {
+                wadahBintang.textContent = "⭐";
+                lencanaSiswa.textContent = "🌱 Ayo Baca Materi & Coba Lagi!";
+                ucapanHasil.textContent = `Tetap Semangat, ${nama}! 💪`;
+            }
+
+            // Rekap per topik
+            const wadahTopik = document.getElementById('ringkasanTopikHasil');
+            wadahTopik.innerHTML = '';
+            Object.keys(rekapTopik).forEach(namaTopik => {
+                const st = rekapTopik[namaTopik];
+                const baris = document.createElement('div');
+                baris.className = "flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-amber-200";
+                baris.innerHTML = `
+                    <span class="text-slate-700">${namaTopik}</span>
+                    <span class="text-betawi-hijau font-black">${st.benar} / ${st.jumlah} Benar</span>
+                `;
+                wadahTopik.appendChild(baris);
+            });
+
+            // Daftar pembahasan semua soal di sesi ini
+            const daftarPembahasan = document.getElementById('daftarPembahasan');
+            daftarPembahasan.innerHTML = '';
+            const huruf = ['A', 'B', 'C', 'D'];
+
+            soalSesiAktif.forEach((soal, idx) => {
+                const uJawab = jawabanPengguna[idx];
+                const tepat = uJawab === soal.jawaban;
+                const kartu = document.createElement('div');
+                kartu.className = `p-4 rounded-2xl border-2 ${tepat ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'}`;
+                kartu.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <p class="font-extrabold text-slate-800 text-sm sm:text-base">${idx + 1}. ${soal.pertanyaan}</p>
+                        <span class="text-lg flex-shrink-0">${tepat ? '✅' : '❌'}</span>
+                    </div>
+                    <div class="mt-2 text-xs sm:text-sm space-y-1 font-bold">
+                        <p class="${tepat ? 'text-emerald-700' : 'text-rose-700'}">
+                            Jawabanmu: ${huruf[uJawab]}. ${soal.pilihan[uJawab]}
+                        </p>
+                        ${!tepat ? `<p class="text-emerald-700">Jawaban Benar: ${huruf[soal.jawaban]}. ${soal.pilihan[soal.jawaban]}</p>` : ''}
+                        <p class="text-slate-600 pt-1">💡 ${soal.penjelasan}</p>
+                    </div>
+                `;
+                daftarPembahasan.appendChild(kartu);
+            });
+
+            // Susun teks ringkasan hasil untuk WhatsApp
+            const barisTopikWA = Object.keys(rekapTopik).map(t => {
+                const st = rekapTopik[t];
+                return `• ${t}: ${st.benar}/${st.jumlah}`;
+            }).join('\n');
+
+            pesanTerakhirWA =
+`*HASIL LATIHAN SAS GANJIL PLBJ - KELAS 2 SD* 🏮🎵
+_SDN Jatipadang 01 • TA 2026/2027 (Kurikulum Merdeka)_
+
+🧒 *Nama:* ${nama}
+🏫 *Kelas:* ${kelas}
+📝 *Sesi:* ${labelSesiAktif}
+🏅 *Predikat:* ${predikatWA}
+🎯 *Nilai Akhir:* *${nilai}* / 100
+✅ *Benar:* ${benar} soal
+❌ *Salah:* ${salah} soal
+
+*Rekap per Topik:*
+${barisTopikWA}
+
+_Semangat terus belajar budaya Betawi!_ 🌟`;
+        }
+
+        function bagikanKeWhatsApp() {
+            if (!pesanTerakhirWA) return;
+            const urlWA = `https://wa.me/?text=${encodeURIComponent(pesanTerakhirWA)}`;
+            window.open(urlWA, '_blank', 'noopener,noreferrer');
+        }
+
+        function salinTeksHasil() {
+            if (!pesanTerakhirWA) return;
+            const areaSementara = document.createElement('textarea');
+            areaSementara.value = pesanTerakhirWA;
+            areaSementara.setAttribute('readonly', '');
+            areaSementara.style.position = 'absolute';
+            areaSementara.style.left = '-9999px';
+            document.body.appendChild(areaSementara);
+            areaSementara.select();
+            try {
+                document.execCommand('copy');
+                tampilkanToast("Teks hasil latihan berhasil disalin!");
+            } catch (e) {
+                tampilkanToast("Silakan gunakan tombol Bagikan Hasil ke WhatsApp.");
+            }
+            document.body.removeChild(areaSementara);
+        }
+
+        function ulangiSesi() {
+            mulaiSesi(jenisSesiAktif);
+        }
+
+        function mintaKembaliKeAwal() {
+            if (!halamanKuis.classList.contains('hidden')) {
+                document.getElementById('modalKonfirmasi').classList.remove('hidden');
+            } else {
+                kembaliKeAwal();
+            }
+        }
+
+        function tutupModalKonfirmasi() {
+            document.getElementById('modalKonfirmasi').classList.add('hidden');
+        }
+
+        function kembaliKeAwal() {
+            tutupModalKonfirmasi();
+            halamanKuis.classList.add('hidden');
+            halamanHasil.classList.add('hidden');
+            btnHeaderAwal.classList.add('hidden');
+            halamanAwal.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let pengaturWaktuToast;
+        function tampilkanToast(pesan) {
+            const toast = document.getElementById('notifikasiToast');
+            document.getElementById('teksToast').textContent = pesan;
+            toast.classList.remove('hidden');
+            clearTimeout(pengaturWaktuToast);
+            pengaturWaktuToast = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
+```
